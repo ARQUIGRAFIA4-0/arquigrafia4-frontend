@@ -391,18 +391,6 @@ onMounted(() => {
     border-radius: 0.5rem;
     border-left-width: 4px;
     border-left-style: solid;
-
-    &--success {
-      background-color: var(--positivo-c);
-      color: var(--positivo-e);
-      border-color: var(--bs-success);
-    }
-
-    &--danger {
-      background-color: var(--negativo-c);
-      color: var(--negativo-e);
-      border-color: var(--bs-danger);
-    }
   }
 
   &__alert-icon {
