@@ -251,12 +251,12 @@ const markerPosition = computed(() => {
   padding: 0;
   border-radius: 8px;
   background-color: var(--Laranja_E, #aa4f28);
-  color: #fff;
+  color: var(--Branco);
   border: none;
 
   &:hover {
-    background-color: color-mix(in srgb, var(--Laranja_M, #e05f2f) 85%, #000);
-    color: #fff;
+    background-color: color-mix(in srgb, var(--Laranja_M) 85%, #000);
+    color: var(--Branco);
   }
 }
 
@@ -335,7 +335,7 @@ const markerPosition = computed(() => {
   border: 1px solid var(--Laranja_E, #aa4f28);
   border-radius: 2px;
   background-color: var(--Laranja_E, #aa4f28);
-  color: #fff;
+  color: var(--Branco);
   font-family: inherit;
   font-size: 0.875rem;
   line-height: 1.6;
@@ -343,7 +343,7 @@ const markerPosition = computed(() => {
 }
 
 .work-tag:hover {
-  background-color: #fff;
+  background-color: var(--Branco);
   color: var(--Laranja_E, #aa4f28);
 }
 

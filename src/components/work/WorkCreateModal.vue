@@ -846,7 +846,7 @@ onUnmounted(() => {
   max-height: 760px;
   box-sizing: border-box;
   border-radius: 16px;
-  background: var(--off_white, #faf9f9);
+  background: var(--Off_white);
   box-shadow: 4px 4px 8px 0 rgba(0, 0, 0, 0.1);
   overflow: hidden;
 }
@@ -860,12 +860,12 @@ onUnmounted(() => {
   font-family: "DM Sans", sans-serif;
   font-size: 20px;
   font-weight: 500;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
 }
 
 .work-modal__alert {
   margin: 8px 0 0;
-  color: #bc1518;
+  color: var(--Negativo_E);
   font-size: 12px;
   line-height: 130%;
 }
@@ -893,7 +893,7 @@ onUnmounted(() => {
      isso, o mapa era espremido a quase nada — restando um modal só de campos. */
   min-height: 220px;
   overflow: hidden;
-  border: 1px solid #1f1f1f;
+  border: 1px solid var(--Preto);
 }
 
 .work-modal__map-controls {
@@ -987,10 +987,10 @@ onUnmounted(() => {
   max-width: calc(100% - 16px);
   margin: 8px;
   padding: 8px 12px;
-  border: 1px solid var(--Cinza_C, #dcdcdc);
+  border: 1px solid var(--Cinza_C);
   border-radius: 4px;
-  background-color: #fff;
-  color: var(--Preto, #2f2f2f);
+  background-color: var(--Branco);
+  color: var(--Preto);
   font-size: 0.8125rem;
   line-height: 1.35;
   display: -webkit-box;
@@ -1010,7 +1010,7 @@ onUnmounted(() => {
   margin: 2px 0 0;
   padding: 0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  background: #fff;
+  background: var(--Branco);
   border: 1px solid #ccc;
   border-radius: 4px;
   max-height: 200px;
@@ -1034,7 +1034,7 @@ onUnmounted(() => {
   z-index: 30;
   padding: 12px 16px;
   border-radius: 8px;
-  background: #fff;
+  background: var(--Branco);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
@@ -1042,14 +1042,14 @@ onUnmounted(() => {
   margin: 0 0 2px;
   font-size: 13px;
   font-weight: 500;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
 }
 
 .work-modal__existing-confirm-name {
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
 }
 
 .work-modal__existing-confirm-address {
@@ -1139,7 +1139,7 @@ onUnmounted(() => {
   gap: 16px;
   /* O 24px final espelha o respiro do topo do modal (header). */
   padding: 16px 32px 24px;
-  background: var(--off_white, #faf9f9);
+  background: var(--Off_white);
 }
 
 .work-modal__btn {
@@ -1158,15 +1158,15 @@ onUnmounted(() => {
   &:disabled { opacity: 0.4; cursor: not-allowed; }
 
   &--secondary {
-    background: var(--off_white, #faf9f9);
-    border-color: #2f2f2f;
-    color: #2f2f2f;
+    background: var(--Off_white);
+    border-color: var(--Cinza_E);
+    color: var(--Cinza_E);
   }
 
   &--primary {
-    background: #2f2f2f;
-    border-color: #2f2f2f;
-    color: #fff;
+    background: var(--Cinza_E);
+    border-color: var(--Cinza_E);
+    color: var(--Branco);
   }
 }
 
