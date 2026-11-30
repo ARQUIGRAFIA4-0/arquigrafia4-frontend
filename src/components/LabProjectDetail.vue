@@ -197,7 +197,7 @@ $breakpoint-md: 768px;
     width: 100%;
     padding-top: 66.67%; // 3:2 aspect ratio
     overflow: hidden;
-    background-color: var(--Cinza_C, #f5f5f5);
+    background-color: var(--Cinza_C);
     margin-bottom: 24px;
     border-radius: 4px;
     transition: transform 0.4s ease, box-shadow 0.4s ease;
@@ -331,7 +331,7 @@ $breakpoint-md: 768px;
     @include md {
       font-size: 14px;
       line-height: 150%;
-      color: var(--Cinza_E, #8c8c8c);
+      color: var(--Cinza_E);
       margin: 0;
     }
   }

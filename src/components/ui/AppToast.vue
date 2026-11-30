@@ -117,9 +117,9 @@ const closeClass = (toast) => {
 
 // Estado neutro (ex.: "link copiado"): fundo branco, texto/borda escuros.
 .app-toast__card--neutral {
-  background-color: #fff;
-  color: #2f2f2f;
-  border: 0.5px solid #2f2f2f;
+  background-color: var(--Branco);
+  color: var(--Cinza_E);
+  border: 0.5px solid var(--Cinza_E);
   border-left-width: 4px;
 }
 

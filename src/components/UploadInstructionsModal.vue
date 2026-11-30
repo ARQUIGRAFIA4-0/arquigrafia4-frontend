@@ -257,7 +257,7 @@ $breakpoint-md: 768px;
     font-size: 22px;
     line-height: 130%;
     margin: 0 0 20px;
-    color: #1f1f1f;
+    color: var(--Preto);
 
     @include md {
       font-size: 30px;
@@ -329,7 +329,7 @@ $breakpoint-md: 768px;
   flex-shrink: 0;
   font-style: normal;
   font-size: 20px;
-  color: #1f1f1f;
+  color: var(--Preto);
 
   @include md {
     font-size: 28px;
@@ -352,7 +352,7 @@ $breakpoint-md: 768px;
     justify-content: center;
     aspect-ratio: 1 / 1;
     border-radius: 16px;
-    border: 1px solid #2f2f2f;
+    border: 1px solid var(--Cinza_E);
 
     i {
       font-size: 22px;
@@ -424,7 +424,7 @@ $breakpoint-md: 768px;
   height: 26px;
   border-radius: 50%;
   background-color: #e5252c;
-  color: #fff;
+  color: var(--Branco);
   font-weight: 700;
   font-size: 15px;
   line-height: 1;

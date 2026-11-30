@@ -75,7 +75,7 @@ $breakpoint-md: 768px;
 }
 
 .lab-card {
-  background: #ffffff;
+  background: var(--Branco);
   overflow: hidden;
   transition: all 0.3s ease;
   height: 100%;
@@ -101,7 +101,7 @@ $breakpoint-md: 768px;
     width: 100%;
     padding-top: 65%; // proporção da imagem
     overflow: hidden;
-    background-color: var(--Cinza_C, #f5f5f5);
+    background-color: var(--Cinza_C);
   }
 
   &__image {
@@ -177,7 +177,7 @@ $breakpoint-md: 768px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: var(--Branco);
 
     .bi {
       font-size: 1.2rem;

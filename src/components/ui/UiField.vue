@@ -173,7 +173,7 @@ export default {
 }
 
 .invalid-feedback {
-  color: #bc1518;
+  color: var(--Negativo_E);
   font-size: 12px;
   font-style: normal;
   font-weight: 400;

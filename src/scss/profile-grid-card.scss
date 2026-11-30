@@ -202,7 +202,7 @@ $profile-grid-shimmer: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 
 
   &--delete:hover {
     background-color: #dc3545;
-    color: #fff;
+    color: var(--Branco);
   }
 }
 
