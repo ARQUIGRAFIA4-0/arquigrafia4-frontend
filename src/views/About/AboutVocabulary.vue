@@ -468,14 +468,14 @@ export default {
   border-radius: 5px;
   border: 1px solid var(--Laranja_E, #AA4F28);
   background: var(--Laranja_E, #AA4F28);
-  color: #fff;
+  color: var(--Branco);
   text-decoration: none;
   width: fit-content;
   margin: 16px 0;
 }
 
 .about-vocabulary__button:hover {
-  color: #fff;
+  color: var(--Branco);
   text-decoration: none;
 }
 

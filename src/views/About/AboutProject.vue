@@ -244,7 +244,7 @@ $breakpoint-md: 768px;
   &__button {
     background: var(--Laranja_E, #AA4F28);
     border: 1px solid var(--Laranja_E, #AA4F28);
-    color: #FFFFFF;
+    color: var(--Branco);
     font-weight: 400;
     font-size: 14px;
     line-height: 150%;
