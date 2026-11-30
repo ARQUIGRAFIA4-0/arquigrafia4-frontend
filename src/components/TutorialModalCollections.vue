@@ -219,7 +219,7 @@ onUnmounted(() => {
   justify-content: center;
   border: none;
   background: transparent;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
   padding: 0;
   cursor: pointer;
 }

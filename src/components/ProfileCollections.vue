@@ -238,7 +238,7 @@ watch(
   font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
 }
 
 .profile-collections__state--error {

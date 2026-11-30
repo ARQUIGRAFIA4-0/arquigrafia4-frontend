@@ -286,7 +286,7 @@ defineExpose({ focusSearch });
   border: 0;
   white-space: nowrap;
   font-size: 1rem;
-  color: var(--Preto, #1a1a1a);
+  color: var(--Preto);
 
   strong {
     font-weight: 700;
@@ -333,7 +333,7 @@ defineExpose({ focusSearch });
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--Laranja_M, #c0622a);
+  background-color: var(--Laranja_M);
   border: 1.5px solid var(--Branco, #fff);
 }
 
@@ -341,7 +341,7 @@ defineExpose({ focusSearch });
   flex-shrink: 0;
   font-size: 1.5rem;
   line-height: 1;
-  color: var(--Preto, #1a1a1a);
+  color: var(--Preto);
 }
 
 .collections-toolbar__search-input {
@@ -353,12 +353,12 @@ defineExpose({ focusSearch });
   outline: none;
   background: transparent;
   font-size: 1rem;
-  color: var(--Preto, #1a1a1a);
+  color: var(--Preto);
   padding: 0.25rem 0.75rem;
 
   &::placeholder {
     font-style: italic;
-    color: var(--Cinza_M, #a6a6a6);
+    color: var(--Cinza_M);
   }
 
   &:focus-visible {
@@ -376,14 +376,14 @@ defineExpose({ focusSearch });
   justify-content: center;
   border: none;
   border-radius: 0.25rem;
-  background-color: var(--Preto, #1a1a1a);
+  background-color: var(--Preto);
   color: var(--Branco, #fff);
   flex-shrink: 0;
 
   &:hover {
     opacity: 0.85;
     color: var(--Branco, #fff);
-    background-color: var(--Preto, #1a1a1a);
+    background-color: var(--Preto);
   }
 }
 
@@ -395,7 +395,7 @@ defineExpose({ focusSearch });
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  background-color: var(--Laranja_M, #c0622a);
+  background-color: var(--Laranja_M);
   color: var(--Branco, #fff);
   padding: 0.25rem 0.625rem;
   border-radius: 0.25rem;
@@ -410,9 +410,9 @@ defineExpose({ focusSearch });
   justify-content: center;
   gap: 0.375rem;
   padding: 0.25rem 0.688rem;
-  border: 1px solid var(--Cinza_M, #a6a6a6);
+  border: 1px solid var(--Cinza_M);
   background-color: transparent;
-  color: var(--Preto, #1a1a1a);
+  color: var(--Preto);
   font-size: 0.875rem;
   cursor: pointer;
 
@@ -423,7 +423,7 @@ defineExpose({ focusSearch });
 
   &:hover {
     color: var(--Branco, #fff);
-    background-color: var(--Preto, #1a1a1a);
+    background-color: var(--Preto);
   }
 }
 
@@ -444,7 +444,7 @@ defineExpose({ focusSearch });
   align-items: center;
   gap: 0.5rem;
   font-size: 1.25rem;
-  color: var(--Preto, #1a1a1a);
+  color: var(--Preto);
   background: transparent;
   border: none;
   padding: 0;
@@ -517,7 +517,7 @@ defineExpose({ focusSearch });
 .collections-offcanvas__radio-input {
   width: 12px;
   height: 12px;
-  accent-color: var(--Preto, #1a1a1a);
+  accent-color: var(--Preto);
   cursor: pointer;
 }
 
@@ -551,11 +551,11 @@ defineExpose({ focusSearch });
 }
 
 .collections-offcanvas__btn-voltar {
-  border: 1px solid var(--Preto, #1a1a1a);
+  border: 1px solid var(--Preto);
 }
 
 .collections-offcanvas__btn-salvar {
-  background-color: var(--Preto, #1a1a1a);
+  background-color: var(--Preto);
   color: var(--Branco, #fff);
 }
 </style>

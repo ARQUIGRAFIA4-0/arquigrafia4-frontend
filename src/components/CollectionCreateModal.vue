@@ -298,8 +298,8 @@
   box-sizing: border-box;
   padding: 12px 12px 12px 16px;
   border-radius: 4px;
-  background: #356407;
-  color: var(--branco, #fff);
+  background: var(--Positivo_E);
+  color: var(--Branco);
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -389,7 +389,7 @@
   justify-content: center;
   border: none;
   background: transparent;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
   padding: 0;
   cursor: pointer;
 }
@@ -415,7 +415,7 @@
   font-size: 20px;
   font-weight: 500;
   line-height: 1.5;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
 }
 
 .collection-modal__body {
@@ -451,7 +451,7 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
-  color: #212529;
+  color: var(--Gray-900);
 }
 
 .collection-modal__label-help {
@@ -460,7 +460,7 @@
   height: 12px;
   align-items: center;
   justify-content: center;
-  color: #212529;
+  color: var(--Gray-900);
 }
 
 .collection-modal__label-help .bi {
@@ -471,7 +471,7 @@
 .collection-modal__input,
 .collection-modal__textarea {
   width: 100%;
-  border: 0.75px solid var(--preto, #1f1f1f);
+  border: 0.75px solid var(--Preto);
   border-radius: 5px;
   background: var(--Off_white);
   box-sizing: border-box;
@@ -480,7 +480,7 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  color: #212529;
+  color: var(--Gray-900);
 }
 
 .collection-modal__input {
@@ -493,7 +493,7 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  color: #212529;
+  color: var(--Gray-900);
   cursor: pointer;
 }
 
@@ -504,7 +504,7 @@
 
 .collection-modal__input::placeholder,
 .collection-modal__textarea::placeholder {
-  color: #636262;
+  color: var(--Cinza_M);
   font-style: italic;
 }
 
@@ -522,7 +522,7 @@
   font-size: 10px;
   font-weight: 400;
   line-height: 16px;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
 }
 
 .collection-modal__hint--left {
@@ -564,14 +564,14 @@
 
 .collection-modal__btn--secondary {
   background: var(--Off_white);
-  border-color: var(--cinza_e, #2f2f2f);
-  color: var(--cinza_e, #2f2f2f);
+  border-color: var(--Cinza_E);
+  color: var(--Cinza_E);
 }
 
 .collection-modal__btn--primary {
-  background: var(--cinza_e, #2f2f2f);
-  border-color: var(--cinza_e, #2f2f2f);
-  color: var(--branco, #ffffff);
+  background: var(--Cinza_E);
+  border-color: var(--Cinza_E);
+  color: var(--Branco);
 }
 
 .collection-modal__btn:disabled {
