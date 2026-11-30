@@ -1,35 +1,6 @@
 <template>
   <div>
-    <div class="tabs-container">
-      <ul class="nav nav-underline tabs-nav">
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'acervo' }]"
-            :aria-current="activeTab === 'acervo' ? 'page' : undefined" data-label="Acervo"
-            @click="navigateToCollection">
-            Acervo
-          </button>
-        </li>
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'colecoes' }]"
-            :aria-current="activeTab === 'colecoes' ? 'page' : undefined" data-label="Coleções"
-            @click="navigateToColecoes">
-            Coleções
-          </button>
-        </li>
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'lab' }]"
-            :aria-current="activeTab === 'lab' ? 'page' : undefined" data-label="Lab" @click="navigateToLab">
-            Lab
-          </button>
-        </li>
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'rede' }]"
-            :aria-current="activeTab === 'rede' ? 'page' : undefined" data-label="Rede" @click="navigateToRede">
-            Rede
-          </button>
-        </li>
-      </ul>
-    </div>
+    <ExploreTabs :active="activeTab" style="--explore-tabs-spacing: 4px" />
 
     <template v-if="activeTab === 'acervo'">
       <template v-if="hasNoResults">
@@ -184,6 +155,7 @@ import ViewGrid from "@/components/homepage/ViewGrid.vue";
 import ViewMap from "@/components/homepage/ViewMap.vue";
 import ViewMosaic from "@/components/homepage/ViewMosaic.vue";
 import NoSearchResults from "@/components/homepage/NoSearchResults.vue";
+import ExploreTabs from "@/components/homepage/ExploreTabs.vue";
 import { useBreakpoints } from "@vueuse/core";
 import {
   selectionToViewMode,
@@ -493,22 +465,6 @@ function updateRoute(selection) {
     query: route.query,
     hash: route.hash,
   });
-}
-
-function navigateToCollection() {
-  router.push("/explore/acervo/mosaic");
-}
-
-function navigateToLab() {
-  router.push("/explore/lab");
-}
-
-function navigateToRede() {
-  router.push("/explore/rede");
-}
-
-function navigateToColecoes() {
-  router.push("/explore/colecoes");
 }
 
 function handleViewChange({ selection }) {
@@ -1025,23 +981,6 @@ $breakpoint-md: 768px;
 
 .container {
   min-height: 100vh;
-}
-
-.tabs-container {
-  display: flex;
-  justify-content: flex-start;
-  padding-left: 1rem;
-  padding-right: 1rem;
-
-  @include md {
-    padding-left: 50px;
-    padding-right: 50px;
-  }
-}
-
-.tabs-nav {
-  max-width: 560px;
-  margin-bottom: 4px;
 }
 
 .container-grid {

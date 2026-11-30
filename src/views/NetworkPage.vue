@@ -1,35 +1,6 @@
 <template>
   <section class="network-page">
-    <div class="tabs-container">
-      <ul class="nav nav-underline tabs-nav">
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'acervo' }]"
-            :aria-current="activeTab === 'acervo' ? 'page' : undefined" data-label="Acervo"
-            @click="navigateToCollection">
-            Acervo
-          </button>
-        </li>
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'colecoes' }]"
-            :aria-current="activeTab === 'colecoes' ? 'page' : undefined" data-label="Coleções"
-            @click="navigateToColecoes">
-            Coleções
-          </button>
-        </li>
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'lab' }]"
-            :aria-current="activeTab === 'lab' ? 'page' : undefined" data-label="Lab" @click="navigateToLab">
-            Lab
-          </button>
-        </li>
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'rede' }]"
-            :aria-current="activeTab === 'rede' ? 'page' : undefined" data-label="Rede" @click="navigateToRede">
-            Rede
-          </button>
-        </li>
-      </ul>
-    </div>
+    <ExploreTabs active="rede" flush style="--explore-tabs-spacing: 0" />
 
     <div ref="gridRef" class="user-grid">
       <div v-if="isLoading && results.length === 0" class="user-masonry" aria-hidden="true">
@@ -100,8 +71,8 @@ import { ref, onMounted, onBeforeUnmount, computed, nextTick } from "vue";
 import ColletiveCardNetwork from "../components/network/ColletiveCardNetwork.vue";
 import UserCardNetwork from "../components/network/UserCardNetwork.vue";
 import NetworkToolbar from "../components/network/NetworkToolbar.vue";
+import ExploreTabs from "@/components/homepage/ExploreTabs.vue";
 import { useNetworksStore } from "@/store/networks";
-import { useRoute, useRouter } from "vue-router";
 
 const store = useNetworksStore();
 
@@ -111,8 +82,6 @@ const COLUMN_GAP = 16;
 const MIN_COLUMNS = 2;
 const MAX_COLUMNS = 6;
 
-const route = useRoute();
-const router = useRouter();
 const results = ref([]);
 const isLoading = ref(false);
 const hasReachedEnd = ref(false);
@@ -203,30 +172,6 @@ const skeletonColumns = computed(() => {
 /**
  * End: Modo de exibição do grid
  */
-
-const activeTab = computed(() => {
-  const path = route.path;
-  if (path.includes("/acervo")) return "acervo";
-  if (path.includes("/lab")) return "lab";
-  if (path.includes("/rede")) return "rede";
-  return "";
-});
-
-function navigateToCollection() {
-  router.push("/explore/acervo/mosaic");
-}
-
-function navigateToLab() {
-  router.push("/explore/lab");
-}
-
-function navigateToRede() {
-  router.push("/explore/rede");
-}
-
-function navigateToColecoes() {
-  router.push("/explore/colecoes");
-}
 
 const filterMap = {
   todos: undefined,

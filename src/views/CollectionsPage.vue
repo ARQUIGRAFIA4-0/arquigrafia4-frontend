@@ -1,35 +1,6 @@
 <template>
   <section class="collections-page">
-    <div class="tabs-container">
-      <ul class="nav nav-underline tabs-nav">
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'acervo' }]"
-            :aria-current="activeTab === 'acervo' ? 'page' : undefined" data-label="Acervo"
-            @click="navigateToCollection">
-            Acervo
-          </button>
-        </li>
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'colecoes' }]"
-            :aria-current="activeTab === 'colecoes' ? 'page' : undefined" data-label="Coleções"
-            @click="navigateToColecoes">
-            Coleções
-          </button>
-        </li>
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'lab' }]"
-            :aria-current="activeTab === 'lab' ? 'page' : undefined" data-label="Lab" @click="navigateToLab">
-            Lab
-          </button>
-        </li>
-        <li class="nav-item">
-          <button :class="['nav-link', { active: activeTab === 'rede' }]"
-            :aria-current="activeTab === 'rede' ? 'page' : undefined" data-label="Rede" @click="navigateToRede">
-            Rede
-          </button>
-        </li>
-      </ul>
-    </div>
+    <ExploreTabs active="colecoes" @reselect="clearAll" />
 
     <div class="collections-page__content">
       <p class="visually-hidden" role="status" aria-live="polite">{{ statusMessage }}</p>
@@ -90,6 +61,7 @@ import CollectionCard from "@/components/collection/CollectionCard.vue";
 import CollectionsToolbar from "@/components/collection/CollectionsToolbar.vue";
 import ProfileGridSkeleton from "@/components/ProfileGridSkeleton.vue";
 import NoSearchResults from "@/components/homepage/NoSearchResults.vue";
+import ExploreTabs from "@/components/homepage/ExploreTabs.vue";
 import { usePublicAlbumsInfiniteQuery } from "@/composables/usePublicAlbumsInfiniteQuery";
 import {
   DEFAULT_COLLECTION_PERCURSO_FILTER,
@@ -99,24 +71,6 @@ import {
 const LOAD_MORE_MARGIN = "400px";
 
 const router = useRouter();
-
-const activeTab = "colecoes";
-
-function navigateToCollection() {
-  router.push("/explore/acervo/mosaic");
-}
-
-function navigateToLab() {
-  router.push("/explore/lab");
-}
-
-function navigateToRede() {
-  router.push("/explore/rede");
-}
-
-function navigateToColecoes() {
-  clearAll();
-}
 
 const filterQuery = useRouteQuery("percurso", DEFAULT_COLLECTION_PERCURSO_FILTER);
 const searchQuery = useRouteQuery("q", "");
@@ -238,23 +192,6 @@ $breakpoint-md: 768px;
 .collections-page {
   min-height: 100vh;
   padding-bottom: 120px;
-}
-
-.tabs-container {
-  display: flex;
-  justify-content: flex-start;
-  padding-left: 1rem;
-  padding-right: 1rem;
-
-  @include md {
-    padding-left: 50px;
-    padding-right: 50px;
-  }
-}
-
-.tabs-nav {
-  max-width: 560px;
-  margin-bottom: 12px;
 }
 
 .collections-page__content {
