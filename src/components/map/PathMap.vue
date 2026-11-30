@@ -1066,7 +1066,7 @@ watch(
   background: rgba(250, 249, 249, 0.7);
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
 }
 
 /* Aviso de localização e dica da rota empilhados no canto inferior esquerdo. */
@@ -1095,7 +1095,7 @@ watch(
   background: rgba(255, 255, 255, 0.92);
   font-family: "DM Sans", sans-serif;
   font-size: 12px;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
 }
 
 .path-map__points-panel {
@@ -1133,7 +1133,7 @@ watch(
   padding: 10px 10px 10px 14px;
   border-radius: 999px;
   background: rgba(31, 31, 31, 0.94);
-  color: #fff;
+  color: var(--Branco);
   font-family: "DM Sans", sans-serif;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(6px);
@@ -1148,7 +1148,7 @@ watch(
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #aa4f28;
+  background: var(--Laranja_E);
   animation: path-pick-icon 1.4s ease-in-out infinite;
 }
 
@@ -1179,7 +1179,7 @@ watch(
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
   background: transparent;
-  color: #fff;
+  color: var(--Branco);
   font-family: inherit;
   font-size: 13px;
   cursor: pointer;
@@ -1191,7 +1191,7 @@ watch(
 }
 
 .path-map__pick-cancel:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--Branco);
   outline-offset: 2px;
 }
 
@@ -1199,7 +1199,7 @@ watch(
   padding: 1px 6px;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.18);
-  color: #fff;
+  color: var(--Branco);
   font-family: inherit;
   font-size: 11px;
 }
@@ -1231,7 +1231,7 @@ watch(
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 2px solid #aa4f28;
+  border: 2px solid var(--Laranja_E);
   animation: path-pick-pulse 1.4s ease-out infinite;
 }
 

@@ -331,11 +331,11 @@ function onTitleKeydown(event, stop) {
 
 .path-points-panel__item:hover .path-points-panel__handle,
 .path-points-panel__handle:focus-visible {
-  color: #2f2f2f;
+  color: var(--Cinza_E);
 }
 
 .path-points-panel__handle:focus-visible {
-  outline: 2px solid #2f2f2f;
+  outline: 2px solid var(--Cinza_E);
   outline-offset: 1px;
 }
 
@@ -366,7 +366,7 @@ function onTitleKeydown(event, stop) {
 
 .path-points-panel__item--chosen {
   border-radius: 6px;
-  background: #fff;
+  background: var(--Branco);
 }
 
 .path-points-panel__pin {
@@ -428,7 +428,7 @@ function onTitleKeydown(event, stop) {
   padding: 0 4px;
   border: 1px solid #b3b3b3;
   border-radius: 4px;
-  background: #fff;
+  background: var(--Branco);
   color: #000;
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
@@ -438,7 +438,7 @@ function onTitleKeydown(event, stop) {
 }
 
 .path-points-panel__title-input:focus {
-  border-color: #2f2f2f;
+  border-color: var(--Cinza_E);
 }
 
 .path-points-panel__icon-btn {
