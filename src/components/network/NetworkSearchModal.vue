@@ -181,15 +181,15 @@ $breakpoint-md: 768px;
 .search-modal__input-row {
   display: flex;
   align-items: stretch;
-  border: 1px solid var(--Cinza_C, #d9d9d9);
+  border: 1px solid var(--Cinza_C);
   border-radius: 0.375rem;
   overflow: hidden;
 }
 
 .search-modal__clear-btn {
   background-color: transparent;
-  color: var(--Preto, #1a1a1a);
-  border: 1px solid var(--Cinza_M, #a6a6a6);
+  color: var(--Preto);
+  border: 1px solid var(--Cinza_M);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -205,7 +205,7 @@ $breakpoint-md: 768px;
 
   &:hover {
     color: var(--Branco, #fff);
-    background-color: var(--Preto, #1a1a1a);
+    background-color: var(--Preto);
   }
 
 }
@@ -217,11 +217,11 @@ $breakpoint-md: 768px;
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
   background: transparent;
-  color: var(--Preto, #1a1a1a);
+  color: var(--Preto);
   min-width: 0;
 
   &::placeholder {
-    color: var(--Cinza_M, #a6a6a6);
+    color: var(--Cinza_M);
     font-style: italic;
   }
 }
@@ -236,7 +236,7 @@ $breakpoint-md: 768px;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--Laranja_M, #c0622a);
+  background-color: var(--Laranja_M);
   color: var(--Branco, #fff);
   padding: 0.375rem 0.75rem;
   border-radius: 0.25rem;
@@ -255,7 +255,7 @@ $breakpoint-md: 768px;
 
 .network-offcanvas__btn-voltar {
   flex: 1;
-  border: 1px solid var(--Preto, #1a1a1a);
+  border: 1px solid var(--Preto);
   border-radius: 0.5rem;
   font-size: 0.875rem;
   display: flex;
@@ -269,7 +269,7 @@ $breakpoint-md: 768px;
 
 .network-offcanvas__btn-salvar {
   flex: 1;
-  background-color: var(--Preto, #1a1a1a);
+  background-color: var(--Preto);
   color: var(--Branco, #fff);
   border-radius: 0.5rem;
   font-size: 0.875rem;

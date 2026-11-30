@@ -439,7 +439,7 @@ $breakpoint-sm: 425px;
 .network-page__end-msg,
 .network-page__empty-msg {
   text-align: center;
-  color: var(--Cinza_M, #a6a6a6);
+  color: var(--Cinza_M);
   font-size: 0.875rem;
   margin-top: 2rem;
 }

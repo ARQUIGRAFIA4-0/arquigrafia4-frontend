@@ -279,7 +279,7 @@ $breakpoint-sm: 425px;
 }
 
 .network-toolbar__search-icon {
-  color: var(--Cinza_M, #a6a6a6);
+  color: var(--Cinza_M);
   font-size: 1rem;
   flex-shrink: 0;
 }
@@ -303,7 +303,7 @@ $breakpoint-sm: 425px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--Laranja_M, #c0622a);
+  background-color: var(--Laranja_M);
   border: 1.5px solid var(--Branco, #fff);
 }
 
@@ -313,14 +313,14 @@ $breakpoint-sm: 425px;
   border-radius: 5px;
   background: transparent;
   font-size: 0.875rem;
-  color: var(--Preto, #1a1a1a);
+  color: var(--Preto);
   flex: 1;
   min-width: 0;
   padding: 0.281rem 0.625rem;
 }
 
 .network-toolbar__search-input::placeholder {
-  color: var(--Cinza_M, #a6a6a6);
+  color: var(--Cinza_M);
 }
 
 .network-toolbar__search-btn {
@@ -331,7 +331,7 @@ $breakpoint-sm: 425px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--Preto, #1a1a1a);
+  background-color: var(--Preto);
   color: var(--Branco, #fff);
   border: none;
   border-radius: 0.375rem;
@@ -359,7 +359,7 @@ $breakpoint-sm: 425px;
   align-items: center;
   gap: 0.5rem;
   font-size: 1.25rem;
-  color: var(--Preto, #1a1a1a);
+  color: var(--Preto);
   background: transparent;
   border: none;
   padding: 0;
@@ -432,7 +432,7 @@ $breakpoint-sm: 425px;
 .network-offcanvas__radio-input {
   width: 12px;
   height: 12px;
-  accent-color: var(--Preto, #1a1a1a);
+  accent-color: var(--Preto);
   cursor: pointer;
 }
 
@@ -450,7 +450,7 @@ $breakpoint-sm: 425px;
 
 .network-offcanvas__btn-voltar {
   flex: 1;
-  border: 1px solid var(--Preto, #1a1a1a);
+  border: 1px solid var(--Preto);
   border-radius: 0.5rem;
   font-size: 0.875rem;
   display: flex;
@@ -464,7 +464,7 @@ $breakpoint-sm: 425px;
 
 .network-offcanvas__btn-salvar {
   flex: 1;
-  background-color: var(--Preto, #1a1a1a);
+  background-color: var(--Preto);
   color: var(--Branco, #fff);
   border-radius: 0.5rem;
   font-size: 0.875rem;
@@ -487,8 +487,8 @@ $breakpoint-sm: 425px;
 
 .network-toolbar__chip--clear {
   background-color: transparent;
-  color: var(--Preto, #1a1a1a);
-  border: 1px solid var(--Cinza_M, #a6a6a6);
+  color: var(--Preto);
+  border: 1px solid var(--Cinza_M);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -504,12 +504,12 @@ $breakpoint-sm: 425px;
 
   &:hover {
     color: var(--Branco, #fff);
-    background-color: var(--Preto, #1a1a1a);
+    background-color: var(--Preto);
   }
 }
 
 .network-toolbar__search-icon-static {
-  color: var(--Cinza_M, #a6a6a6);
+  color: var(--Cinza_M);
   font-size: 1rem;
   flex-shrink: 0;
 }
@@ -518,7 +518,7 @@ $breakpoint-sm: 425px;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--Laranja_M, #c0622a);
+  background-color: var(--Laranja_M);
   color: var(--Branco, #fff);
   padding: 0.25rem 0.625rem;
   border-radius: 0.25rem;
