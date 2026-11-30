@@ -241,8 +241,8 @@ $breakpoint-md: 768px;
   column-gap: 2rem;
   row-gap: 1rem;
   width: 100%;
-  background-color: #faf9f9;
-  border: 2px solid #636262;
+  background-color: var(--Off_white);
+  border: 2px solid var(--Cinza_M);
   border-radius: 7px;
   border-width: 2px;
   padding: 20px;
@@ -261,7 +261,7 @@ $breakpoint-md: 768px;
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    border: 1px solid #2f2f2f;
+    border: 1px solid var(--Cinza_E);
     cursor: pointer;
 
     &:hover {
@@ -404,8 +404,8 @@ $breakpoint-md: 768px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: #faf9f9;
-  border: 2px solid #636262;
+  background-color: var(--Off_white);
+  border: 2px solid var(--Cinza_M);
   width: 100%;
   border-radius: 7px;
   border-width: 2px;
@@ -437,7 +437,7 @@ $breakpoint-md: 768px;
 
   &__icon {
     font-size: 50px;
-    color: #0f59a5;
+    color: var(--Azul_E);
   }
 
   &__instructions {

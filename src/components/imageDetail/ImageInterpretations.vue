@@ -290,7 +290,7 @@ $breakpoint-md: 770px;
     font-size: 1.25rem;
     font-weight: 400;
     line-height: 1.5;
-    color: var(--Preto, #1a1a1a);
+    color: var(--Preto);
     margin: 0;
     margin-bottom: 20px;
 
@@ -365,7 +365,7 @@ $breakpoint-md: 770px;
 
   &__label {
     font-size: 1rem;
-    color: var(--Preto, #1a1a1a);
+    color: var(--Preto);
     font-weight: 500;
     line-height: 1.5;
     white-space: nowrap;
@@ -512,8 +512,8 @@ $breakpoint-md: 770px;
   }
 
   &__submit {
-    background-color: var(--Preto, #1a1a1a);
-    color: #fff;
+    background-color: var(--Preto);
+    color: var(--Branco);
     font-size: 0.875rem;
     font-weight: 400;
     border: none;
@@ -660,7 +660,7 @@ $breakpoint-md: 770px;
   }
 
   &__info-icon {
-    color: var(--Preto, #1a1a1a);
+    color: var(--Preto);
     flex-shrink: 0;
 
     .bi {

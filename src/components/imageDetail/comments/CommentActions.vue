@@ -80,7 +80,7 @@ defineEmits(['like', 'reply', 'edit', 'delete', 'report'])
 
       &:hover,
       &.comment-actions__btn--liked {
-        color: var(--Laranja_E, #ff7f00);
+        color: var(--Laranja_E);
       }
 
       & span {
@@ -92,13 +92,13 @@ defineEmits(['like', 'reply', 'edit', 'delete', 'report'])
       transform: scaleX(-1);
 
       &:hover {
-        color: var(--Laranja_E, #ff7f00);
+        color: var(--Laranja_E);
       }
     }
 
     &--edit {
       &:hover {
-        color: var(--Laranja_E, #ff7f00);
+        color: var(--Laranja_E);
       }
     }
 
@@ -110,7 +110,7 @@ defineEmits(['like', 'reply', 'edit', 'delete', 'report'])
 
     &--report {
       &:hover {
-        color: var(--Laranja_E, #ff7f00);
+        color: var(--Laranja_E);
       }
     }
   }

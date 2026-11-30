@@ -31,7 +31,7 @@ defineEmits(['cancel', 'confirm'])
 
 <style lang="scss" scoped>
 .comment-delete-modal {
-  background: #fff;
+  background: var(--Branco);
   border-radius: 1rem;
   padding: 1rem;
   width: 90%;
@@ -92,7 +92,7 @@ defineEmits(['cancel', 'confirm'])
     & .btn-delete {
       flex: 1;
       background-color: var(--Preto);
-      color: #fff;
+      color: var(--Branco);
 
       &:hover {
         background-color: var(--Cinza_E);
@@ -105,7 +105,7 @@ defineEmits(['cancel', 'confirm'])
 
       &:hover {
         background-color: var(--Cinza_M);
-        color: #fff;
+        color: var(--Branco);
       }
     }
   }

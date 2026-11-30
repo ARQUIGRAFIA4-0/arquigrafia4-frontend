@@ -154,7 +154,7 @@ watch(
   gap: 16px;
   overflow: clip;
   border-radius: 16px;
-  background: var(--off_white, #faf9f9);
+  background: var(--Off_white);
   box-shadow: 4px 4px 8px 0 rgba(0, 0, 0, 0.1);
   box-sizing: border-box;
 }
@@ -183,7 +183,7 @@ watch(
   font-family: "DM Sans", sans-serif;
   font-size: 20px;
   font-weight: 500;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
   line-height: 1.5;
   text-align: left;
   overflow-wrap: break-word;
@@ -218,9 +218,9 @@ watch(
   position: absolute;
   width: 100px;
   height: 75px;
-  border: 1px solid var(--cinza_e, #2f2f2f);
+  border: 1px solid var(--Cinza_E);
   border-radius: 4px;
-  background: var(--off_white, #faf9f9);
+  background: var(--Off_white);
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -256,7 +256,7 @@ watch(
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-weight: 400;
-  color: #212529;
+  color: var(--Gray-900);
   line-height: 1.25;
   text-align: left;
   overflow-wrap: break-word;
@@ -293,15 +293,15 @@ watch(
 }
 
 .favorite-modal__btn--secondary {
-  background: var(--off_white, #faf9f9);
-  border-color: var(--cinza_e, #2f2f2f);
-  color: var(--cinza_e, #2f2f2f);
+  background: var(--Off_white);
+  border-color: var(--Cinza_E);
+  color: var(--Cinza_E);
 }
 
 .favorite-modal__btn--primary {
-  background: var(--cinza_e, #2f2f2f);
-  border-color: var(--cinza_e, #2f2f2f);
-  color: var(--branco, #fff);
+  background: var(--Cinza_E);
+  border-color: var(--Cinza_E);
+  color: var(--Branco);
 }
 
 /* Mobile: botões empilhados, com a ação principal em cima e cancelar embaixo. */

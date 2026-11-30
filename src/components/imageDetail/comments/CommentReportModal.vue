@@ -85,7 +85,7 @@ $breakpoint-md: 768px;
 }
 
 .comment-report-modal {
-  background: #fff;
+  background: var(--Branco);
   border-radius: 1rem;
   // padding: 2rem 3rem 0 3rem;
   width: 90%;
@@ -231,7 +231,7 @@ $breakpoint-md: 768px;
   &__submit {
     flex: 1;
     background-color: var(--Cinza_E);
-    color: #fff;
+    color: var(--Branco);
     font-size: 0.875rem;
 
     &:hover:not(:disabled) {

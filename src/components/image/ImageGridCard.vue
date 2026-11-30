@@ -97,7 +97,7 @@ const formattedDate = computed(() => formatImageDate(props.item?.dates));
 }
 
 .image-grid-card--selected {
-  background: var(--Laranja_C, #f3e7dc);
+  background: var(--Laranja_C);
 }
 
 .image-grid-card__image-wrapper {

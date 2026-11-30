@@ -280,7 +280,7 @@ onUnmounted(() => {
   background-color: rgba(0, 0, 0, 0.222);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(2px);
-  color: #fff;
+  color: var(--Branco);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -347,7 +347,7 @@ onUnmounted(() => {
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: #fff;
+  color: var(--Branco);
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -358,7 +358,7 @@ onUnmounted(() => {
 
 .preview-action-btn:hover {
   background-color: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  color: var(--Branco);
 }
 
 .preview-action-btn:focus-visible {
@@ -449,7 +449,7 @@ onUnmounted(() => {
 }
 
 .preview-thumb--add {
-  border: 1px solid #2f2f2f;
+  border: 1px solid var(--Cinza_E);
   background-color: transparent;
   color: #575757;
 }
@@ -482,7 +482,7 @@ onUnmounted(() => {
   font-size: 31px;
   /* ~45% da altura do thumbnail (70px) */
   line-height: 1;
-  color: #fff;
+  color: var(--Branco);
 }
 
 .preview-pagination {
@@ -509,7 +509,7 @@ onUnmounted(() => {
 
 .preview-pagination__item.is-active {
   background-color: var(--Laranja_E);
-  color: #fff;
+  color: var(--Branco);
 }
 
 @media (max-width: 767px) {

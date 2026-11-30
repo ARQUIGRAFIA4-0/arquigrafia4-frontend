@@ -310,20 +310,20 @@ function submit() {
   padding: 6px 12px !important;
 
   border-radius: 6px !important;
-  border: 1px solid #1f1f1f !important;
-  background: var(--off_white, #faf9f9) !important;
+  border: 1px solid var(--Preto) !important;
+  background: var(--Off_white) !important;
 
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  color: #212529 !important;
+  color: var(--Gray-900) !important;
 
   box-shadow: none !important;
 }
 
 .report-modal__dropdown-placeholder {
-  color: #636262;
+  color: var(--Cinza_M);
   font-style: italic;
 }
 
@@ -331,9 +331,9 @@ function submit() {
 .report-modal__dropdown-btn.show,
 .report-modal__dropdown-btn:active,
 .report-modal__dropdown-btn:focus {
-  background: #1f1f1f !important;
-  border-color: #1f1f1f !important;
-  color: #ffffff !important;
+  background: var(--Preto) !important;
+  border-color: var(--Preto) !important;
+  color: var(--Branco) !important;
   box-shadow: none !important;
 }
 
@@ -344,7 +344,7 @@ function submit() {
 
 /* seta branca quando aberto */
 .report-modal__dropdown-btn.show::after {
-  border-top-color: #ffffff !important;
+  border-top-color: var(--Branco) !important;
 }
 
 /* menu igual */
@@ -371,7 +371,7 @@ function submit() {
   gap: 16px;
   overflow: clip;
   border-radius: 16px;
-  background: var(--off_white, #faf9f9);
+  background: var(--Off_white);
   box-shadow: 4px 4px 8px 0 rgba(0, 0, 0, 0.1);
 }
 
@@ -400,7 +400,7 @@ function submit() {
   font-size: 20px;
   font-weight: 500;
   line-height: 1.5;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
 }
 
 .report-modal__content {
@@ -437,7 +437,7 @@ function submit() {
 }
 
 .report-modal__thumb--placeholder {
-  background: var(--Cinza_C, #e0e0e0);
+  background: var(--Cinza_C);
 }
 
 .report-modal__intro-text {
@@ -448,7 +448,7 @@ function submit() {
   font-size: 14px;
   font-weight: 400;
   line-height: 1.25;
-  color: #212529;
+  color: var(--Gray-900);
 }
 
 .report-modal__field {
@@ -474,7 +474,7 @@ function submit() {
   font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
-  color: #212529;
+  color: var(--Gray-900);
 }
 
 .report-modal__hint {
@@ -484,7 +484,7 @@ function submit() {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  color: #212529;
+  color: var(--Gray-900);
 }
 
 .report-modal__hint .bi {
@@ -497,8 +497,8 @@ function submit() {
   height: var(--control-height-desk, 38px);
   min-height: var(--control-height-desk, 38px);
   box-sizing: border-box;
-  background: var(--off_white, #faf9f9);
-  border: 0.75px solid var(--preto, #1f1f1f);
+  background: var(--Off_white);
+  border: 0.75px solid var(--Preto);
   border-radius: 5px;
   display: flex;
   align-items: center;
@@ -523,7 +523,7 @@ function submit() {
   font-weight: 400;
   font-style: normal;
   line-height: 1.5;
-  color: #212529;
+  color: var(--Gray-900);
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231f1f1f' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
@@ -534,7 +534,7 @@ function submit() {
 
 .report-modal__select--placeholder {
   font-style: italic;
-  color: #636262;
+  color: var(--Cinza_M);
 }
 
 .report-modal__select:focus {
@@ -543,7 +543,7 @@ function submit() {
 
 .report-modal__select option:not([value=""]) {
   font-style: normal;
-  color: #212529;
+  color: var(--Gray-900);
 }
 
 .report-modal__radios {
@@ -572,7 +572,7 @@ function submit() {
   height: 12px;
   margin: 0;
   flex-shrink: 0;
-  accent-color: #1f1f1f;
+  accent-color: var(--Preto);
 }
 
 .report-modal__radio-label {
@@ -580,7 +580,7 @@ function submit() {
   font-size: 12px;
   font-weight: 500;
   line-height: 1.25;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
   white-space: nowrap;
 }
 
@@ -590,15 +590,15 @@ function submit() {
   box-sizing: border-box;
   resize: vertical;
   min-height: 120px;
-  background: var(--off_white, #faf9f9);
-  border: 0.75px solid var(--preto, #1f1f1f);
+  background: var(--Off_white);
+  border: 0.75px solid var(--Preto);
   border-radius: 5px;
   padding: 6px 10px;
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  color: #212529;
+  color: var(--Gray-900);
 }
 
 .report-modal__textarea::placeholder {
@@ -607,7 +607,7 @@ function submit() {
   font-style: italic;
   font-weight: 400;
   line-height: 1.5;
-  color: #636262;
+  color: var(--Cinza_M);
 }
 
 .report-modal__textarea:focus {
@@ -648,15 +648,15 @@ function submit() {
 }
 
 .report-modal__btn--secondary {
-  background: var(--off_white, #faf9f9);
-  border-color: var(--cinza_e, #2f2f2f);
-  color: var(--cinza_e, #2f2f2f);
+  background: var(--Off_white);
+  border-color: var(--Cinza_E);
+  color: var(--Cinza_E);
 }
 
 .report-modal__btn--primary {
-  background: var(--cinza_e, #2f2f2f);
-  border-color: var(--cinza_e, #2f2f2f);
-  color: var(--branco, #ffffff);
+  background: var(--Cinza_E);
+  border-color: var(--Cinza_E);
+  color: var(--Branco);
 }
 
 .report-modal__btn:disabled {

@@ -354,7 +354,7 @@ watch(
 }
 
 .album-picker__title {
-  color: #2f2f2f;
+  color: var(--Cinza_E);
   font-family: "DM Sans";
   font-size: 20px;
   font-style: normal;
@@ -374,7 +374,7 @@ watch(
   background: none;
   padding: 0;
   cursor: pointer;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
   line-height: 1;
 }
 
@@ -440,7 +440,7 @@ watch(
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #2f2f2f;
+  background: var(--Cinza_E);
 }
 
 .album-picker__scope-avatar img {
@@ -450,7 +450,7 @@ watch(
 }
 
 .album-picker__scope-initials {
-  color: #fff;
+  color: var(--Branco);
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-weight: 700;
@@ -460,7 +460,7 @@ watch(
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -468,7 +468,7 @@ watch(
 
 .album-picker__scope-chevron {
   flex-shrink: 0;
-  color: #636262;
+  color: var(--Cinza_M);
   transition: transform 0.2s ease;
 }
 
@@ -656,7 +656,7 @@ watch(
 }
 
 .album-picker__add-plus {
-  color: #fff;
+  color: var(--Branco);
   font-size: 1.125rem;
 }
 
