@@ -373,7 +373,7 @@ function onCardClick(item, event) {
 .view-grid__select-indicator--checked {
   background: var(--Laranja_E, #aa4f28);
   border-color: var(--Laranja_E, #aa4f28);
-  color: #fff;
+  color: var(--Branco);
 }
 
 .view-grid__select-overlay {
