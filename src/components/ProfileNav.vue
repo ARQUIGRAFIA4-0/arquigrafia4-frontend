@@ -117,7 +117,7 @@ $breakpoint-desk: 1425px;
     flex-shrink: 0;
 
     &.profile-nav--selected {
-      color: #aa4f28;
+      color: var(--Laranja_E);
       font-weight: 800;
       padding-bottom: 10px;
       border-bottom: 4px solid currentColor;

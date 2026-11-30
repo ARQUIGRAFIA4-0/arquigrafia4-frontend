@@ -69,7 +69,7 @@ $breakpoint-desk: 1425px;
     }
 
     &.collective-nav--selected {
-      color: #aa4f28;
+      color: var(--Laranja_E);
       font-weight: 800;
       font-size: 14px;
       line-height: 150%;
