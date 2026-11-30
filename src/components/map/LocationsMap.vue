@@ -1927,7 +1927,7 @@ onUnmounted(() => {
   height: var(--card-media-height, auto);
   aspect-ratio: 1;
   overflow: hidden;
-  background: #f8f9fa;
+  background: var(--Off_white);
 }
 
 .locations-map-card__media img {

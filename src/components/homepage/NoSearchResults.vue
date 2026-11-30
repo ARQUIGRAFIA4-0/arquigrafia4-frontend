@@ -55,13 +55,13 @@ defineEmits(["clear", "new-search"]);
 
 .icon-container .bi-signpost-split {
   font-size: 5rem;
-  color: #333;
+  color: var(--Cinza_E);
 }
 
 .question-mark {
   font-size: 2rem;
   font-weight: 600;
-  color: #333;
+  color: var(--Cinza_E);
   position: absolute;
 }
 
@@ -79,7 +79,7 @@ defineEmits(["clear", "new-search"]);
 .no-results-title {
   font-size: 1.75rem;
   font-weight: 500;
-  color: #1a1a1a;
+  color: var(--Preto);
   margin: 0 0 2rem 0;
   line-height: 1.4;
 }

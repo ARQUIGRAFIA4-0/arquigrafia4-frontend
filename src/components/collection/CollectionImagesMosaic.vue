@@ -186,7 +186,7 @@ onBeforeUnmount(() => {
 }
 
 .collection-mosaic-empty {
-  color: #666;
+  color: var(--Cinza_M);
   font-size: 14px;
   padding: 12px 0;
 }

@@ -231,7 +231,7 @@ $breakpoint-md: 768px;
   max-width: 720px;
   height: 100%;
   max-height: 100vh;
-  background-color: #fbfbfa;
+  background-color: var(--Off_white);
   border-radius: 0;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   overflow: hidden;
@@ -271,7 +271,7 @@ $breakpoint-md: 768px;
     gap: 10px;
     padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid #e6e5e3;
-    background-color: #fbfbfa;
+    background-color: var(--Off_white);
 
     @include md {
       flex-direction: row;
@@ -304,7 +304,7 @@ $breakpoint-md: 768px;
   p {
     font-size: 14px;
     line-height: 150%;
-    color: #333;
+    color: var(--Cinza_E);
     margin: 0 0 16px;
 
     @include md {

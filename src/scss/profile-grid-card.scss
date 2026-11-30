@@ -99,7 +99,7 @@ $profile-grid-shimmer: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 
   position: relative;
   padding-top: 100%;
   overflow: hidden;
-  background-color: #f8f9fa;
+  background-color: var(--Off_white);
 
   &--skeleton {
     background: $profile-grid-shimmer;

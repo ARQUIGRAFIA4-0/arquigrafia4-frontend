@@ -203,7 +203,7 @@ function formatDate(dates) {
   aspect-ratio: 220 / 198;
   flex: 0 0 auto;
   overflow: hidden;
-  background: #f8f9fa;
+  background: var(--Off_white);
 }
 
 .collection-edit-images-grid__image {

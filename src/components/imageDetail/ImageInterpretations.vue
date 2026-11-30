@@ -522,7 +522,7 @@ $breakpoint-md: 770px;
     transition: background 0.2s ease, opacity 0.2s ease;
 
     &:hover:not(:disabled) {
-      background-color: #333;
+      background-color: var(--Cinza_E);
     }
 
     &:disabled {

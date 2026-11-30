@@ -517,7 +517,7 @@ $breakpoint-md: 768px;
     bottom: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%) translateY(4px);
-    background-color: #333;
+    background-color: var(--Cinza_E);
     color: var(--Branco);
     font-size: 12px;
     font-family: "DM Sans";
@@ -537,7 +537,7 @@ $breakpoint-md: 768px;
       left: 50%;
       transform: translateX(-50%);
       border: 5px solid transparent;
-      border-top-color: #333;
+      border-top-color: var(--Cinza_E);
     }
   }
 

@@ -793,7 +793,7 @@ $breakpoint-md: 768px;
   width: 100%;
   max-height: 500px;
   object-fit: contain;
-  background: #f8f9fa;
+  background: var(--Off_white);
 }
 
 .skeleton {

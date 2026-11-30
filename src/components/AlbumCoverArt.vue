@@ -135,6 +135,6 @@ const dots = computed(() => {
 }
 
 .album-cover-art__dot {
-  fill: #1a1a1a;
+  fill: var(--Preto);
 }
 </style>

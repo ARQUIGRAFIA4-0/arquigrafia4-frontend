@@ -400,7 +400,7 @@ onUnmounted(() => {
   height: 70px;
   border-radius: 12px;
   border: none;
-  background-color: #f6f6f6;
+  background-color: var(--Off_white);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -424,7 +424,7 @@ onUnmounted(() => {
   gap: 0.5rem;
   padding: 1rem;
   text-align: center;
-  background-color: #f6f6f6;
+  background-color: var(--Off_white);
   color: #6c757d;
 }
 

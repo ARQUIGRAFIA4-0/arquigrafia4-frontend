@@ -81,7 +81,7 @@ export default {
   position: relative;
   padding-top: 75%; /* 4:3 Aspect Ratio */
   overflow: hidden;
-  background-color: #f8f9fa;
+  background-color: var(--Off_white);
 }
 
 .card-img-top {

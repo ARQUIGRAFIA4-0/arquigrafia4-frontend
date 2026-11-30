@@ -138,7 +138,7 @@ function confirmDelete() {
 .modal-warning {
   margin: 0;
   font-size: 0.9rem;
-  color: var(--Cinza_F, #333);
+  color: var(--Cinza_E);
   font-weight: 500;
 }
 
