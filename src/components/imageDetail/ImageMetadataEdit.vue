@@ -307,6 +307,23 @@
               </div>
             </UiField>
           </div>
+
+          <div class="mb-4 px-3">
+            <UiField label="Número de tombo" explain="Número de inventário do acervo, se houver">
+              <div style="max-width: 280px">
+                <UiInput
+                  type="text"
+                  placeholder="Ex: 9A8148"
+                  v-model="form.tombo"
+                  :maxlength="64"
+                  autocomplete="off"
+                />
+              </div>
+            </UiField>
+            <div class="text-muted small mt-1">
+              Opcional. Máximo 64 caracteres.
+            </div>
+          </div>
         </section>
 
         <!-- Seção: Localização -->
@@ -473,6 +490,13 @@ const buildPayload = async (workId) => {
     Object.entries(payload).filter(([key, v]) =>
       v !== null || ["latitude", "longitude", "location_label"].includes(key))
   );
+
+  // Tombo: o backend pede para enviar o campo só quando o usuário o alterou
+  // (omitir preserva; `null` apaga). Assim um salvamento de outros campos
+  // não sobrescreve um tombo alterado por outra pessoa nesse meio-tempo.
+  const nextTombo = form.value.tombo?.trim() || null;
+  const currentTombo = props.image?.tombo ?? null;
+  if (nextTombo !== currentTombo) cleaned.tombo = nextTombo;
 
   // Só entra no payload quando o vínculo mudou: omitir preserva o que existe,
   // e o backend rejeita `null` (a regra é `sometimes|array`).
