@@ -484,14 +484,19 @@ const buildPayload = async (workId) => {
     earliest_date: form.value.date || null,
     latest_date: form.value.dateEnd || null,
     circa: form.value.dateAccuracy === "approximate",
-    // `null` apaga o tombo no backend (regra `sometimes|nullable`).
-    tombo: form.value.tombo?.trim() || null,
   };
 
   const cleaned = Object.fromEntries(
     Object.entries(payload).filter(([key, v]) =>
-      v !== null || ["latitude", "longitude", "location_label", "tombo"].includes(key))
+      v !== null || ["latitude", "longitude", "location_label"].includes(key))
   );
+
+  // Tombo: o backend pede para enviar o campo só quando o usuário o alterou
+  // (omitir preserva; `null` apaga). Assim um salvamento de outros campos
+  // não sobrescreve um tombo alterado por outra pessoa nesse meio-tempo.
+  const nextTombo = form.value.tombo?.trim() || null;
+  const currentTombo = props.image?.tombo ?? null;
+  if (nextTombo !== currentTombo) cleaned.tombo = nextTombo;
 
   // Só entra no payload quando o vínculo mudou: omitir preserva o que existe,
   // e o backend rejeita `null` (a regra é `sometimes|array`).
