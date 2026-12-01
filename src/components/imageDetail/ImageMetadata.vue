@@ -112,6 +112,7 @@ import { DEFAULT_VIEW_ROUTE } from "@/constants/viewModes";
 import { useAuthStore } from "@/store/auth";
 import { storeToRefs } from "pinia";
 import SuggestionEditModal from "@/components/ui/SuggestionEditModal.vue";
+import { canEditImage } from "@/helpers/imagePermissions";
 
 
 const authStore = useAuthStore();
@@ -132,19 +133,21 @@ const props = defineProps({
   },
 });
 
-const isOwner = computed(() => {
-  return loggedUser.value?.id === props.image?.uploader?.id;
-});
+// Quem enviou a imagem ou membro do coletivo dela (mesma regra do backend).
+const hasEditPermission = computed(() =>
+  canEditImage(loggedUser.value, props.image)
+);
 const isEditing = computed(() => route.query.edit === "true");
 const isSuggesting = computed(() => route.query.suggest === "true");
 const isLoggedIn = computed(() => !!loggedUser.value);
 
 const canEdit = computed(() => {
-  return isOwner.value && !isEditing.value;
+  return hasEditPermission.value && !isEditing.value;
 });
 
+// Quem pode editar direto não precisa sugerir.
 const canSuggest = computed(() => {
-  return !isOwner.value && isLoggedIn.value && !isSuggesting.value;
+  return !hasEditPermission.value && isLoggedIn.value && !isSuggesting.value;
 });
 
 const isSuggestModalOpen = ref(false);

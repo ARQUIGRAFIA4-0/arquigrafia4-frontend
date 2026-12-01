@@ -117,6 +117,7 @@ import { api } from "@/services/api";
 import { useAuthStore } from "@/store/auth";
 import { storeToRefs } from "pinia";
 import { findLicenseByUrl } from "@/constants/creativeCommonsLicenses";
+import { canEditImage } from "@/helpers/imagePermissions";
 import ImageComments from "@/components/imageDetail/ImageComments.vue";
 import ImageDisplay from "@/components/imageDetail/ImageDisplay.vue";
 import ImageMetadata from "@/components/imageDetail/ImageMetadata.vue";
@@ -168,14 +169,17 @@ const tabs = [
   }
 ];
 
+// Quem enviou a imagem: o único que aceita/rejeita sugestões (regra do backend).
 const isOwner = computed(() => {
   return loggedUser.value?.id === image.value?.uploader?.id;
 });
+// Quem enviou ou membro do coletivo da imagem: pode editar os metadados.
+const canEdit = computed(() => canEditImage(loggedUser.value, image.value));
 const isLoggedIn = computed(() => !!loggedUser.value);
 const isEditing = computed(
-  () => route.query.edit === "true" && isOwner.value);
+  () => route.query.edit === "true" && canEdit.value);
 const isSuggesting = computed(
-  () => route.query.suggest === "true" && isLoggedIn.value && !isOwner.value
+  () => route.query.suggest === "true" && isLoggedIn.value && !canEdit.value
 );
 
 const currentSection = computed(() => route.meta?.section ?? "dados");
