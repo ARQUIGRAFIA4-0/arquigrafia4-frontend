@@ -103,7 +103,7 @@ function confirmDelete() {
 .modal-panel {
   width: 100%;
   max-width: 600px;
-  background: #ffffff;
+  background: var(--Branco);
   border-radius: 12px;
   box-shadow: var(--shadow-elevation-medium);
   padding: 0px 15px;
@@ -131,14 +131,14 @@ function confirmDelete() {
 .modal-text {
   margin: 0 0 12px 0;
   font-size: 0.95rem;
-  color: var(--Cinza_E, #555);
+  color: var(--Cinza_E);
   line-height: 1.5;
 }
 
 .modal-warning {
   margin: 0;
   font-size: 0.9rem;
-  color: var(--Cinza_F, #333);
+  color: var(--Cinza_E);
   font-weight: 500;
 }
 

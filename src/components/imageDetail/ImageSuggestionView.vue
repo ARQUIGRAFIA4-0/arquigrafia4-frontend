@@ -849,7 +849,7 @@ watch(
   }
 
   &__info-icon {
-    color: var(--Preto, #1a1a1a);
+    color: var(--Preto);
     flex-shrink: 0;
 
     .bi {

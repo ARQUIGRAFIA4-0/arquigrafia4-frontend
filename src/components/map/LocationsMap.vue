@@ -1795,7 +1795,7 @@ onUnmounted(() => {
 }
 
 .locations-map__hint:focus-visible {
-  outline: 2px solid var(--Laranja_C, #d27d30);
+  outline: 2px solid var(--Laranja_C);
   outline-offset: 2px;
 }
 
@@ -1846,7 +1846,7 @@ onUnmounted(() => {
   border-radius: 50%;
   overflow: hidden;
   border: 2px solid var(--Preto, #1f1f1f);
-  background: #fff;
+  background: var(--Branco);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
@@ -1927,7 +1927,7 @@ onUnmounted(() => {
   height: var(--card-media-height, auto);
   aspect-ratio: 1;
   overflow: hidden;
-  background: #f8f9fa;
+  background: var(--Off_white);
 }
 
 .locations-map-card__media img {
@@ -1970,9 +1970,9 @@ onUnmounted(() => {
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
-  border: 1px solid #d27d30;
+  border: 1px solid var(--Laranja_M);
   border-radius: 4px;
-  color: #d27d30;
+  color: var(--Laranja_M);
   background: transparent;
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
@@ -1986,12 +1986,12 @@ onUnmounted(() => {
 
 .locations-map-card__button:hover {
   color: var(--Branco, #fff);
-  background: #d27d30;
+  background: var(--Laranja_M);
   text-decoration: none;
 }
 
 .locations-map-card__button:focus-visible {
-  outline: 2px solid #d27d30;
+  outline: 2px solid var(--Laranja_M);
   outline-offset: 2px;
 }
 </style>

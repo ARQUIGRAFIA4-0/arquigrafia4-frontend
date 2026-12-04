@@ -187,7 +187,7 @@ $breakpoint-lg: 992px;
 }
 
 .login-container {
-  background-color: #faf9f9;
+  background-color: var(--Off_white);
   border-radius: 16px;
   padding: 1.25rem;
   font-weight: 500;

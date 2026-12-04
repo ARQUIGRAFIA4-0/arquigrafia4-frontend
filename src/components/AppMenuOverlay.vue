@@ -474,7 +474,7 @@ $breakpoint-xlg: 1400px;
 }
 
 .app-menu-overlay__collective-add {
-  background-color: var(--Laranja_E, #c1531b);
+  background-color: var(--Laranja_E);
   color: var(--Branco, #ffffff);
   font-size: 22px;
 }

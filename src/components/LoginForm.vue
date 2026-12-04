@@ -455,7 +455,7 @@ $breakpoint-md: 768px;
 }
 
 .login-container {
-  background-color: #faf9f9;
+  background-color: var(--Off_white);
   border-radius: 16px;
   padding: 1.25rem;
   font-weight: 500;
@@ -596,7 +596,7 @@ $breakpoint-md: 768px;
 }
 
 .verification-input:focus {
-  border-color: #aa4f28;
+  border-color: var(--Laranja_E);
   box-shadow: none;
 }
 

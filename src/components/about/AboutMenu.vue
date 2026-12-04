@@ -108,7 +108,7 @@ $breakpoint-md: 768px;
   position: sticky;
   top: 32px;
   z-index: 100;
-  background-color: #ffffff;
+  background-color: var(--Branco);
   padding-right: 1rem;
 
   &__list {
@@ -126,7 +126,7 @@ $breakpoint-md: 768px;
 
       .about-menu__text,
       .about-menu__icon {
-        color: var(--Laranja_E, #FF7F00);
+        color: var(--Laranja_E);
       }
     }
 
@@ -134,7 +134,7 @@ $breakpoint-md: 768px;
 
       .about-menu__text,
       .about-menu__icon {
-        color: var(--Laranja_E, #FF7F00);
+        color: var(--Laranja_E);
       }
     }
   }
@@ -211,7 +211,7 @@ $breakpoint-md: 768px;
   white-space: nowrap;
   padding: 12px 2px;
   border-bottom: 2px solid transparent;
-  color: var(--Cinza_E, #222222);
+  color: var(--Cinza_E);
   font-weight: 500;
   font-size: 14px;
   line-height: 125%;
@@ -219,9 +219,9 @@ $breakpoint-md: 768px;
   transition: text-shadow 0.1s ease;
  
   &--active {
-    color: var(--Laranja_E, #ff7f00);
+    color: var(--Laranja_E);
     text-shadow: 0 0 0.65px currentColor, 0 0 0.65px currentColor;
-    border-bottom-color: var(--Laranja_E, #ff7f00);
+    border-bottom-color: var(--Laranja_E);
   }
 }
 </style>

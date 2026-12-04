@@ -97,7 +97,7 @@ const formattedDate = computed(() => formatImageDate(props.item?.dates));
 }
 
 .image-grid-card--selected {
-  background: var(--Laranja_C, #f3e7dc);
+  background: var(--Laranja_C);
 }
 
 .image-grid-card__image-wrapper {
@@ -105,7 +105,7 @@ const formattedDate = computed(() => formatImageDate(props.item?.dates));
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background-color: #f8f9fa;
+  background-color: var(--Off_white);
 }
 
 .image-grid-card__image {

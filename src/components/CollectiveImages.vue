@@ -373,9 +373,9 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 0.3px solid #636262;
+  border: 0.3px solid var(--Cinza_M);
   border-radius: 5px;
-  background: #faf9f9;
+  background: var(--Off_white);
   box-shadow: 1px 1px 3px 0 rgba(0, 0, 0, 0.1);
   cursor: pointer;
   padding: 20px 16px;
@@ -411,7 +411,7 @@ onBeforeUnmount(() => {
   font-size: 14px;
   font-weight: 500;
   line-height: 1.3;
-  color: #636262;
+  color: var(--Cinza_M);
   text-align: center;
 }
 </style>

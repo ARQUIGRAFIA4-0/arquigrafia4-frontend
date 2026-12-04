@@ -404,7 +404,7 @@ const maybeSubmit = async () => {
 .suggestion-card__badge--accepted { background-color: #d1e7dd; color: #0f5132; }
 .suggestion-card__badge--partial  { background-color: #fff3cd; color: #664d03; }
 .suggestion-card__badge--rejected { background-color: #f8d7da; color: #842029; }
-.suggestion-card__badge--pending  { background-color: var(--Cinza_C, #dcdcdc); color: var(--Preto, #2f2f2f); }
+.suggestion-card__badge--pending  { background-color: var(--Cinza_C); color: var(--Preto); }
 
 .suggestion-card__body {
   padding: 0 1rem 1rem;
@@ -420,7 +420,7 @@ const maybeSubmit = async () => {
 
 .suggestion-card__field {
   padding: 0.75rem 0;
-  border-top: 1px solid var(--Cinza_C, #dcdcdc);
+  border-top: 1px solid var(--Cinza_C);
 }
 
 .suggestion-card__field-title {
@@ -468,7 +468,7 @@ const maybeSubmit = async () => {
 }
 
 .suggestion-card__chip--kept {
-  border-color: var(--Cinza_C, #dcdcdc);
+  border-color: var(--Cinza_C);
   color: var(--Cinza_M, #636262);
 }
 
@@ -517,27 +517,27 @@ const maybeSubmit = async () => {
   padding: 0.25rem 0.75rem;
   border-radius: 5px;
   font-size: 0.8125rem;
-  border: 1px solid var(--Cinza_E, #4a4a4a);
-  background-color: var(--Off_white, #f7f7f7);
-  color: var(--Preto, #2f2f2f);
+  border: 1px solid var(--Cinza_E);
+  background-color: var(--Off_white);
+  color: var(--Preto);
 }
 
 .suggestion-card__btn--accept.suggestion-card__btn--active {
   background-color: #0f5132;
   border-color: #0f5132;
-  color: #fff;
+  color: var(--Branco);
 }
 
 .suggestion-card__btn--reject.suggestion-card__btn--active {
   background-color: #842029;
   border-color: #842029;
-  color: #fff;
+  color: var(--Branco);
 }
 
 .suggestion-card__reason {
   margin: 0.75rem 0 0;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--Cinza_C, #dcdcdc);
+  border-top: 1px solid var(--Cinza_C);
   font-size: 0.8125rem;
   line-height: 1.5;
 }

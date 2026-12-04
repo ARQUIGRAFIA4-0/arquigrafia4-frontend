@@ -701,7 +701,7 @@ $breakpoint-md: 768px;
     margin: 0;
     padding: 0;
     list-style: none;
-    background: #fff;
+    background: var(--Branco);
     border: 1px solid var(--Preto);
     border-top: none;
     border-bottom-left-radius: 4px;

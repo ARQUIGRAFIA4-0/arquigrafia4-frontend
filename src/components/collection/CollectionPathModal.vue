@@ -240,7 +240,7 @@ onBeforeUnmount(unlockPage);
 .path-modal__title {
   flex: 1 0 0;
   margin: 0;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
   text-align: start;
   
   font-size: 20px;

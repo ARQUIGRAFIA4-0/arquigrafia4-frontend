@@ -1930,18 +1930,18 @@ $breakpoint-tablet: 1024px;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  color: #fff;
+  color: var(--Branco);
   padding: 2rem;
 }
 
 .upload-overlay__text {
-  color: #fff;
+  color: var(--Branco);
   font-size: 1.1rem;
   font-weight: 500;
 }
 
 .upload-overlay__hint {
-  color: #fff;
+  color: var(--Branco);
   font-size: 0.875rem;
   opacity: 0.75;
   margin-top: 0.25rem;

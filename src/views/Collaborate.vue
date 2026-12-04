@@ -117,7 +117,7 @@ $breakpoint-lg: 1024px;
     padding: 0;
     border: none;
     background: none;
-    color: #0f59a5;
+    color: var(--Azul_E);
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;

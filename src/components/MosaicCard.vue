@@ -59,7 +59,7 @@ const containerStyle = computed(() => {
 .image-container {
   position: relative;
   width: 100%;
-  background-color: #f8f9fa;
+  background-color: var(--Off_white);
   overflow: hidden;
   border-radius: 0px;
   aspect-ratio: var(--aspect-ratio, 1);

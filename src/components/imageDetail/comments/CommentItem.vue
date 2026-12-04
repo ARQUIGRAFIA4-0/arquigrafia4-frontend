@@ -417,7 +417,7 @@ async function handleLike() {
     transition: color 0.15s ease;
 
     &:hover {
-      color: var(--Laranja_E, #ff7f00);
+      color: var(--Laranja_E);
     }
 
     &:disabled {

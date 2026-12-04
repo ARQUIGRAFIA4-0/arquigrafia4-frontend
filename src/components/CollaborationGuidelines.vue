@@ -191,7 +191,7 @@ $breakpoint-md: 768px;
     width: 64px;
     height: 48px;
     border-radius: 2.98px;
-    border: 1px solid #2f2f2f;
+    border: 1px solid var(--Cinza_E);
     flex-shrink: 0;
 
     i {

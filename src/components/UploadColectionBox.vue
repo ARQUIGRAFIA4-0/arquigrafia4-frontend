@@ -89,9 +89,9 @@ function handleClick() {
   align-items: center;
   justify-content: center;
   padding: 12px 8px;
-  border: 0.3px solid #636262;
+  border: 0.3px solid var(--Cinza_M);
   border-radius: 5px;
-  background: #faf9f9;
+  background: var(--Off_white);
   box-shadow: 1px 1px 3px 0 rgba(0, 0, 0, 0.1);
 }
 
@@ -120,7 +120,7 @@ function handleClick() {
   font-size: clamp(11px, 3.4vw, 14px);
   font-weight: 500;
   line-height: 1.25;
-  color: #636262;
+  color: var(--Cinza_M);
   text-align: center;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -128,7 +128,7 @@ function handleClick() {
 
 .upload-collection-box__icon--compact {
   font-size: 50px;
-  color: #636262;
+  color: var(--Cinza_M);
 }
 
 
@@ -138,9 +138,9 @@ function handleClick() {
   min-height: 515px;
   box-sizing: border-box;
 
-  border: 2px solid #636262;
+  border: 2px solid var(--Cinza_M);
   border-radius: 7px;
-  background: #faf9f9;
+  background: var(--Off_white);
   box-shadow: 4px 4px 8px 0 rgba(0, 0, 0, 0.1);
 
   cursor: pointer;
@@ -172,7 +172,7 @@ function handleClick() {
 }
 
 .upload-collection-box__icon {
-  color: #0f59a5;
+  color: var(--Azul_E);
   font-size: 50px;
   line-height: 1;
 }

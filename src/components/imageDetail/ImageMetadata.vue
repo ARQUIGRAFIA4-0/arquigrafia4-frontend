@@ -362,7 +362,7 @@ const markerPosition = computed(() => {
   height: 40px;
   border-radius: 8px;
   background-color: var(--Laranja_E);
-  color: #fff;
+  color: var(--Branco);
   border: none;
   transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
 
@@ -372,8 +372,8 @@ const markerPosition = computed(() => {
   }
 
   &:hover {
-    background-color: color-mix(in srgb, var(--Laranja_M, #e05f2f) 85%, #000);
-    color: #fff;
+    background-color: color-mix(in srgb, var(--Laranja_M) 85%, #000);
+    color: var(--Branco);
   }
 
   &:focus-visible {

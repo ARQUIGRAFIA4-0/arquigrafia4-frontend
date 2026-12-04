@@ -446,14 +446,14 @@ $line: #d9d9d9;
     top: 8px;
     right: 8px;
     font-size: 13px;
-    background: #ffffff;
+    background: var(--Branco);
     border: 1px solid #000000;
     padding: 4px 10px;
     cursor: pointer;
 
     &:hover {
       background: #000000;
-      color: #ffffff;
+      color: var(--Branco);
     }
 
     &:focus-visible {
@@ -532,7 +532,7 @@ $line: #d9d9d9;
 
     &--post {
       background: #000000;
-      color: #ffffff;
+      color: var(--Branco);
     }
   }
 

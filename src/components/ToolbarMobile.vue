@@ -180,7 +180,7 @@ function openViewMenu() {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background-color: #D27D30;
+  background-color: var(--Laranja_M);
   pointer-events: none;
   border: 2px solid var(--Branco);
 }

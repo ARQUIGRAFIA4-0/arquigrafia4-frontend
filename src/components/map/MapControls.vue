@@ -46,7 +46,7 @@ defineProps({
   background-color: rgba(0, 0, 0, 0.222);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(2px);
-  color: #fff;
+  color: var(--Branco);
   border-radius: 6px;
   z-index: 10;
 }

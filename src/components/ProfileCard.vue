@@ -258,7 +258,7 @@ $breakpoint-md: 768px;
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
-  background-color: #faf9f9;
+  background-color: var(--Off_white);
   border-radius: 16px;
   padding: 24px 16px;
   box-shadow: 1px 1px 4px 1px #0000001A;
@@ -353,7 +353,7 @@ $breakpoint-md: 768px;
 
     .bi-geo-alt {
       font-size: 12px;
-      color: #636262;
+      color: var(--Cinza_M);
     }
   }
 
@@ -365,7 +365,7 @@ $breakpoint-md: 768px;
     margin-bottom: 30px;
 
     h3 {
-      color: #636262;
+      color: var(--Cinza_M);
       font-weight: 700;
       font-size: 16px;
       line-height: 115%;
@@ -373,7 +373,7 @@ $breakpoint-md: 768px;
     }
 
     p {
-      color: #636262;
+      color: var(--Cinza_M);
       font-weight: 300;
       font-size: 14px;
       line-height: 125%;
@@ -503,7 +503,7 @@ $breakpoint-md: 768px;
     }
 
     span:not(.profile-card__collective-tooltip) {
-      color: #fff;
+      color: var(--Branco);
       font-family: "DM Sans";
       font-weight: 700;
       font-size: 20px;
@@ -517,8 +517,8 @@ $breakpoint-md: 768px;
     bottom: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%) translateY(4px);
-    background-color: #333;
-    color: #fff;
+    background-color: var(--Cinza_E);
+    color: var(--Branco);
     font-size: 12px;
     font-family: "DM Sans";
     white-space: nowrap;
@@ -537,7 +537,7 @@ $breakpoint-md: 768px;
       left: 50%;
       transform: translateX(-50%);
       border: 5px solid transparent;
-      border-top-color: #333;
+      border-top-color: var(--Cinza_E);
     }
   }
 

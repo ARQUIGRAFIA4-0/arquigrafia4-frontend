@@ -219,7 +219,7 @@ function confirmDownload() {
   flex: 1 0 0;
   margin: 0;
   min-width: 0;
-  color: var(--202-TXT, #2f2f2f);
+  color: var(--Cinza_E);
   font-family: "DM Sans", sans-serif;
   font-size: 20px;
   font-style: normal;
@@ -242,7 +242,7 @@ function confirmDownload() {
   width: 100%;
   padding: 8px 12px 8px 0;
   box-sizing: border-box;
-  color: #212529;
+  color: var(--Gray-900);
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-style: normal;
@@ -312,8 +312,8 @@ function confirmDownload() {
 
 .download-modal__btn--secondary {
   background: var(--Off_white, #faf9f9);
-  border-color: var(--cinza_e, #2f2f2f);
-  color: var(--cinza_e, #2f2f2f);
+  border-color: var(--Cinza_E);
+  color: var(--Cinza_E);
 }
 
 .download-modal__btn--secondary:hover:not(:disabled) {
@@ -321,9 +321,9 @@ function confirmDownload() {
 }
 
 .download-modal__btn--primary {
-  background: var(--cinza_e, #2f2f2f);
-  border-color: var(--cinza_e, #2f2f2f);
-  color: #fff;
+  background: var(--Cinza_E);
+  border-color: var(--Cinza_E);
+  color: var(--Branco);
 }
 
 .download-modal__btn--primary:hover:not(:disabled) {

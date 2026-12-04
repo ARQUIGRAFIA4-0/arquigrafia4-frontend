@@ -2051,7 +2051,7 @@ a.collection-detail__actor-name:hover {
   width: 100%;
   min-height: 320px;
   border-radius: 8px;
-  background: #fff;
+  background: var(--Branco);
   transition:
     transform 320ms ease,
     opacity 260ms ease;
@@ -2396,7 +2396,7 @@ a.collection-detail__actor-name:hover {
     padding: 12px 0;
     margin: 0;
     border: none;
-    background: #fff;
+    background: var(--Branco);
     cursor: pointer;
   }
 
@@ -2470,7 +2470,7 @@ a.collection-detail__actor-name:hover {
     max-width: 100% !important;
     min-width: 0 !important;
     overflow: visible;
-    background: #fff;
+    background: var(--Branco);
   }
 
   .collection-detail__info-wrapper--mobile .collection-detail__info-inner {
@@ -2856,7 +2856,7 @@ a.collection-detail__actor-name:hover {
 
 .collection-detail__path-error {
   margin: 8px 0 0;
-  color: #aa4f28;
+  color: var(--Laranja_E);
   
   font-size: 13px;
 }

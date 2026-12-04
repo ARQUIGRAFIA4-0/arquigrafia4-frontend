@@ -186,9 +186,9 @@ $breakpoint-md: 768px;
   }
 
   &--outlined {
-    border: 1px solid var(--Preto, #1a1a1a);
+    border: 1px solid var(--Preto);
     background-color: var(--Branco, #fff);
-    fill: var(--Preto, #1a1a1a);
+    fill: var(--Preto);
   }
 }
 

@@ -462,11 +462,11 @@ const maybeSubmit = async () => {
     }
 
     &--added::before {
-      background-color: var(--Positivo_E, #1a7a4a);
+      background-color: var(--Positivo_E);
     }
 
     &--removed::before {
-      background-color: var(--Negativo_E, #c0392b);
+      background-color: var(--Negativo_E);
     }
   }
 

@@ -310,7 +310,7 @@ onMounted(() => {
   &__skeleton-card {
     padding: 1rem;
     border-radius: 0.5rem;
-    background-color: var(--off-white, #f8f9fa);
+    background-color: var(--Off_white);
     box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
   }
 
@@ -391,18 +391,6 @@ onMounted(() => {
     border-radius: 0.5rem;
     border-left-width: 4px;
     border-left-style: solid;
-
-    &--success {
-      background-color: var(--positivo-c);
-      color: var(--positivo-e);
-      border-color: var(--bs-success);
-    }
-
-    &--danger {
-      background-color: var(--negativo-c);
-      color: var(--negativo-e);
-      border-color: var(--bs-danger);
-    }
   }
 
   &__alert-icon {

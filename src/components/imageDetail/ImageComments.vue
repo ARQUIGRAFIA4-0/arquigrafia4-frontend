@@ -118,9 +118,9 @@ function handleReport({ commentId, type, description }) {
 
   &__auth-banner {
     background-color: #fff3e0;
-    border: 1px solid var(--Laranja_E, #ff7f00);
+    border: 1px solid var(--Laranja_E);
     border-radius: 0.5rem;
-    color: var(--Laranja_E, #ff7f00);
+    color: var(--Laranja_E);
     font-size: 0.875rem;
     font-weight: 600;
     padding: 0.75rem 1rem;
@@ -128,7 +128,7 @@ function handleReport({ commentId, type, description }) {
     text-align: center;
 
     a {
-      color: var(--Laranja_E, #ff7f00);
+      color: var(--Laranja_E);
       font-weight: 700;
     }
   }

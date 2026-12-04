@@ -760,7 +760,7 @@ onUnmounted(() => {
   min-width: 24px;
   border-radius: 50%;
   background-color: #000;
-  color: #fff;
+  color: var(--Branco);
   border: none;
   padding: 0;
   cursor: pointer;

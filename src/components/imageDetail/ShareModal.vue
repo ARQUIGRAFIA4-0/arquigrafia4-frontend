@@ -325,9 +325,9 @@ function shareToX() {
 
   padding: 12px 12px 12px 16px;
   border-radius: 4px;
-  background: var(--cinza_e, #2f2f2f);
+  background: var(--Cinza_E);
 
-  color: var(--branco, #fff);
+  color: var(--Branco);
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -387,7 +387,7 @@ function shareToX() {
   overflow: hidden;
 
   border-radius: 16px;
-  background: var(--off_white, #faf9f9);
+  background: var(--Off_white);
   box-shadow: 4px 4px 8px 0 rgba(0, 0, 0, 0.1);
 }
 
@@ -418,7 +418,7 @@ function shareToX() {
   font-family: "DM Sans", sans-serif;
   font-size: 20px;
   font-weight: 500;
-  color: #2f2f2f;
+  color: var(--Cinza_E);
   line-height: 1.5;
 }
 
@@ -466,7 +466,7 @@ function shareToX() {
   font-family: "DM Sans", sans-serif;
   font-size: 20px;
   font-weight: 500;
-  color: #212529;
+  color: var(--Gray-900);
   line-height: 1.5;
 }
 
@@ -497,7 +497,7 @@ function shareToX() {
   font-family: "DM Sans", sans-serif;
   font-size: 16px;
   font-weight: 500;
-  color: #212529;
+  color: var(--Gray-900);
   line-height: 1.5;
 }
 
@@ -510,8 +510,8 @@ function shareToX() {
   width: 100%;
   height: var(--control-height-desk, 38px);
   min-height: var(--control-height-desk, 38px);
-  background: var(--off_white, #faf9f9);
-  border: 0.75px solid var(--preto, #1f1f1f);
+  background: var(--Off_white);
+  border: 0.75px solid var(--Preto);
   border-radius: 5px;
   display: flex;
   align-items: center;
@@ -525,7 +525,7 @@ function shareToX() {
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-weight: 400;
-  color: #636262;
+  color: var(--Cinza_M);
   line-height: 1.5;
   white-space: nowrap;
   overflow: hidden;
@@ -545,7 +545,7 @@ function shareToX() {
 
 .share-modal__copy-btn .bi {
   font-size: 20px;
-  color: #1f1f1f;
+  color: var(--Preto);
 }
 
 .share-modal__share-via {
@@ -559,7 +559,7 @@ function shareToX() {
   font-family: "DM Sans", sans-serif;
   font-size: 16px;
   font-weight: 500;
-  color: #212529;
+  color: var(--Gray-900);
   line-height: 1.5;
 }
 
@@ -625,15 +625,15 @@ function shareToX() {
 }
 
 .share-modal__btn--secondary {
-  background: var(--off_white, #faf9f9);
-  border-color: var(--cinza_e, #2f2f2f);
-  color: var(--cinza_e, #2f2f2f);
+  background: var(--Off_white);
+  border-color: var(--Cinza_E);
+  color: var(--Cinza_E);
 }
 
 .share-modal__btn--primary {
-  background: var(--cinza_e, #2f2f2f);
-  border-color: var(--cinza_e, #2f2f2f);
-  color: var(--branco, #ffffff);
+  background: var(--Cinza_E);
+  border-color: var(--Cinza_E);
+  color: var(--Branco);
 }
 
 /* regras mobile */

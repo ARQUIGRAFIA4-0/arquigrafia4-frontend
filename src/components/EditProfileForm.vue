@@ -1161,7 +1161,7 @@ $breakpoint-md: 768px;
   }
 
   &__dropdown-placeholder {
-    color: #636262;
+    color: var(--Cinza_M);
     font-style: Italic;
   }
 
@@ -1169,7 +1169,7 @@ $breakpoint-md: 768px;
     display: flex;
     justify-content: space-between;
     padding: 8px 0px;
-    border-bottom: 1px solid #A6A6A6;
+    border-bottom: 1px solid var(--Cinza_C);
 
     button {
       background: transparent;
@@ -1193,7 +1193,7 @@ $breakpoint-md: 768px;
 
     i {
       font-size: 22px;
-      color: #636262;
+      color: var(--Cinza_M);
 
       @include md {
         font-size: 24px;
@@ -1225,7 +1225,7 @@ $breakpoint-md: 768px;
     gap: 16px;
     overflow: clip;
     border-radius: 16px;
-    background: var(--off_white, #faf9f9);
+    background: var(--Off_white);
     box-shadow: 4px 4px 8px 0 rgba(0, 0, 0, 0.1);
   }
 
@@ -1254,7 +1254,7 @@ $breakpoint-md: 768px;
     font-size: 20px;
     font-weight: 500;
     line-height: 1.5;
-    color: #2f2f2f;
+    color: var(--Cinza_E);
   }
 
   &__password-modal-body {
@@ -1296,7 +1296,7 @@ $breakpoint-md: 768px;
     font-size: 16px;
     font-weight: 500;
     line-height: 1.5;
-    color: #212529;
+    color: var(--Gray-900);
     margin: 0;
   }
 
@@ -1307,7 +1307,7 @@ $breakpoint-md: 768px;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    color: #212529;
+    color: var(--Gray-900);
   }
 
   &__pwd-help .bi {
@@ -1324,8 +1324,8 @@ $breakpoint-md: 768px;
     min-height: var(--control-height-desk, 38px);
     box-sizing: border-box;
     padding: 6px 10px;
-    background: var(--off_white, #faf9f9);
-    border: 0.75px solid var(--preto, #1f1f1f);
+    background: var(--Off_white);
+    border: 0.75px solid var(--Preto);
     border-radius: 5px;
     overflow: clip;
   }
@@ -1348,7 +1348,7 @@ $breakpoint-md: 768px;
     font-weight: 400;
     font-style: normal;
     line-height: 1.5;
-    color: #212529;
+    color: var(--Gray-900);
   }
 
   &__pwd-input:disabled {
@@ -1360,7 +1360,7 @@ $breakpoint-md: 768px;
 
   &__pwd-input::placeholder {
     font-style: italic;
-    color: #636262;
+    color: var(--Cinza_M);
   }
 
   &__pwd-input:focus {
@@ -1379,7 +1379,7 @@ $breakpoint-md: 768px;
     border: none;
     background: transparent;
     cursor: pointer;
-    color: #1f1f1f;
+    color: var(--Preto);
   }
 
   &__pwd-toggle .bi {
@@ -1408,7 +1408,7 @@ $breakpoint-md: 768px;
     font-size: 12px;
     font-weight: 400;
     line-height: 1.15;
-    color: var(--azul_m, #0f89e1);
+    color: var(--Azul_M);
     text-decoration: underline;
     text-decoration-skip-ink: none;
   }
@@ -1421,7 +1421,7 @@ $breakpoint-md: 768px;
     font-size: 12px;
     font-weight: 400;
     line-height: 1.15;
-    color: var(--cinza_e, #2f2f2f);
+    color: var(--Cinza_E);
   }
 
   &__pwd-hint--right {
@@ -1436,7 +1436,7 @@ $breakpoint-md: 768px;
     font-size: 14px;
     font-weight: 400;
     line-height: 1.25;
-    color: #212529;
+    color: var(--Gray-900);
     padding: 0;
     width: 98%;
   }
@@ -1479,15 +1479,15 @@ $breakpoint-md: 768px;
   }
 
   &__pwd-btn--secondary {
-    background: var(--off_white, #faf9f9);
-    border-color: var(--cinza_e, #2f2f2f);
-    color: var(--cinza_e, #2f2f2f);
+    background: var(--Off_white);
+    border-color: var(--Cinza_E);
+    color: var(--Cinza_E);
   }
 
   &__pwd-btn--primary {
-    background: var(--cinza_e, #2f2f2f);
-    border-color: var(--cinza_e, #2f2f2f);
-    color: var(--branco, #ffffff);
+    background: var(--Cinza_E);
+    border-color: var(--Cinza_E);
+    color: var(--Branco);
   }
 
   &__pwd-btn--email:disabled {
@@ -1513,7 +1513,7 @@ $breakpoint-md: 768px;
     margin: 0;
     padding: 0;
     list-style: none;
-    background: #fff;
+    background: var(--Branco);
     border: 1px solid var(--Preto);
     border-top: none;
     border-bottom-left-radius: 4px;
@@ -1573,7 +1573,7 @@ $breakpoint-md: 768px;
 .btn.bg-preto[disabled],
 .btn.bg-preto:disabled {
   background-color: #000 !important;
-  color: #fff !important;
+  color: var(--Branco) !important;
   opacity: 1 !important;
   border-color: #000 !important;
 }

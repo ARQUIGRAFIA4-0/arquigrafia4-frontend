@@ -43,8 +43,8 @@ $breakpoint-sm: 425px;
 .collective-card {
   width: 100%;
   box-sizing: border-box;
-  background-color: var(--Off_white, #f8f8f8);
-  border: 0.25px solid var(--Cinza_C, #c2c2c2);
+  background-color: var(--Off_white);
+  border: 0.25px solid var(--Cinza_C);
   border-radius: 0.625rem;
   box-shadow: 1px 1px 3px 2px rgba(0, 0, 0, 0.1);
   padding: 1rem 0.75rem;
@@ -87,7 +87,7 @@ $breakpoint-sm: 425px;
   &__name {
     font-size: 0.813rem;
     font-weight: 500;
-    color: var(--Preto, #1a1a1a);
+    color: var(--Preto);
     margin: 0;
     width: 100%;
     text-align: center;
@@ -97,7 +97,7 @@ $breakpoint-sm: 425px;
   }
 
   &__location {
-    color: var(--Cinza_M, #a6a6a6);
+    color: var(--Cinza_M);
     font-size: 0.625rem;
     display: flex;
     align-items: center;
@@ -113,7 +113,7 @@ $breakpoint-sm: 425px;
 
     .bi {
       font-size: 0.625rem;
-      color: var(--Cinza_M, #a6a6a6);
+      color: var(--Cinza_M);
       flex-shrink: 0;
     }
   }

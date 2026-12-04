@@ -759,7 +759,7 @@ watch(
   // height: 100%;
   max-width: 750px;
   max-height: 90vh;
-  background: #ffffff;
+  background: var(--Branco);
   border-radius: 12px;
   box-shadow: var(--shadow-elevation-medium);
   padding: 0px 40px;

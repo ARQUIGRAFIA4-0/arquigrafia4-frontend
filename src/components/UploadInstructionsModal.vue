@@ -231,7 +231,7 @@ $breakpoint-md: 768px;
   max-width: 720px;
   height: 100%;
   max-height: 100vh;
-  background-color: #fbfbfa;
+  background-color: var(--Off_white);
   border-radius: 0;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   overflow: hidden;
@@ -257,7 +257,7 @@ $breakpoint-md: 768px;
     font-size: 22px;
     line-height: 130%;
     margin: 0 0 20px;
-    color: #1f1f1f;
+    color: var(--Preto);
 
     @include md {
       font-size: 30px;
@@ -271,7 +271,7 @@ $breakpoint-md: 768px;
     gap: 10px;
     padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid #e6e5e3;
-    background-color: #fbfbfa;
+    background-color: var(--Off_white);
 
     @include md {
       flex-direction: row;
@@ -304,7 +304,7 @@ $breakpoint-md: 768px;
   p {
     font-size: 14px;
     line-height: 150%;
-    color: #333;
+    color: var(--Cinza_E);
     margin: 0 0 16px;
 
     @include md {
@@ -329,7 +329,7 @@ $breakpoint-md: 768px;
   flex-shrink: 0;
   font-style: normal;
   font-size: 20px;
-  color: #1f1f1f;
+  color: var(--Preto);
 
   @include md {
     font-size: 28px;
@@ -352,7 +352,7 @@ $breakpoint-md: 768px;
     justify-content: center;
     aspect-ratio: 1 / 1;
     border-radius: 16px;
-    border: 1px solid #2f2f2f;
+    border: 1px solid var(--Cinza_E);
 
     i {
       font-size: 22px;
@@ -424,7 +424,7 @@ $breakpoint-md: 768px;
   height: 26px;
   border-radius: 50%;
   background-color: #e5252c;
-  color: #fff;
+  color: var(--Branco);
   font-weight: 700;
   font-size: 15px;
   line-height: 1;

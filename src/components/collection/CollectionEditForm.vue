@@ -247,7 +247,7 @@ function onPrivateChange(event) {
 
 .collection-edit-form__input::placeholder,
 .collection-edit-form__textarea::placeholder {
-  color: #636262;
+  color: var(--Cinza_M);
   font-style: italic;
 }
 
@@ -308,10 +308,10 @@ function onPrivateChange(event) {
   gap: 8px;
   height: var(--control-height-desk, 38px);
   padding: 2px 14px;
-  border: 1px solid #bc1518;
+  border: 1px solid var(--Negativo_E);
   border-radius: 5px;
   background: var(--Off_white, #faf9f9);
-  color: #bc1518;
+  color: var(--Negativo_E);
   font-family: "DM Sans", sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -322,7 +322,7 @@ function onPrivateChange(event) {
 
   &:hover:not(:disabled),
   &:focus-visible {
-    background: #bc1518;
+    background: var(--Negativo_E);
     color: var(--Branco, #fff);
   }
 
@@ -355,7 +355,7 @@ function onPrivateChange(event) {
 }
 
 .collection-edit-form__hint--over-limit {
-  color: #bc1518;
+  color: var(--Negativo_E);
   font-weight: 500;
 }
 

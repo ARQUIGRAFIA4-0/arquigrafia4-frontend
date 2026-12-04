@@ -84,6 +84,6 @@ $breakpoint-md: 768px;
 }
 
 :deep(.text-restriction) {
-  color: #bc1518;
+  color: var(--Negativo_E);
 }
 </style>

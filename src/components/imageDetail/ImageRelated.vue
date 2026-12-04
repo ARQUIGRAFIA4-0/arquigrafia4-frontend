@@ -518,7 +518,7 @@ $breakpoint-lg: 1440px;
   flex-direction: column;
   justify-content: end;
   padding: 16px;
-  color: #fff;
+  color: var(--Branco);
   border-radius: inherit;
 
   .fit-tags {
