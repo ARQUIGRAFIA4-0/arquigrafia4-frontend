@@ -114,6 +114,18 @@
           </ul>
         </section>
       </template>
+
+      <!-- Mais antigas, 20 por vez -->
+      <div v-if="status === 'ready' && hasMore" class="notification-panel__mais">
+        <button
+          type="button"
+          class="notification-panel__marcar"
+          :disabled="loadingMore"
+          @click="emit('load-more')"
+        >
+          {{ loadingMore ? "Carregando..." : "Carregar mais notificações" }}
+        </button>
+      </div>
     </div>
   </div>
 </template>
@@ -147,6 +159,15 @@ const props = defineProps({
     type: String,
     default: "idle",
   },
+  // Há notificações mais antigas no servidor.
+  hasMore: {
+    type: Boolean,
+    default: false,
+  },
+  loadingMore: {
+    type: Boolean,
+    default: false,
+  },
   // No mobile o painel vira uma tela própria.
   fullScreen: {
     type: Boolean,
@@ -154,7 +175,7 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(["close", "select", "mark-all-read", "retry"]);
+const emit = defineEmits(["close", "select", "mark-all-read", "retry", "load-more"]);
 
 // "Requisições": o que pede uma ação de quem recebe (pedidos para participar
 // de um coletivo, novas sugestões nas suas imagens).
@@ -407,6 +428,13 @@ defineExpose({
 .notification-panel__lista {
   margin: 0;
   padding: 0;
+}
+
+.notification-panel__mais {
+  display: flex;
+  justify-content: center;
+  padding: var(--espaco-p) var(--espaco-m) var(--espaco-m);
+  border-top: 0.5px solid var(--Cinza_C);
 }
 
 .notification-panel__vazio {

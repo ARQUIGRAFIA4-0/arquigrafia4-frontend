@@ -10,8 +10,9 @@ import {
 } from "@/services/notifications";
 
 /**
- * Estado da central de notificações do usuário logado: a lista, o total de
- * não lidas (para o badge do cabeçalho) e as preferências de e-mail.
+ * Estado da central de notificações do usuário logado: a lista (em páginas
+ * de 20), o total de não lidas (para o badge do cabeçalho) e as preferências
+ * de e-mail.
  */
 export const useNotificationsStore = defineStore("notifications", () => {
   const authStore = useAuthStore();
@@ -21,7 +22,45 @@ export const useNotificationsStore = defineStore("notifications", () => {
   const status = ref("idle");
   const isRefreshing = ref(false);
 
+  // Vem do servidor: conta também as não lidas das páginas não carregadas.
+  const unreadCount = ref(0);
+  const page = ref(1);
+  const hasMore = ref(false);
+  const isLoadingMore = ref(false);
+
   const preferences = ref(null);
+
+  // Marcar como lida muda a lista na tela antes da resposta. Uma busca que
+  // começou antes disso traz os dados antigos e desfaria a marcação: por isso
+  // cada marcação muda a versão, e a busca de uma versão anterior é descartada
+  // (e refeita quando as marcações terminam).
+  let mutationVersion = 0;
+  let mutationsInFlight = 0;
+  // Muda ao sair da conta: respostas pendentes do usuário anterior são ignoradas.
+  let session = 0;
+  let reloadAfterMutations = false;
+
+  async function mutate(change) {
+    mutationVersion += 1;
+    mutationsInFlight += 1;
+    try {
+      return await change();
+    } finally {
+      mutationsInFlight -= 1;
+      mutationVersion += 1;
+      if (mutationsInFlight === 0 && reloadAfterMutations) {
+        reloadAfterMutations = false;
+        load();
+      }
+    }
+  }
+
+  // Se a busca ficou velha: refaz agora, ou quando as marcações terminarem.
+  function isStale(version) {
+    if (version === mutationVersion) return false;
+    if (mutationsInFlight > 0) reloadAfterMutations = true;
+    return true;
+  }
 
   const sortedItems = computed(() =>
     [...items.value].sort(
@@ -31,11 +70,10 @@ export const useNotificationsStore = defineStore("notifications", () => {
   const unreadItems = computed(() =>
     sortedItems.value.filter((n) => !n.read_at),
   );
-  const unreadCount = computed(() => unreadItems.value.length);
 
   /**
-   * Carrega a lista. Nas recargas a lista atual continua na tela até a nova
-   * chegar (sem piscar o estado de carregamento).
+   * Carrega a primeira página. Nas recargas a lista atual continua na tela
+   * até a nova chegar (sem piscar o estado de carregamento).
    */
   async function load() {
     if (status.value === "ready") {
@@ -44,8 +82,19 @@ export const useNotificationsStore = defineStore("notifications", () => {
       status.value = "loading";
     }
 
+    const version = mutationVersion;
+    const currentSession = session;
     try {
-      items.value = await fetchNotifications(authStore.authHeader);
+      const result = await fetchNotifications(authStore.authHeader);
+      if (currentSession !== session) return;
+      if (isStale(version)) {
+        if (mutationsInFlight === 0) return await load();
+        return;
+      }
+      items.value = result.items;
+      unreadCount.value = result.unreadCount;
+      page.value = result.page;
+      hasMore.value = result.hasMore;
       status.value = "ready";
     } catch (error) {
       console.error("Erro ao carregar notificações:", error);
@@ -55,37 +104,79 @@ export const useNotificationsStore = defineStore("notifications", () => {
     }
   }
 
+  /** Próxima página, no fim da lista. */
+  async function loadMore() {
+    if (!hasMore.value || isLoadingMore.value) return;
+    isLoadingMore.value = true;
+
+    const version = mutationVersion;
+    const currentSession = session;
+    try {
+      const result = await fetchNotifications(authStore.authHeader, {
+        page: page.value + 1,
+      });
+      // Dados de antes de uma marcação: a pessoa clica de novo, ou a recarga
+      // depois da marcação resolve.
+      if (currentSession !== session || isStale(version)) return;
+      // Um aviso novo no meio tempo empurra os outros de página: evita repetir.
+      const known = new Set(items.value.map((n) => n.id));
+      items.value = [
+        ...items.value,
+        ...result.items.filter((n) => !known.has(n.id)),
+      ];
+      unreadCount.value = result.unreadCount;
+      page.value = result.page;
+      hasMore.value = result.hasMore;
+    } catch (error) {
+      console.error("Erro ao carregar mais notificações:", error);
+    } finally {
+      isLoadingMore.value = false;
+    }
+  }
+
   // Atualiza a tela antes da resposta; se a API falhar, desfaz.
   async function markAsRead(notificationId) {
     const notification = items.value.find((n) => n.id === notificationId);
     if (!notification || notification.read_at) return;
 
     notification.read_at = new Date().toISOString();
-    try {
-      await markNotificationAsRead(authStore.authHeader, notificationId);
-    } catch (error) {
-      console.error("Erro ao marcar notificação como lida:", error);
-      notification.read_at = null;
-    }
+    unreadCount.value = Math.max(0, unreadCount.value - 1);
+    await mutate(async () => {
+      try {
+        unreadCount.value = await markNotificationAsRead(
+          authStore.authHeader,
+          notificationId,
+        );
+      } catch (error) {
+        console.error("Erro ao marcar notificação como lida:", error);
+        notification.read_at = null;
+        unreadCount.value += 1;
+      }
+    });
   }
 
   async function markAllAsRead() {
     const unread = items.value.filter((n) => !n.read_at);
-    if (unread.length === 0) return;
+    if (unreadCount.value === 0 && unread.length === 0) return;
 
+    const previousCount = unreadCount.value;
     const now = new Date().toISOString();
     unread.forEach((n) => {
       n.read_at = now;
     });
-    try {
-      await markAllNotificationsAsRead(authStore.authHeader);
-    } catch (error) {
-      console.error("Erro ao marcar notificações como lidas:", error);
-      unread.forEach((n) => {
-        n.read_at = null;
-      });
-      throw error;
-    }
+    unreadCount.value = 0;
+    await mutate(async () => {
+      try {
+        await markAllNotificationsAsRead(authStore.authHeader);
+      } catch (error) {
+        console.error("Erro ao marcar notificações como lidas:", error);
+        unread.forEach((n) => {
+          n.read_at = null;
+        });
+        unreadCount.value = previousCount;
+        throw error;
+      }
+    });
   }
 
   async function loadPreferences() {
@@ -105,9 +196,15 @@ export const useNotificationsStore = defineStore("notifications", () => {
 
   // Ao sair da conta, nada do usuário anterior pode ficar na memória.
   function reset() {
+    session += 1;
+    reloadAfterMutations = false;
     items.value = [];
     status.value = "idle";
     isRefreshing.value = false;
+    unreadCount.value = 0;
+    page.value = 1;
+    hasMore.value = false;
+    isLoadingMore.value = false;
     preferences.value = null;
   }
 
@@ -115,11 +212,14 @@ export const useNotificationsStore = defineStore("notifications", () => {
     items,
     status,
     isRefreshing,
+    unreadCount,
+    hasMore,
+    isLoadingMore,
     preferences,
     sortedItems,
     unreadItems,
-    unreadCount,
     load,
+    loadMore,
     markAsRead,
     markAllAsRead,
     loadPreferences,

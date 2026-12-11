@@ -25,11 +25,14 @@
         :items="sortedItems"
         :unread-count="unreadCount"
         :status="status"
+        :has-more="hasMore"
+        :loading-more="isLoadingMore"
         :full-screen="isMobile"
         @close="close({ returnFocus: true })"
         @select="handleSelect"
         @mark-all-read="handleMarkAllRead"
         @retry="notificationsStore.load()"
+        @load-more="notificationsStore.loadMore()"
       />
     </Transition>
   </div>
@@ -41,7 +44,9 @@ import { useRoute } from "vue-router";
 import { storeToRefs } from "pinia";
 import {
   onClickOutside,
+  useDocumentVisibility,
   useEventListener,
+  useIntervalFn,
   useMediaQuery,
   useScrollLock,
 } from "@vueuse/core";
@@ -52,10 +57,13 @@ defineOptions({ name: "NotificationBell" });
 
 const PANEL_ID = "central-de-notificacoes";
 const MAX_BADGE = 9;
+// De quanto em quanto tempo o contador é atualizado com a página aberta.
+const REFRESH_INTERVAL_MS = 60 * 1000;
 
 const route = useRoute();
 const notificationsStore = useNotificationsStore();
-const { sortedItems, unreadCount, status } = storeToRefs(notificationsStore);
+const { sortedItems, unreadCount, status, hasMore, isLoadingMore } =
+  storeToRefs(notificationsStore);
 
 // Mesmo corte de 768px dos tokens e do restante do layout.
 const isMobile = useMediaQuery("(max-width: 767.98px)");
@@ -132,6 +140,22 @@ watch(
 
 onMounted(() => {
   notificationsStore.load();
+});
+
+// Avisos novos chegam sem recarregar a página: atualiza a cada minuto e ao
+// voltar para a aba. Com o painel aberto não atualiza, para a lista não
+// mudar (nem perder as páginas já carregadas) enquanto a pessoa lê.
+const visibility = useDocumentVisibility();
+
+function refreshInBackground() {
+  if (!isOpen.value && visibility.value === "visible") {
+    notificationsStore.load();
+  }
+}
+
+useIntervalFn(refreshInBackground, REFRESH_INTERVAL_MS);
+watch(visibility, (current, previous) => {
+  if (current === "visible" && previous === "hidden") refreshInBackground();
 });
 
 // O sino só existe com usuário logado; ao sair da conta, limpa os dados.
