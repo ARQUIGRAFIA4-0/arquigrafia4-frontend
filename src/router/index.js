@@ -36,6 +36,12 @@ const router = createRouter({
       return false;
     }
 
+    // Em "Editar perfil", a própria página rola até a seção do #hash depois que
+    // o perfil carrega (ex.: /eu/editar#notificacoes).
+    if (to.name === "edit-my-profile" && to.hash) {
+      return false;
+    }
+
     // Se o usuário estiver usando os botões "voltar/avançar" do navegador,
     // mantém a posição de scroll salva.
     if (savedPosition) {
