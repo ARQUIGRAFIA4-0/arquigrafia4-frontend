@@ -1,10 +1,12 @@
 <script setup>
 import { useAuthStore } from "@/store/auth";
 import { useProfilesStore } from "../../store/profiles";
-import { ref, computed, onMounted, onUnmounted } from "vue";
+import { ref, computed, onMounted, onUnmounted, watch } from "vue";
+import { useRoute } from "vue-router";
 import ProfileCard from "@/components/ProfileCard.vue";
 import EditProfileNav from '@/components/EditProfileNav.vue';
 import EditProfileForm from "@/components/EditProfileForm.vue";
+import NotificationSettings from "@/components/notifications/NotificationSettings.vue";
 
 /** Layout tipo desktop do Figma (sidebar + gutter + form) a partir de 768. */
 const SIDEBAR_LAYOUT_MIN = 768;
@@ -17,13 +19,32 @@ const userAuthHeader = computed(() => authStore.authHeader);
 const userData = computed(() => authStore.loggedUser);
 const privateProfileData = ref(null);
 
-const selectedTab = ref("personalRef");
+const route = useRoute();
+
+// "Notificações" é mais uma seção da página, depois do formulário. O endereço
+// `/eu/editar#notificacoes` (engrenagem da central e, no futuro, o link dos
+// e-mails) abre a página já nessa seção.
+const NOTIFICATIONS_HASH = "#notificacoes";
+
+const selectedTab = ref(route.hash === NOTIFICATIONS_HASH ? "notificationsRef" : "personalRef");
 const editProfileFormRef = ref(null);
+const notificationsRef = ref(null);
 
 onMounted(async () => {
   privateProfileData.value = await profilesStore.getProfileById(userAuthHeader.value, userData.value.id);
 
   window.addEventListener('resize', handleResize);
+});
+
+// Chegando por `#notificacoes`: rola quando as preferências terminam de
+// carregar. Antes disso a página ainda não tem altura para chegar à seção.
+function handleNotificationsLoaded() {
+  if (route.hash === NOTIFICATIONS_HASH) scrollToSection("notificationsRef");
+}
+
+// Engrenagem clicada com a página já aberta.
+watch(() => route.hash, (hash) => {
+  if (hash === NOTIFICATIONS_HASH) handleNavSelect("notificationsRef");
 });
 
 onUnmounted(() => {
@@ -40,11 +61,10 @@ function handleNavSelect(refName) {
 }
 
 function scrollToSection(refName) {
-  if (!editProfileFormRef.value || !refName) return;
-  const target = editProfileFormRef.value[refName];
-  if (target?.$el || target) {
-    (target?.$el || target).scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  const target = refName === "notificationsRef"
+    ? notificationsRef.value
+    : editProfileFormRef.value?.[refName];
+  (target?.$el || target)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 </script>
 
@@ -80,6 +100,16 @@ function scrollToSection(refName) {
           :profileData="privateProfileData"
           ref="editProfileFormRef"
         />
+        <!-- Só depois do formulário, para não aparecer sozinha no topo
+             enquanto o perfil carrega. -->
+        <div
+          v-if="privateProfileData"
+          id="notificacoes"
+          ref="notificationsRef"
+          class="profile-container__notifications"
+        >
+          <NotificationSettings @loaded="handleNotificationsLoaded" />
+        </div>
       </div>
     </section>
   </div>
@@ -166,6 +196,13 @@ $breakpoint-wide: 1440px;
     min-width: 0;
     width: 100%;
     max-width: none;
+  }
+
+  &__notifications {
+    padding-top: var(--espaco-g);
+    border-top: 0.5px solid var(--Cinza_C);
+    // O cabeçalho é fixo (72px): sem isso, o título fica escondido atrás dele.
+    scroll-margin-top: 72px;
   }
 }
 </style>
