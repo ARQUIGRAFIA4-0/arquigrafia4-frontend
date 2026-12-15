@@ -14,6 +14,8 @@ const props = defineProps({
       :class="{ 'edit-profile-nav--selected': props.selected === 'interestsRef' }">Temas de interesse</li>
     <li @click="$emit('select', 'collectiveRef')"
       :class="{ 'edit-profile-nav--selected': props.selected === 'collectiveRef' }">Coletivos</li>
+    <li @click="$emit('select', 'notificationsRef')"
+      :class="{ 'edit-profile-nav--selected': props.selected === 'notificationsRef' }">Notificações</li>
   </ul>
 </template>
 

@@ -4,6 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/auth";
 import { resolveAvatarUrl } from "@/helpers/avatarUrl";
 import AppMenuOverlay from "./AppMenuOverlay.vue";
+import NotificationBell from "./notifications/NotificationBell.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -62,6 +63,8 @@ const handleLogout = async () => {
       </a>
     </div>
     <div class="d-flex icons-column order-sm-3 gap-3">
+      <!-- Central de notificações: só para quem está logado -->
+      <NotificationBell v-if="isLoggedIn" />
       <!-- Os dois ícones abrem o mesmo menu unificado (perfil + institucional) -->
       <span
         class="profile px-1"
