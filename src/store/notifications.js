@@ -27,8 +27,23 @@ export const useNotificationsStore = defineStore("notifications", () => {
   const page = ref(1);
   const hasMore = ref(false);
   const isLoadingMore = ref(false);
+  const loadMoreFailed = ref(false);
 
   const preferences = ref(null);
+
+  // Token que a API recusou (401). Enquanto for o token atual, a sessão está
+  // vencida e o sino não atualiza sozinho; ao entrar de novo o token muda e a
+  // atualização volta.
+  const rejectedToken = ref(null);
+  const isSessionExpired = computed(
+    () => !!rejectedToken.value && rejectedToken.value === authStore.accessToken,
+  );
+
+  function noteSessionExpired(error) {
+    if (error?.response?.status === 401) {
+      rejectedToken.value = authStore.accessToken;
+    }
+  }
 
   // Marcar como lida muda a lista na tela antes da resposta. Uma busca que
   // começou antes disso traz os dados antigos e desfaria a marcação: por isso
@@ -95,19 +110,22 @@ export const useNotificationsStore = defineStore("notifications", () => {
       unreadCount.value = result.unreadCount;
       page.value = result.page;
       hasMore.value = result.hasMore;
+      loadMoreFailed.value = false;
       status.value = "ready";
     } catch (error) {
       console.error("Erro ao carregar notificações:", error);
+      if (currentSession === session) noteSessionExpired(error);
       if (status.value !== "ready") status.value = "error";
     } finally {
       isRefreshing.value = false;
     }
   }
 
-  /** Próxima página, no fim da lista. */
+  /** Próxima página, no fim da lista. Espera a recarga da primeira terminar. */
   async function loadMore() {
-    if (!hasMore.value || isLoadingMore.value) return;
+    if (!hasMore.value || isLoadingMore.value || isRefreshing.value) return;
     isLoadingMore.value = true;
+    loadMoreFailed.value = false;
 
     const version = mutationVersion;
     const currentSession = session;
@@ -129,6 +147,10 @@ export const useNotificationsStore = defineStore("notifications", () => {
       hasMore.value = result.hasMore;
     } catch (error) {
       console.error("Erro ao carregar mais notificações:", error);
+      if (currentSession === session) {
+        loadMoreFailed.value = true;
+        noteSessionExpired(error);
+      }
     } finally {
       isLoadingMore.value = false;
     }
@@ -205,7 +227,9 @@ export const useNotificationsStore = defineStore("notifications", () => {
     page.value = 1;
     hasMore.value = false;
     isLoadingMore.value = false;
+    loadMoreFailed.value = false;
     preferences.value = null;
+    rejectedToken.value = null;
   }
 
   return {
@@ -215,7 +239,9 @@ export const useNotificationsStore = defineStore("notifications", () => {
     unreadCount,
     hasMore,
     isLoadingMore,
+    loadMoreFailed,
     preferences,
+    isSessionExpired,
     sortedItems,
     unreadItems,
     load,

@@ -27,6 +27,7 @@
         :status="status"
         :has-more="hasMore"
         :loading-more="isLoadingMore"
+        :load-more-failed="loadMoreFailed"
         :full-screen="isMobile"
         @close="close({ returnFocus: true })"
         @select="handleSelect"
@@ -62,8 +63,14 @@ const REFRESH_INTERVAL_MS = 60 * 1000;
 
 const route = useRoute();
 const notificationsStore = useNotificationsStore();
-const { sortedItems, unreadCount, status, hasMore, isLoadingMore } =
-  storeToRefs(notificationsStore);
+const {
+  sortedItems,
+  unreadCount,
+  status,
+  hasMore,
+  isLoadingMore,
+  loadMoreFailed,
+} = storeToRefs(notificationsStore);
 
 // Mesmo corte de 768px dos tokens e do restante do layout.
 const isMobile = useMediaQuery("(max-width: 767.98px)");
@@ -144,10 +151,12 @@ onMounted(() => {
 
 // Avisos novos chegam sem recarregar a página: atualiza a cada minuto e ao
 // voltar para a aba. Com o painel aberto não atualiza, para a lista não
-// mudar (nem perder as páginas já carregadas) enquanto a pessoa lê.
+// mudar (nem perder as páginas já carregadas) enquanto a pessoa lê. Com a
+// sessão vencida (a API respondeu 401) também não: só repetiria o erro.
 const visibility = useDocumentVisibility();
 
 function refreshInBackground() {
+  if (notificationsStore.isSessionExpired) return;
   if (!isOpen.value && visibility.value === "visible") {
     notificationsStore.load();
   }

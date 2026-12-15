@@ -63,7 +63,12 @@
       </button>
     </div>
 
-    <div class="notification-panel__corpo" aria-live="polite" :aria-busy="status === 'loading'">
+    <div
+      ref="bodyRef"
+      class="notification-panel__corpo"
+      aria-live="polite"
+      :aria-busy="status === 'loading'"
+    >
       <!-- Primeira carga -->
       <ul v-if="status === 'loading'" class="notification-panel__esqueleto" aria-label="Carregando notificações">
         <li v-for="n in 3" :key="n" class="notification-panel__esqueleto-item">
@@ -115,23 +120,29 @@
         </section>
       </template>
 
-      <!-- Mais antigas, 20 por vez -->
-      <div v-if="status === 'ready' && hasMore" class="notification-panel__mais">
-        <button
-          type="button"
-          class="notification-panel__marcar"
-          :disabled="loadingMore"
-          @click="emit('load-more')"
-        >
-          {{ loadingMore ? "Carregando..." : "Carregar mais notificações" }}
-        </button>
+      <!-- Mais antigas, 20 por vez: carregam ao chegar perto do fim da lista -->
+      <div
+        v-if="status === 'ready' && hasMore"
+        ref="sentinelRef"
+        class="notification-panel__mais"
+      >
+        <template v-if="loadMoreFailed">
+          <p class="notification-panel__mais-texto">
+            Não foi possível carregar mais notificações.
+          </p>
+          <button type="button" class="notification-panel__marcar" @click="emit('load-more')">
+            Tentar novamente
+          </button>
+        </template>
+        <p v-else class="notification-panel__mais-texto">Carregando...</p>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
+import { useIntersectionObserver } from "@vueuse/core";
 import NotificationItem from "@/components/notifications/NotificationItem.vue";
 import {
   groupNotificationsByDate,
@@ -165,6 +176,11 @@ const props = defineProps({
     default: false,
   },
   loadingMore: {
+    type: Boolean,
+    default: false,
+  },
+  // A última página pedida falhou: mostra "Tentar novamente".
+  loadMoreFailed: {
     type: Boolean,
     default: false,
   },
@@ -226,6 +242,43 @@ const visibleItems = computed(() => props.items.filter(currentFilter.value.match
 const emptyState = computed(() => currentFilter.value.empty);
 
 const groups = computed(() => groupNotificationsByDate(visibleItems.value));
+
+// Scroll infinito: quando o fim da lista aparece (ou fica a 80px de aparecer),
+// pede a próxima página. Se depois dela o fim continuar à vista (página curta
+// ou filtro com poucos itens), pede outra, até encher ou acabar.
+const bodyRef = ref(null);
+const sentinelRef = ref(null);
+const isEndVisible = ref(false);
+
+useIntersectionObserver(
+  sentinelRef,
+  ([entry]) => {
+    isEndVisible.value = entry?.isIntersecting ?? false;
+  },
+  { root: bodyRef, rootMargin: "0px 0px 80px 0px" },
+);
+
+watch(
+  () => [
+    isEndVisible.value,
+    props.hasMore,
+    props.loadingMore,
+    props.loadMoreFailed,
+    props.status,
+    props.items.length,
+  ],
+  () => {
+    if (
+      isEndVisible.value &&
+      props.status === "ready" &&
+      props.hasMore &&
+      !props.loadingMore &&
+      !props.loadMoreFailed
+    ) {
+      emit("load-more");
+    }
+  },
+);
 
 // Abre "Editar perfil" já rolado até a seção de notificações.
 const settingsRoute = { name: "edit-my-profile", hash: "#notificacoes" };
@@ -432,9 +485,18 @@ defineExpose({
 
 .notification-panel__mais {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-ppp);
   padding: var(--espaco-p) var(--espaco-m) var(--espaco-m);
   border-top: 0.5px solid var(--Cinza_C);
+}
+
+.notification-panel__mais-texto {
+  margin: 0;
+  color: var(--Cinza_M);
+  font-size: var(--rotulo-fs);
+  line-height: var(--rotulo-lh);
 }
 
 .notification-panel__vazio {

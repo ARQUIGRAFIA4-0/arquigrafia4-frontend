@@ -143,8 +143,10 @@ const ALWAYS_SENT = [
   "Respostas aos seus pedidos para participar de um coletivo",
   "Respostas às suas sugestões (aceita, aceita em parte ou recusada)",
   "Mudança da sua função em um coletivo",
-  "Remoção de um coletivo",
+  "Sua remoção de um coletivo",
+  "Exclusão de um coletivo do qual você participa",
   "Exclusão de uma imagem sua por outra pessoa do coletivo",
+  "Retirada de uma imagem sua do coletivo por outra pessoa",
 ];
 
 // "loaded": a seção já tem a altura final (a página usa para rolar até ela).

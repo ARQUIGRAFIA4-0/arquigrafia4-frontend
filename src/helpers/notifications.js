@@ -10,6 +10,8 @@
  * (aceitar um pedido, revisar uma sugestão): elas aparecem em "Requisições".
  *
  * Fora desta etapa (o time ainda vai rever): coletivo excluído e denúncias.
+ * O backend já envia "collective.deleted"; por decisão do time ele não tem
+ * entrada aqui e aparece com o texto genérico.
  */
 
 const SUGGESTION_STATUS = {
@@ -97,6 +99,22 @@ const NOTIFICATION_TYPES = {
         : []),
     ],
     to: noRoute,
+  },
+
+  // A imagem continua no site, só saiu do coletivo: o link abre a imagem.
+  "image.removed_from_collective": {
+    icon: "folder-minus",
+    parts: (data) => [
+      { text: actorName(data), strong: true },
+      { text: " tirou sua imagem " },
+      { text: imageTitle(data), strong: true },
+      { text: " do coletivo " },
+      { text: collectiveName(data), strong: true },
+    ],
+    to: (data) =>
+      data?.image?.id
+        ? { name: "image-detail-dados", params: { id: data.image.id } }
+        : null,
   },
 
   "collective_join_request.created": {
