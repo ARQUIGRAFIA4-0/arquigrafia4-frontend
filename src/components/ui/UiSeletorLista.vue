@@ -1,14 +1,7 @@
 <template>
   <div
     class="ui-seletor-lista dropdown"
-    :class="[
-      $attrs.class,
-      {
-        'ui-seletor-lista--destaque': destaque,
-        'ui-seletor-lista--texto': Boolean(texto),
-        'ui-seletor-lista--claro': !darkMode,
-      },
-    ]"
+    :class="[$attrs.class, { 'ui-seletor-lista--texto': Boolean(texto) }]"
     :style="$attrs.style"
   >
     <!-- O dropdown do Bootstrap (data-bs-toggle) abre, fecha e cuida das setas
@@ -86,14 +79,6 @@ const props = defineProps({
     type: String,
     default: "",
   },
-  destaque: {
-    type: Boolean,
-    default: false,
-  },
-  darkMode: {
-    type: Boolean,
-    default: true,
-  },
 });
 
 const modelo = defineModel({ type: [String, Number], default: null });
@@ -133,15 +118,10 @@ if (import.meta.env.DEV) {
 </script>
 
 <style scoped>
-/* Seletor_lista do LINA. Altura: decisão dec-16; texto: dec-14. */
+/* Seletor_lista do LINA, neutro e com menu escuro, como nas telas (dec-22).
+   Altura: decisão dec-16; texto: dec-14. */
 .ui-seletor-lista {
-  --ui-seletor-lista-cor: var(--Cinza_E);
-
   display: inline-block;
-}
-
-.ui-seletor-lista--destaque {
-  --ui-seletor-lista-cor: var(--Laranja_E);
 }
 
 .ui-seletor-lista__botao {
@@ -154,7 +134,7 @@ if (import.meta.env.DEV) {
   border: 0;
   border-radius: var(--seletor-lista-raio);
   background-color: var(--Off_white);
-  color: var(--ui-seletor-lista-cor);
+  color: var(--Cinza_E);
   font-size: var(--btn-uni-fs);
   font-weight: var(--btn-uni-fw);
   line-height: var(--btn-uni-lh);
@@ -179,16 +159,12 @@ if (import.meta.env.DEV) {
 
 /* Hover: decisão dec-20. Só fechado: aberto, o botão fica da cor do menu. */
 .ui-seletor-lista__botao:hover:not(:disabled):not([aria-expanded="true"]) {
-  background-color: color-mix(
-    in srgb,
-    var(--ui-seletor-lista-cor) 8%,
-    var(--Off_white)
-  );
+  background-color: color-mix(in srgb, var(--Cinza_E) 8%, var(--Off_white));
 }
 
 /* Aberto (menu=aberto no Figma). */
 .ui-seletor-lista__botao[aria-expanded="true"] {
-  background-color: var(--ui-seletor-lista-cor);
+  background-color: var(--Cinza_E);
   color: var(--Branco);
 }
 
@@ -206,8 +182,8 @@ if (import.meta.env.DEV) {
   opacity: var(--botao-inativo-opacidade);
 }
 
-/* menu_opções do LINA, escuro por padrão como nas telas. Os 14px entre itens
-   viram padding de cada item, para o clique e o hover ocuparem a linha. */
+/* menu_opções do LINA, escuro (Dark_mode=on). Os 14px entre itens viram
+   padding de cada item, para o clique e o hover ocuparem a linha. */
 .ui-seletor-lista__menu {
   --bs-dropdown-min-width: 0;
   --bs-dropdown-padding-x: 0;
@@ -226,19 +202,8 @@ if (import.meta.env.DEV) {
   --bs-dropdown-link-disabled-color: var(--Cinza_C);
   --bs-dropdown-item-padding-x: var(--menu-opcoes-padding-horizontal);
   --bs-dropdown-item-padding-y: calc(var(--menu-opcoes-gap) / 2);
-  --ui-seletor-lista-foco: var(--Laranja_M);
 
   box-shadow: var(--Sombra_P);
-}
-
-.ui-seletor-lista--claro .ui-seletor-lista__menu {
-  --bs-dropdown-bg: var(--Off_white);
-  --bs-dropdown-link-color: var(--Cinza_E);
-  --bs-dropdown-link-hover-color: var(--Cinza_E);
-  --bs-dropdown-link-hover-bg: var(--Laranja_C);
-  --bs-dropdown-link-active-color: var(--Cinza_E);
-  --bs-dropdown-link-active-bg: var(--Laranja_C);
-  --ui-seletor-lista-foco: var(--foco-cor);
 }
 
 /* item_menu do LINA. */
@@ -263,9 +228,9 @@ if (import.meta.env.DEV) {
   line-height: 1;
 }
 
-/* Foco por dentro do item; no menu escuro, em Laranja_M (decisão dec-21). */
+/* Foco por dentro do item, em Laranja_M sobre o menu escuro (decisão dec-21). */
 .ui-seletor-lista__item:focus-visible {
-  outline: var(--foco-largura) solid var(--ui-seletor-lista-foco);
+  outline: var(--foco-largura) solid var(--Laranja_M);
   outline-offset: calc(-1 * var(--foco-largura));
 }
 

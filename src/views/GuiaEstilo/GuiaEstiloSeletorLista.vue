@@ -39,11 +39,11 @@
         >
           <UiSeletorLista
             v-model="ordem"
-            :opcoes="ORDENS"
+            :opcoes="ORDENS_COM_INATIVA"
             :texto="textoDaOrdem"
           />
           <figcaption>
-            Tipo texto. v-model: <code>{{ ordem }}</code>
+            Tipo texto, com uma opção inativa. v-model: <code>{{ ordem }}</code>
           </figcaption>
         </figure>
       </div>
@@ -73,76 +73,23 @@
       </div>
     </section>
 
-    <section
-      class="guia-estilo-seletor-lista__secao"
-      data-cy="guia-estilo-seletor-lista-variantes"
-    >
-      <h2>Variantes</h2>
+    <section class="guia-estilo-seletor-lista__secao">
+      <h2>
+        Neutro, com menu escuro
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-22" />
+      </h2>
       <p>
-        Destaque × tipo, fechados. Clique em cada um para ver o estado aberto
-        (fundo Laranja_E ou Cinza_E, conteúdo Branco).
+        Fechado, o botão tem fundo Off_white e conteúdo Cinza_E. Aberto, fica
+        Cinza_E com conteúdo Branco, a mesma cor do menu, que parece sair dele.
+        Cada item do menu tem o check (só no escolhido), um ícone opcional e o
+        texto.
       </p>
-      <div class="guia-estilo-seletor-lista__grade">
-        <figure
-          v-for="variante in VARIANTES"
-          :key="variante.id"
-          class="guia-estilo-seletor-lista__exemplo"
-          :data-cy="`guia-estilo-seletor-lista-${variante.id}`"
-        >
-          <UiSeletorLista
-            v-model="escolhas[variante.id]"
-            :opcoes="MODOS"
-            v-bind="variante.props"
-          />
-          <figcaption>
-            <span class="guia-estilo-seletor-lista__figma">{{
-              variante.figma
-            }}</span>
-            <code>{{ variante.trecho }}</code>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section
-      class="guia-estilo-seletor-lista__secao"
-      data-cy="guia-estilo-seletor-lista-menus"
-    >
-      <h2>Menu</h2>
       <p>
-        Escuro por padrão, como em todas as telas do Interfaces (Dark_mode=on).
-        Para o menu claro, use <code>:dark-mode="false"</code>. Cada item tem o
-        check (só no escolhido), um ícone opcional e o texto.
+        O Figma também tem uma versão com destaque (laranja) e um menu claro.
+        Nenhuma tela usa essas versões, e o botão aberto não combina com um menu
+        de outra cor; por isso elas não são oferecidas. A lista aberta dos
+        formulários se define na etapa Entrada de dado.
       </p>
-      <div class="guia-estilo-seletor-lista__exemplos">
-        <figure
-          class="guia-estilo-seletor-lista__exemplo"
-          data-cy="guia-estilo-seletor-lista-claro"
-        >
-          <UiSeletorLista
-            v-model="ordemClara"
-            :opcoes="ORDENS_COM_INATIVA"
-            :texto="textoDaOrdemClara"
-            :dark-mode="false"
-          />
-          <figcaption>
-            Menu claro, com uma opção inativa.
-            <code>:dark-mode="false"</code>
-          </figcaption>
-        </figure>
-        <figure
-          class="guia-estilo-seletor-lista__exemplo"
-          data-cy="guia-estilo-seletor-lista-inativo"
-        >
-          <UiSeletorLista
-            v-model="ordem"
-            :opcoes="ORDENS"
-            :texto="textoDaOrdem"
-            disabled
-          />
-          <figcaption>Inativo. <code>disabled</code></figcaption>
-        </figure>
-      </div>
     </section>
 
     <section class="guia-estilo-seletor-lista__secao">
@@ -152,10 +99,7 @@
           Altura de 38px no desktop e 48px no mobile, como o botão.
           <GuiaEstiloSelo tipo="decidido" decisao="dec-16" />
         </li>
-        <li>
-          Cantos de 6px, sem borda, 8px de cada lado. Fechado: fundo Off_white,
-          conteúdo em Cinza_E (ou Laranja_E, com destaque).
-        </li>
+        <li>Cantos de 6px, sem borda, 8px de cada lado.</li>
         <li>Tipo ícone: ícone de 24px e chevron de 11px, a 8px.</li>
         <li>
           Tipo texto: chevron e texto de 14px (botão/unico), a 10px, nos dois
@@ -174,9 +118,9 @@
     <section class="guia-estilo-seletor-lista__secao">
       <h2>Hover <GuiaEstiloSelo tipo="decidido" decisao="dec-20" /></h2>
       <p>
-        Fechado, o fundo Off_white recebe 8% da cor do conteúdo. Aberto, o botão
-        fica da cor de aberto mesmo com o mouse sobre ele. No menu, o item fica
-        com fundo Preto (escuro) ou Laranja_C (claro).
+        Fechado, o fundo Off_white recebe 8% de Cinza_E. Aberto, o botão fica
+        Cinza_E mesmo com o mouse sobre ele. No menu, o item fica com fundo
+        Preto.
       </p>
     </section>
 
@@ -184,8 +128,21 @@
       <h2>Inativo <GuiaEstiloSelo tipo="decidido" decisao="dec-19" /></h2>
       <p>
         O botão fica com opacidade de 0,4, como o botão do Design System. A
-        opção inativa do menu fica em Cinza_C e é pulada pelas setas.
+        opção inativa do menu fica em Cinza_C e é pulada pelas setas (veja o
+        exemplo de tipo texto, no alto).
       </p>
+      <figure
+        class="guia-estilo-seletor-lista__exemplo"
+        data-cy="guia-estilo-seletor-lista-inativo"
+      >
+        <UiSeletorLista
+          v-model="ordem"
+          :opcoes="ORDENS"
+          :texto="textoDaOrdem"
+          disabled
+        />
+        <figcaption><code>disabled</code></figcaption>
+      </figure>
     </section>
 
     <section class="guia-estilo-seletor-lista__secao">
@@ -195,8 +152,8 @@
         <RouterLink :to="{ name: 'guia-estilo-tokens' }"
           >padrão de foco</RouterLink
         >
-        do Design System. Nos itens, o contorno fica por dentro; no menu escuro,
-        em Laranja_M, porque o Laranja_E quase não aparece sobre o Cinza_E. Ao
+        do Design System. Nos itens, o contorno fica por dentro, em Laranja_M,
+        porque o Laranja_E quase não aparece sobre o Cinza_E do menu. Ao
         escolher, o foco volta ao botão.
       </p>
     </section>
@@ -210,7 +167,8 @@
         </li>
         <li>
           O Seletor_lista dentro de um campo de texto (no perfil e no cadastro
-          de obras). Entra na etapa Entrada de dado.
+          de obras) e a lista aberta dos formulários. Entram na etapa Entrada de
+          dado.
         </li>
         <li>Menu de ações, com itens que fazem algo em vez de escolher.</li>
         <li>
@@ -248,48 +206,12 @@ const ORDENS_COM_INATIVA = [
 
 const modo = ref("mosaico");
 const ordem = ref("recentes");
-const ordemClara = ref("antigas");
 
 const iconeDoModo = computed(
   () => MODOS.find((m) => m.valor === modo.value)?.icone,
 );
 const textoDaOrdem = computed(
   () => ORDENS.find((o) => o.valor === ordem.value)?.texto,
-);
-const textoDaOrdemClara = computed(
-  () => ORDENS.find((o) => o.valor === ordemClara.value)?.texto,
-);
-
-const VARIANTES = [
-  {
-    id: "icone-neutro",
-    figma: "Destaque=off, Tipo=ícone",
-    props: { icone: "grid-1x2", "aria-label": "Rótulo" },
-    trecho: '<UiSeletorLista icone="grid-1x2" aria-label="…" … />',
-  },
-  {
-    id: "icone-destaque",
-    figma: "Destaque=on, Tipo=ícone",
-    props: { icone: "grid-1x2", "aria-label": "Rótulo", destaque: true },
-    trecho: '<UiSeletorLista destaque icone="grid-1x2" … />',
-  },
-  {
-    id: "texto-neutro",
-    figma: "Destaque=off, Tipo=texto",
-    props: { texto: "Rótulo" },
-    trecho: '<UiSeletorLista texto="Rótulo" … />',
-  },
-  {
-    id: "texto-destaque",
-    figma: "Destaque=on, Tipo=texto",
-    props: { texto: "Rótulo", destaque: true },
-    trecho: '<UiSeletorLista destaque texto="Rótulo" … />',
-  },
-];
-
-// Cada variante tem o seu v-model, para continuar interativa.
-const escolhas = ref(
-  Object.fromEntries(VARIANTES.map((v) => [v.id, "mosaico"])),
 );
 
 const TRECHO = `<UiSeletorLista
@@ -326,19 +248,14 @@ const API = [
     obs: "Com texto, o ícone não aparece.",
   },
   {
-    figma: "Destaque on / off",
-    codigo: "destaque",
-    obs: "Padrão false (Cinza_E), como nas telas. Com destaque, Laranja_E.",
-  },
-  {
     figma: "menu aberto / fechado",
     codigo: "(automático)",
     obs: "O dropdown do Bootstrap abre e fecha o menu.",
   },
   {
-    figma: "Dark_mode on / off",
-    codigo: ':dark-mode="false"',
-    obs: "Padrão true (menu escuro).",
+    figma: "Destaque on; Dark_mode off",
+    codigo: "—",
+    obs: "Não oferecidos: botão sempre neutro e menu sempre escuro (dec-22).",
   },
   {
     figma: "—",
@@ -380,12 +297,6 @@ const API = [
   gap: var(--espaco-gg);
 }
 
-.guia-estilo-seletor-lista__grade {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: var(--espaco-g);
-}
-
 .guia-estilo-seletor-lista__exemplo {
   display: flex;
   flex-direction: column;
@@ -400,10 +311,6 @@ const API = [
   gap: var(--espaco-ppp);
   font-size: var(--rotulo-fs);
   line-height: var(--rotulo-lh);
-}
-
-.guia-estilo-seletor-lista__figma {
-  color: var(--Cinza_M);
 }
 
 .guia-estilo-seletor-lista__trecho {

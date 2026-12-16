@@ -297,11 +297,11 @@ export const DECISOES = [
     data: "dez/2026",
     figma: "Nenhum dos controles tem estado de hover.",
     adotado:
-      "Rádio, checkbox e toggle: só o cursor muda, no controle e no texto. Seletor_lista fechado: o fundo Off_white recebe 8% da cor do conteúdo (Laranja_E ou Cinza_E); aberto, o botão mantém a cor de aberto mesmo com o mouse sobre ele. Item de menu: fundo Preto no menu escuro e Laranja_C no claro.",
+      "Rádio, checkbox e toggle: só o cursor muda, no controle e no texto. Seletor_lista fechado: o fundo Off_white recebe 8% de Cinza_E, a cor do conteúdo; aberto, o botão mantém a cor de aberto mesmo com o mouse sobre ele. Item de menu: fundo Preto.",
     circunstancia:
       "Os controles têm de 12 a 28px. O Seletor_lista e o menu ocupam áreas maiores, como um botão.",
     motivo:
-      "Se o desenho de um controle pequeno muda no hover, ele parece marcado antes do clique. No Seletor_lista, com 8% de mistura, o texto Laranja_E fica com 4,65:1 sobre o fundo, acima do mínimo de 4,5:1. No menu, o texto tem 15,7:1 sobre o Preto e 10,3:1 sobre o Laranja_C.",
+      "Se o desenho de um controle pequeno muda no hover, ele parece marcado antes do clique. No Seletor_lista, com 8% de mistura, o texto Cinza_E fica com 11:1 sobre o fundo, acima do mínimo de 4,5:1. No menu, o texto Off_white tem 15,7:1 sobre o Preto.",
     onde: "Seletor (rádio), checkbox, toggle e Seletor_lista do Design System.",
     pagina: "guia-estilo-seletor",
     rever: "Se o design definir o hover desses componentes.",
@@ -313,13 +313,30 @@ export const DECISOES = [
     figma:
       "No item_menu do LINA, o modo escuro tem texto de 16px sem estilo vinculado, e o claro tem 14px (parágrafo/desk). Nas telas do Interfaces, o menu é sempre escuro, com texto de 14px (parágrafo/desk). O foco não é definido.",
     adotado:
-      "Texto de 14px (estilo parágrafo) nos dois modos. Nos itens do menu escuro, o contorno de foco fica por dentro do item e usa Laranja_M, em vez do Laranja_E da decisão dec-02.",
+      "Texto de 14px (estilo parágrafo). Nos itens do menu, o contorno de foco fica por dentro do item e usa Laranja_M, em vez do Laranja_E da decisão dec-02.",
     circunstancia:
       "O fundo do menu escuro é Cinza_E, e o Laranja_E sobre ele tem contraste de 2,5:1.",
     motivo:
-      "O 14px segue as telas e o modo claro. O 16px sem estilo indica um desvio, como na dec-14. Para o foco, o mínimo é 3:1: o Laranja_M tem 4,3:1 sobre o Cinza_E e 5,3:1 sobre o Preto do hover, e continua na família do laranja.",
+      "O 14px segue as telas e o modo claro do LINA. O 16px sem estilo indica um desvio, como na dec-14. Para o foco, o mínimo é 3:1: o Laranja_M tem 4,3:1 sobre o Cinza_E e 5,3:1 sobre o Preto do hover, e continua na família do laranja.",
     onde: "Menu do Seletor_lista do Design System (UiSeletorLista).",
     pagina: "guia-estilo-seletor-lista",
     rever: "Se o design definir o texto do modo escuro ou o foco dos itens.",
+  },
+  {
+    id: "dec-22",
+    titulo: "Botão de lista suspensa neutro, com menu escuro",
+    data: "dez/2026",
+    figma:
+      "O Seletor_lista tem a propriedade Destaque: aberto, o botão com destaque fica Laranja_E, e o neutro fica Cinza_E. O menu que ele abre (menu_opções) existe em versão escura (Cinza_E) e clara (Off_white), mas não laranja. Nas 12 páginas prontas do Interfaces, os 202 Seletor_lista são neutros e os 11 menus desenhados são escuros.",
+    adotado:
+      "O Seletor_lista é sempre neutro e abre o menu escuro: fechado, fundo Off_white com conteúdo Cinza_E; aberto, fundo Cinza_E, a mesma cor do menu. As variantes com destaque e o menu claro não são oferecidas.",
+    circunstancia:
+      "Botão aberto e menu de cores diferentes (laranja com cinza escuro, ou cinza escuro com claro) parecem duas peças sem relação. O site usa o menu claro em 16 listas de formulário e de busca, todas ligadas a campos, e o Figma não desenha a lista aberta em formulário.",
+    motivo:
+      "Com botão e menu da mesma cor, o menu parece sair do botão. Nenhuma tela usa o destaque. A lista aberta em formulário fica para a etapa Entrada de dado, junto com o botão de lista dentro do campo (Seletor_lista em Cinza_M), que é o caso desses formulários.",
+    onde: "Seletor_lista do Design System (UiSeletorLista).",
+    pagina: "guia-estilo-seletor-lista",
+    rever:
+      "Na etapa Entrada de dado, para a lista dos formulários, ou se uma tela precisar de um Seletor_lista com destaque.",
   },
 ];
