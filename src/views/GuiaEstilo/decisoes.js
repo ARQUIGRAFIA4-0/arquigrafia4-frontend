@@ -224,6 +224,22 @@ export const DECISOES = [
     rever: "Se o design criar um tipo aviso.",
   },
   {
+    id: "dec-17",
+    titulo: "Toggle das telas, e não o do Toglee",
+    data: "dez/2026",
+    figma:
+      "O componente toggle tem 28×16, com trilho Azul_M (ligado) ou Cinza_M (desligado). O Toglee, que junta o toggle e um texto, usa um toggle de 37×22, ligado em Laranja_E, com texto de 14px a 16px. Nas telas do Interfaces, o toggle tem 28×16, ligado em Azul_M, com texto de 12px a 10px. O Toglee não aparece em nenhuma tela.",
+    adotado:
+      "Toggle de 28×16, ligado em Azul_M e desligado em Cinza_M. Com texto, o texto fica a 10px, no estilo rótulo (decisão dec-18).",
+    circunstancia:
+      "O Toglee não segue o próprio componente toggle que ele usa e não é aplicado nas telas.",
+    motivo:
+      "O componente toggle e as telas concordam entre si (dec-01). O trilho Azul_M tem 3,7:1 sobre o branco, acima do mínimo de 3:1 para elementos gráficos.",
+    onde: "Toggle do Design System (UiToggle).",
+    pagina: "guia-estilo-toggle",
+    rever: "Se o design revisar o Toglee ou passar a usá-lo nas telas.",
+  },
+  {
     id: "dec-18",
     titulo: "Texto ao lado dos controles",
     data: "dez/2026",

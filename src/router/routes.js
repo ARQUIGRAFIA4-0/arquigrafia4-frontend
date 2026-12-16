@@ -362,6 +362,12 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloCheckbox.vue"),
             },
             {
+              path: "toggle",
+              name: "guia-estilo-toggle",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloToggle.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>

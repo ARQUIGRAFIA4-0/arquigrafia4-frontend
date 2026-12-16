@@ -62,6 +62,7 @@ const ITENS_MENU = [
   { titulo: "Abas", to: { name: "guia-estilo-abas" } },
   { titulo: "Seletor", to: { name: "guia-estilo-seletor" } },
   { titulo: "Checkbox", to: { name: "guia-estilo-checkbox" } },
+  { titulo: "Toggle", to: { name: "guia-estilo-toggle" } },
   { titulo: "Decisões", to: { name: "guia-estilo-decisoes" } },
 ];
 </script>
