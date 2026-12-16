@@ -32,6 +32,13 @@
             <dt><GuiaEstiloSelo tipo="fora" /></dt>
             <dd>existe no código, mas não no Figma</dd>
           </div>
+          <div class="guia-estilo__legenda-item">
+            <dt><GuiaEstiloSelo tipo="decidido" /></dt>
+            <dd>
+              completa ou difere do Figma por uma decisão registrada; o selo
+              leva a ela
+            </dd>
+          </div>
         </dl>
       </header>
 
@@ -53,6 +60,7 @@ const ITENS_MENU = [
   { titulo: "Item de lista", to: { name: "guia-estilo-item-lista" } },
   { titulo: "Menu lateral", to: { name: "guia-estilo-menu-lateral" } },
   { titulo: "Abas", to: { name: "guia-estilo-abas" } },
+  { titulo: "Decisões", to: { name: "guia-estilo-decisoes" } },
 ];
 </script>
 

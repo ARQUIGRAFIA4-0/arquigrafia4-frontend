@@ -1,0 +1,226 @@
+// Decisões do Design System tomadas fora do Figma. Para mudar uma decisão,
+// acrescente uma nova no fim da lista e diga qual ela substitui.
+export const DECISOES = [
+  {
+    id: "dec-01",
+    titulo: "Quando o LINA e o Interfaces divergem",
+    data: "nov/2026",
+    figma:
+      "O LINA (biblioteca de componentes) e o Interfaces (telas) às vezes trazem valores diferentes para o mesmo elemento.",
+    adotado: "Vale o Interfaces.",
+    circunstancia:
+      "As telas do Interfaces mostram como os componentes são usados de fato, e nem toda mudança feita nelas voltou para a biblioteca.",
+    motivo:
+      "O site implementa as telas. Seguir o Interfaces evita que um componente fique diferente da tela que o usa.",
+    onde: "Todo o Design System.",
+    rever: "Se a biblioteca for atualizada para coincidir com as telas.",
+  },
+  {
+    id: "dec-02",
+    titulo: "Foco por teclado",
+    data: "nov/2026 (campos de texto em dez/2026)",
+    figma: "Não define estado de foco.",
+    adotado:
+      "Contorno sólido de 2px em Laranja_E, afastado 2px do elemento, em :focus-visible, em todo elemento interativo, inclusive campos de texto (tokens --foco-*).",
+    circunstancia:
+      "O anel padrão do Bootstrap, uma sombra a 25%, quase não aparece sobre o branco.",
+    motivo:
+      "Foco visível é exigência de acessibilidade. Laranja_E tem contraste de 5,4:1 sobre o branco e 5,2:1 sobre o Off_white, acima do mínimo de 3:1. Nos campos, a mesma regra evita uma exceção: o erro muda a cor da borda e o foco é um contorno por fora, então os dois continuam distinguíveis.",
+    onde: "Todos os componentes interativos. Tokens em src/scss/_tokens.scss.",
+    pagina: "guia-estilo-tokens",
+    rever: "Se o design definir um estado de foco.",
+  },
+  {
+    id: "dec-03",
+    titulo: "Hover e pressionado do botão",
+    data: "dez/2026",
+    figma: "O componente Botão_p só tem os estados ativo e inativo.",
+    adotado:
+      "Hover: a 1ª hierarquia escurece 15% (com destaque) ou clareia 10% (neutro); a 2ª preenche com a cor. Pressionado: escurece 30% (com destaque) ou fica Preto (neutro), igual nas duas hierarquias. A borda acompanha o fundo.",
+    circunstancia:
+      "Os valores anteriores, do padrão do Bootstrap, quase não separavam o pressionado do hover: diferença de cor (ΔE) de 1,95 no laranja, 0,6 no neutro e nenhuma no contorno.",
+    motivo:
+      "O clique acontece com o mouse já sobre o botão, então o pressionado precisa se distinguir do hover. Os novos valores ficam a ΔE 5 a 12 do hover, e o texto branco mantém contraste acima de 6,9:1. Clarear o laranja para Laranja_M deixaria o texto branco abaixo do mínimo (3,1:1).",
+    onde: "UiButton (src/components/ui/UiButton.vue).",
+    pagina: "guia-estilo-botao",
+    rever: "Se o design definir esses estados.",
+  },
+  {
+    id: "dec-04",
+    titulo: "Botão de contorno neutro só com ícone",
+    data: "dez/2026",
+    figma:
+      "Nas variantes de 2ª hierarquia, neutras e só com ícone, a borda e o ícone usam Preto. Nas demais variantes neutras, Cinza_E.",
+    adotado: "Cinza_E em todas as variantes neutras.",
+    circunstancia:
+      "A diferença aparece só em 4 das 48 variantes e é pequena (ΔE 5,1), o que indica um descuido no arquivo.",
+    motivo: "Consistência entre as variantes, com uma única cor neutra.",
+    onde: "UiButton.",
+    pagina: "guia-estilo-botao",
+    rever: "Se o design confirmar o Preto como intencional.",
+  },
+  {
+    id: "dec-05",
+    titulo: "Cor do título do item de lista",
+    data: "nov/2026",
+    figma:
+      "O título usa #000000, uma cor fora da paleta e sem variável vinculada.",
+    adotado: "Preto (--Preto, #1f1f1f).",
+    circunstancia: "A paleta do Design System não tem preto puro.",
+    motivo:
+      "O projeto usa só tokens de cor. Sobre fundo claro, os dois tons são lidos como preto (ΔE 7,1).",
+    onde: "UiItemLista.",
+    pagina: "guia-estilo-item-lista",
+    rever: "Se a paleta ganhar um preto puro.",
+  },
+  {
+    id: "dec-06",
+    titulo: "Hover do item de lista",
+    data: "nov/2026",
+    figma:
+      "O item lista não tem estado de hover. Nas telas do Interfaces, o item da página atual tem título e seta em Laranja_E.",
+    adotado:
+      "No hover, título e seta ficam em Laranja_E, como no item atual. O foco segue a regra geral (dec-02).",
+    circunstancia:
+      "O menu da página Sobre, anterior ao Design System, já usava Laranja_E no hover.",
+    motivo:
+      "Usa a cor que o próprio Figma dá ao item atual. Laranja_E tem 5,4:1 de contraste sobre o branco, adequado para texto de 14px. O Azul_M, usado no hover do cabeçalho, tem 3,7:1 e só serve para texto grande.",
+    onde: "UiItemLista e, por consequência, UiMenuLateral.",
+    pagina: "guia-estilo-item-lista",
+    rever: "Se o design definir o hover de itens de navegação.",
+  },
+  {
+    id: "dec-07",
+    titulo: "Foto que não carregou no item de lista",
+    data: "dez/2026",
+    figma:
+      "O avatar do item lista tem fundo Laranja_E sob a foto. Não há variante sem foto.",
+    adotado: "Se a foto não carregar, ela some e fica só o círculo Laranja_E.",
+    circunstancia: "O Figma não prevê falha no carregamento da imagem.",
+    motivo:
+      "Mostra o fundo que o próprio avatar já tem, em vez do ícone de imagem quebrada do navegador.",
+    onde: "UiItemLista.",
+    pagina: "guia-estilo-item-lista",
+    rever: "Quando existir um componente de avatar com imagem de reserva.",
+  },
+  {
+    id: "dec-08",
+    titulo: "Menu lateral na rolagem",
+    data: "nov/2026",
+    figma:
+      "A página Sobre do Interfaces não mostra o que acontece com o menu quando a página rola.",
+    adotado:
+      "No desktop, o menu fica fixo ao rolar (position: sticky), abaixo do cabeçalho do site.",
+    circunstancia:
+      "O menu da página Sobre, anterior ao Design System, já se comportava assim.",
+    motivo:
+      "Mantém a navegação à vista em páginas longas, como as do guia de estilo.",
+    onde: "UiMenuLateral.",
+    pagina: "guia-estilo-menu-lateral",
+    rever: "Se o design definir outro comportamento.",
+  },
+  {
+    id: "dec-09",
+    titulo: "Hover das abas",
+    data: "nov/2026",
+    figma:
+      "As abas têm os estados selecionado, ativo e inativo, sem hover. A selecionada usa negrito.",
+    adotado:
+      "No hover, só a cor muda para Laranja_E; o peso da fonte continua o mesmo.",
+    circunstancia: "As abas de texto ficam lado a lado numa faixa.",
+    motivo:
+      "Passar para negrito no hover alargaria a aba e empurraria as vizinhas.",
+    onde: "UiAbas.",
+    pagina: "guia-estilo-abas",
+    rever: "Se o design definir o hover das abas.",
+  },
+  {
+    id: "dec-10",
+    titulo: "Espaço acima da faixa de abas",
+    data: "dez/2026",
+    figma:
+      "No desktop, a faixa de abas (tab_horizontal_txt) tem 20px de espaço interno acima das abas.",
+    adotado:
+      "O componente não inclui esse espaço. Cada página define a distância até o bloco de cima.",
+    circunstancia:
+      "A distância acima das abas depende do que vem antes em cada tela.",
+    motivo:
+      "Espaço entre blocos é papel do layout da página. Dentro do componente, ele se somaria às margens de cada tela.",
+    onde: "UiAbas.",
+    pagina: "guia-estilo-abas",
+    rever: "Se várias telas precisarem exatamente desses 20px.",
+  },
+  {
+    id: "dec-11",
+    titulo: "Troca de celular para desktop",
+    data: "dez/2026",
+    figma:
+      "Há grids de celular (6 colunas) e de desktop (12 colunas), mas o Figma não diz em que largura um vira o outro.",
+    adotado: "768px, para o grid e para todos os tokens que mudam de valor.",
+    circunstancia:
+      "É o ponto de quebra que o site já usava (o md do Bootstrap).",
+    motivo:
+      "Um único ponto de troca evita telas com parte do conteúdo no tamanho de celular e parte no de desktop.",
+    onde: "Tokens responsivos (src/scss/_tokens.scss e src/scss/styles.scss) e componentes do Design System.",
+    pagina: "guia-estilo-tokens",
+    rever: "Se o design definir pontos de quebra.",
+  },
+  {
+    id: "dec-12",
+    titulo: "Altura dos campos de texto",
+    data: "dez/2026",
+    figma:
+      "Campos de uma linha com 32px no componente caixa_texto e 30px nas telas do Interfaces, no desktop e no celular.",
+    adotado:
+      "38px no desktop e 48px no celular, a mesma altura dos botões (--control-height-desk e --control-height-mobile).",
+    circunstancia:
+      "Valor em produção desde ago/2026, ajustado junto com a altura dos botões em cerca de 20 telas. Não foi possível confirmar com o design se esse ajuste seguiu uma orientação.",
+    motivo:
+      "No celular, 48px é o tamanho de toque recomendado, e os 30 a 32px do Figma ficam abaixo dele. Nas barras com campo e botão lado a lado, as alturas precisam coincidir. Voltar aos valores do Figma mudaria todas essas telas.",
+    onde: ".form-control e .form-select (src/scss/inputs.scss) e o futuro campo do Design System.",
+    rever:
+      "Se o design definir outra altura, ou quando o campo do Design System for construído.",
+  },
+  {
+    id: "dec-13",
+    titulo: "Estado validado do campo",
+    data: "dez/2026",
+    figma:
+      "No estado validado, a borda do campo e o texto de apoio usam Positivo_M.",
+    adotado: "Borda em Positivo_M e texto de apoio em Positivo_E.",
+    circunstancia:
+      "Positivo_M sobre o branco tem contraste de 3,3:1, abaixo do mínimo de 4,5:1 para texto pequeno.",
+    motivo:
+      "Segue a regra de cores do próprio Figma, com tons E para texto e M para figuras. Positivo_E tem 7,1:1. A borda pode ficar em Positivo_M, porque para elementos gráficos o mínimo é 3:1.",
+    onde: "Futuro campo do Design System (página Entrada de dado do Figma).",
+    rever: "Se o design rever a cor do estado validado.",
+  },
+  {
+    id: "dec-14",
+    titulo: "Texto do botão de lista suspensa",
+    data: "dez/2026",
+    figma:
+      "No Seletor_lista, o texto tem 14px com o estilo botão/unico quando fechado e 16px sem estilo vinculado quando aberto.",
+    adotado: "14px, com o estilo botão/unico, nos dois estados.",
+    circunstancia:
+      "O tamanho de 16px não está ligado a nenhum estilo de texto, o que indica um desvio no arquivo.",
+    motivo:
+      "O botão não muda de tamanho ao abrir e segue o estilo de texto dos demais botões.",
+    onde: "Futuro componente Seletor_lista.",
+    rever: "Se o design confirmar os 16px como intencionais.",
+  },
+  {
+    id: "dec-15",
+    titulo: "Alertas de aviso",
+    data: "dez/2026",
+    figma:
+      "O componente Alerta tem os tipos erro, sucesso e informe. Não há tipo aviso.",
+    adotado:
+      "Na migração, cada alerta de aviso do Bootstrap (alert-warning) passa a erro ou a informe, conforme o sentido da mensagem.",
+    circunstancia: "O código usa alert-warning em 3 lugares.",
+    motivo:
+      "Mantém só os tipos do Figma, sem criar uma cor de aviso fora da paleta.",
+    onde: "Futuro componente de alerta e os usos atuais de alert-warning.",
+    rever: "Se o design criar um tipo aviso.",
+  },
+];
