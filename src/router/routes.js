@@ -368,6 +368,12 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloToggle.vue"),
             },
             {
+              path: "seletor-lista",
+              name: "guia-estilo-seletor-lista",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloSeletorLista.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>

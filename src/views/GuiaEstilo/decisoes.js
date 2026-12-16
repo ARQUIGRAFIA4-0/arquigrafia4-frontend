@@ -206,7 +206,8 @@ export const DECISOES = [
       "O tamanho de 16px não está ligado a nenhum estilo de texto, o que indica um desvio no arquivo.",
     motivo:
       "O botão não muda de tamanho ao abrir e segue o estilo de texto dos demais botões.",
-    onde: "Futuro componente Seletor_lista.",
+    onde: "Seletor_lista do Design System (UiSeletorLista).",
+    pagina: "guia-estilo-seletor-lista",
     rever: "Se o design confirmar os 16px como intencionais.",
   },
   {
@@ -222,6 +223,23 @@ export const DECISOES = [
       "Mantém só os tipos do Figma, sem criar uma cor de aviso fora da paleta.",
     onde: "Futuro componente de alerta e os usos atuais de alert-warning.",
     rever: "Se o design criar um tipo aviso.",
+  },
+  {
+    id: "dec-16",
+    titulo: "Altura do botão de lista suspensa",
+    data: "dez/2026",
+    figma:
+      "O Seletor_lista tem 38px e não tem variante para celular. Nas telas do Interfaces, aparece com 32px, de uma versão anterior da biblioteca: a cópia do componente guardada no Interfaces ainda tem 32px.",
+    adotado:
+      "38px no desktop e 48px no celular, como o botão (Botão_p) e os campos (dec-12), trocando em 768px.",
+    circunstancia:
+      "Os botões de lista suspensa atuais do site já têm 38px no desktop e 48px no celular, pela regra global dos botões.",
+    motivo:
+      "O 38 é o valor mais recente do LINA. No celular, 48px dá a mesma área de toque dos botões ao lado e mantém a altura que os botões de lista do site já têm.",
+    onde: "Seletor_lista do Design System (UiSeletorLista).",
+    pagina: "guia-estilo-seletor-lista",
+    rever:
+      "Se o design definir um tamanho compacto ou uma variante para celular.",
   },
   {
     id: "dec-17",
@@ -286,5 +304,21 @@ export const DECISOES = [
     onde: "Seletor (rádio), checkbox, toggle e Seletor_lista do Design System.",
     pagina: "guia-estilo-seletor",
     rever: "Se o design definir o hover desses componentes.",
+  },
+  {
+    id: "dec-21",
+    titulo: "Menu de opções escuro",
+    data: "dez/2026",
+    figma:
+      "No item_menu do LINA, o modo escuro tem texto de 16px sem estilo vinculado, e o claro tem 14px (parágrafo/desk). Nas telas do Interfaces, o menu é sempre escuro, com texto de 14px (parágrafo/desk). O foco não é definido.",
+    adotado:
+      "Texto de 14px (estilo parágrafo) nos dois modos. Nos itens do menu escuro, o contorno de foco fica por dentro do item e usa Laranja_M, em vez do Laranja_E da decisão dec-02.",
+    circunstancia:
+      "O fundo do menu escuro é Cinza_E, e o Laranja_E sobre ele tem contraste de 2,5:1.",
+    motivo:
+      "O 14px segue as telas e o modo claro. O 16px sem estilo indica um desvio, como na dec-14. Para o foco, o mínimo é 3:1: o Laranja_M tem 4,3:1 sobre o Cinza_E e 5,3:1 sobre o Preto do hover, e continua na família do laranja.",
+    onde: "Menu do Seletor_lista do Design System (UiSeletorLista).",
+    pagina: "guia-estilo-seletor-lista",
+    rever: "Se o design definir o texto do modo escuro ou o foco dos itens.",
   },
 ];
