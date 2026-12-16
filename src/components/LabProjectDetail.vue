@@ -135,6 +135,8 @@ function getIconClass(type) {
     manual: "bi-info-circle",
     collections: "bi-collection",
     "my-collections": "bi-person-square",
+    code: "bi-code-slash",
+    data: "bi-database",
   };
   return icons[type] || "bi-link";
 }

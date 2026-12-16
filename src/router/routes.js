@@ -349,6 +349,12 @@ export default [
               component: () =>
                 import("../views/GuiaEstilo/GuiaEstiloAbas.vue"),
             },
+            {
+              path: "decisoes",
+              name: "guia-estilo-decisoes",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloDecisoes.vue"),
+            },
           ],
         },
       ]

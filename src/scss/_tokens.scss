@@ -61,14 +61,11 @@
   --item-lista-borda: 0.5px;
 
   /* Abas: item_tab_txt e tab_horizontal_txt do LINA; espaço entre abas do
-     Interfaces. --abas-sel-* existe porque --submenu-sel-* não tem valor mobile. */
+     Interfaces. O texto usa --submenu-sel-* e --submenu-nsel-*. */
   --abas-altura: 40px;
   --abas-linha: 3px;
   --abas-gap: var(--espaco-p);
   --abas-padding-vertical: var(--espaco-ppp);
-  --abas-sel-fs: 14px;
-  --abas-sel-fw: 800;
-  --abas-sel-lh: 150%;
 
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
@@ -96,9 +93,6 @@
 
     --abas-gap: var(--espaco-ggg);
     --abas-padding-vertical: 0px;
-    --abas-sel-fs: 20px;
-    --abas-sel-fw: 700;
-    --abas-sel-lh: 100%;
 
     --grade-margem: 50px;
     --grade-gutter: 20px;

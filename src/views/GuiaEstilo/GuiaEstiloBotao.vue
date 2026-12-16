@@ -48,7 +48,8 @@
           <span class="guia-estilo-botao__figma">Figma: {{ linha.figma }}</span>
         </h3>
         <p v-if="linha.nota" class="guia-estilo-botao__nota">
-          <GuiaEstiloSelo tipo="provisorio" /> {{ linha.nota }}
+          <GuiaEstiloSelo tipo="decidido" :decisao="linha.decisao" />
+          {{ linha.nota }}
         </p>
         <div class="guia-estilo-botao__grade">
           <figure
@@ -70,13 +71,49 @@
     </section>
 
     <section class="guia-estilo-botao__secao">
-      <h2>Hover e pressionado <GuiaEstiloSelo tipo="provisorio" /></h2>
+      <h2>
+        Hover e pressionado
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-03" />
+      </h2>
       <p>
-        O Figma ainda não define esses estados. Até lá, seguem o padrão do
-        Bootstrap: no hover o fundo escurece 15% (contorno: preenche com a cor);
-        pressionado escurece 20%. Passe o mouse nos exemplos acima para
-        conferir.
+        O Figma não define esses estados. No hover, a hierarquia 1 escurece 15%
+        (com destaque) ou clareia 10% (neutro), e a hierarquia 2 preenche com a
+        cor. Pressionado, o botão escurece 30% (com destaque) ou fica Preto
+        (neutro), igual nas duas hierarquias. Passe o mouse e clique e segure
+        nos exemplos acima para conferir.
       </p>
+    </section>
+
+    <section
+      class="guia-estilo-botao__secao"
+      data-cy="guia-estilo-botao-alternancia"
+    >
+      <h2>Botão com estado</h2>
+      <p>
+        Para botões que ligam e desligam algo, como aceitar ou recusar uma
+        sugestão, use <code>selecionado</code>. O Figma não tem uma propriedade
+        para isso: na tela de Sugestões (nó 5242:3365), o botão selecionado
+        aparece como hierarquia 1 com destaque, e o não selecionado como
+        hierarquia 2 neutro. Leitores de tela anunciam o estado pelo
+        <code>aria-pressed</code>.
+      </p>
+      <div class="guia-estilo-botao__alternancia">
+        <UiButton
+          icone="hand-thumbs-down"
+          aria-label="Recusar"
+          :selecionado="voto === 'recusar'"
+          @click="votar('recusar')"
+        />
+        <UiButton
+          icone="hand-thumbs-up"
+          aria-label="Aceitar"
+          :selecionado="voto === 'aceitar'"
+          @click="votar('aceitar')"
+        />
+      </div>
+      <pre
+        class="guia-estilo-botao__trecho"
+      ><code>{{ TRECHO_ALTERNANCIA }}</code></pre>
     </section>
 
     <section class="guia-estilo-botao__secao">
@@ -112,10 +149,23 @@
 </template>
 
 <script setup>
+import { ref } from "vue";
 import UiButton from "@/components/ui/UiButton.vue";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
 
 defineOptions({ name: "GuiaEstiloBotao" });
+
+const voto = ref(null);
+const votar = (opcao) => {
+  voto.value = voto.value === opcao ? null : opcao;
+};
+
+const TRECHO_ALTERNANCIA = `<UiButton
+  icone="hand-thumbs-up"
+  aria-label="Aceitar"
+  :selecionado="aceito"
+  @click="aceito = !aceito"
+/>`;
 
 const API = [
   {
@@ -148,6 +198,11 @@ const API = [
     codigo: "(automático)",
     obs: "Altura 38px no desktop e 48px no mobile, trocando em 768px.",
   },
+  {
+    figma: "— (tela de Sugestões)",
+    codigo: ':selecionado="true" | :selecionado="false"',
+    obs: "Botão de alternância, com aria-pressed. Ignora hierarquia e destaque.",
+  },
 ];
 
 const LINHAS = [
@@ -171,6 +226,7 @@ const LINHAS = [
     figma: "Hierarquia=2º, Destaque=off",
     props: { hierarquia: 2, destaque: false },
     nota: "No Figma, a variante só ícone usa Preto; aqui usa Cinza_E, como as demais.",
+    decisao: "dec-04",
   },
 ];
 
@@ -287,6 +343,19 @@ const trecho = (linha, coluna) => {
   display: flex;
   flex-direction: column;
   gap: var(--espaco-ppp);
+  font-size: var(--rotulo-fs);
+  line-height: var(--rotulo-lh);
+}
+
+.guia-estilo-botao__alternancia {
+  display: flex;
+  gap: var(--espaco-p);
+}
+
+.guia-estilo-botao__trecho {
+  margin: 0;
+  padding: var(--espaco-m);
+  background-color: var(--Off_white);
   font-size: var(--rotulo-fs);
   line-height: var(--rotulo-lh);
 }

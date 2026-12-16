@@ -12,6 +12,7 @@
           >UiItemLista</RouterLink
         >, e o da página atual fica em Laranja_E. No desktop, o menu acompanha a
         rolagem da página.
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-08" />
       </p>
 
       <div class="guia-estilo-menu__amostra">
@@ -56,6 +57,7 @@
 </template>
 
 <script setup>
+import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
 import UiMenuLateral from "@/components/ui/UiMenuLateral.vue";
 
 defineOptions({ name: "GuiaEstiloMenuLateral" });

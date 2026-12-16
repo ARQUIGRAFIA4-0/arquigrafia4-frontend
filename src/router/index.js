@@ -42,6 +42,11 @@ const router = createRouter({
       return false;
     }
 
+    // No guia de estilo, a página de decisões rola sozinha até a decisão do #hash.
+    if (to.name === "guia-estilo-decisoes" && to.hash) {
+      return false;
+    }
+
     // Se o usuário estiver usando os botões "voltar/avançar" do navegador,
     // mantém a posição de scroll salva.
     if (savedPosition) {

@@ -10,6 +10,10 @@
         >
         e serve para outras listas.
       </p>
+      <p>
+        O título fica em Preto, porque o Figma usa um preto fora da paleta.
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-05" />
+      </p>
 
       <div class="table-responsive">
         <table class="table guia-estilo-item__api">
@@ -50,7 +54,11 @@
           <figcaption>
             <span class="guia-estilo-item__rotulo">
               {{ exemplo.titulo }}
-              <GuiaEstiloSelo v-if="exemplo.provisorio" tipo="provisorio" />
+              <GuiaEstiloSelo
+                v-if="exemplo.decisao"
+                tipo="decidido"
+                :decisao="exemplo.decisao"
+              />
             </span>
             <code>{{ exemplo.trecho }}</code>
           </figcaption>
@@ -59,7 +67,10 @@
     </section>
 
     <section class="guia-estilo-item__secao">
-      <h2>Hover e foco</h2>
+      <h2>
+        Hover e foco
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-06" />
+      </h2>
       <p>
         Quando o item é um link, o título e a seta ficam em Laranja_E ao passar
         o mouse. O foco por teclado segue o
@@ -144,7 +155,7 @@ const EXEMPLOS = [
   {
     id: "imagem-falhou",
     titulo: "Foto que não carregou",
-    provisorio: true,
+    decisao: "dec-07",
     props: { titulo: "Título", imagem: IMAGEM_INVALIDA },
     trecho: '<UiItemLista titulo="Título" imagem="(url quebrada)" />',
   },

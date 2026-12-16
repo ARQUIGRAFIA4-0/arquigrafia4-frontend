@@ -1,5 +1,13 @@
 <template>
-  <span class="guia-estilo-selo" :class="`guia-estilo-selo--${tipo}`">
+  <RouterLink
+    v-if="decisao"
+    :to="{ name: 'guia-estilo-decisoes', hash: `#${decisao}` }"
+    class="guia-estilo-selo guia-estilo-selo--link"
+    :class="`guia-estilo-selo--${tipo}`"
+  >
+    {{ rotulo }} · {{ decisao }}
+  </RouterLink>
+  <span v-else class="guia-estilo-selo" :class="`guia-estilo-selo--${tipo}`">
     {{ rotulo }}
   </span>
 </template>
@@ -13,7 +21,13 @@ const props = defineProps({
   tipo: {
     type: String,
     required: true,
-    validator: (value) => ["provisorio", "diverge", "fora"].includes(value),
+    validator: (value) =>
+      ["provisorio", "diverge", "fora", "decidido"].includes(value),
+  },
+  // Id de uma decisão em src/views/GuiaEstilo/decisoes.js; o selo vira link.
+  decisao: {
+    type: String,
+    default: "",
   },
 });
 
@@ -21,6 +35,7 @@ const ROTULOS = {
   provisorio: "provisório",
   diverge: "diverge do Figma",
   fora: "fora do Figma",
+  decidido: "decidido",
 };
 
 const rotulo = computed(() => ROTULOS[props.tipo]);
@@ -39,6 +54,19 @@ const rotulo = computed(() => ROTULOS[props.tipo]);
   white-space: nowrap;
 }
 
+.guia-estilo-selo--link {
+  text-decoration: none;
+}
+
+.guia-estilo-selo--link:hover {
+  text-decoration: underline;
+}
+
+.guia-estilo-selo--link:focus-visible {
+  outline: var(--foco-largura) solid var(--foco-cor);
+  outline-offset: var(--foco-afastamento);
+}
+
 .guia-estilo-selo--provisorio {
   color: var(--Azul_E);
   background-color: var(--Azul_C);
@@ -52,5 +80,10 @@ const rotulo = computed(() => ROTULOS[props.tipo]);
 .guia-estilo-selo--fora {
   color: var(--Cinza_M);
   background-color: var(--Off_white);
+}
+
+.guia-estilo-selo--decidido {
+  color: var(--Positivo_E);
+  background-color: var(--Positivo_C);
 }
 </style>
