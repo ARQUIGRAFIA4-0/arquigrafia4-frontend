@@ -1,5 +1,10 @@
 <template>
-  <button :type="type" class="btn ui-button" :class="classes">
+  <button
+    :type="type"
+    class="btn ui-button"
+    :class="classes"
+    :aria-pressed="alternancia ? String(selecionado) : undefined"
+  >
     <i v-if="icone" :class="['bi', `bi-${icone}`]" aria-hidden="true" />
     <span v-if="texto">{{ texto }}</span>
   </button>
@@ -32,15 +37,32 @@ const props = defineProps({
     type: String,
     default: "button",
   },
+  // Botão de alternância (true/false): ganha aria-pressed e ignora hierarquia
+  // e destaque. Sem valor, é um botão comum.
+  selecionado: {
+    type: Boolean,
+    default: undefined,
+  },
 });
 
 const attrs = useAttrs();
 
 const soIcone = computed(() => Boolean(props.icone) && !props.texto);
 
+const alternancia = computed(() => props.selecionado !== undefined);
+
+// Como na tela de Sugestões do Figma: selecionado = 1º com destaque;
+// não selecionado = 2º neutro.
+const hierarquia = computed(() =>
+  alternancia.value ? (props.selecionado ? 1 : 2) : Number(props.hierarquia),
+);
+const destaque = computed(() =>
+  alternancia.value ? props.selecionado : props.destaque,
+);
+
 const classes = computed(() => ({
-  "ui-button--hierarquia-2": Number(props.hierarquia) === 2,
-  "ui-button--neutro": !props.destaque,
+  "ui-button--hierarquia-2": hierarquia.value === 2,
+  "ui-button--neutro": !destaque.value,
   "btn-icon": soIcone.value,
 }));
 

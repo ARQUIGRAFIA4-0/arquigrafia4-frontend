@@ -84,6 +84,38 @@
       </p>
     </section>
 
+    <section
+      class="guia-estilo-botao__secao"
+      data-cy="guia-estilo-botao-alternancia"
+    >
+      <h2>Botão com estado</h2>
+      <p>
+        Para botões que ligam e desligam algo, como aceitar ou recusar uma
+        sugestão, use <code>selecionado</code>. O Figma não tem uma propriedade
+        para isso: na tela de Sugestões (nó 5242:3365), o botão selecionado
+        aparece como hierarquia 1 com destaque, e o não selecionado como
+        hierarquia 2 neutro. Leitores de tela anunciam o estado pelo
+        <code>aria-pressed</code>.
+      </p>
+      <div class="guia-estilo-botao__alternancia">
+        <UiButton
+          icone="hand-thumbs-down"
+          aria-label="Recusar"
+          :selecionado="voto === 'recusar'"
+          @click="votar('recusar')"
+        />
+        <UiButton
+          icone="hand-thumbs-up"
+          aria-label="Aceitar"
+          :selecionado="voto === 'aceitar'"
+          @click="votar('aceitar')"
+        />
+      </div>
+      <pre
+        class="guia-estilo-botao__trecho"
+      ><code>{{ TRECHO_ALTERNANCIA }}</code></pre>
+    </section>
+
     <section class="guia-estilo-botao__secao">
       <h2>Foco</h2>
       <p>
@@ -117,10 +149,23 @@
 </template>
 
 <script setup>
+import { ref } from "vue";
 import UiButton from "@/components/ui/UiButton.vue";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
 
 defineOptions({ name: "GuiaEstiloBotao" });
+
+const voto = ref(null);
+const votar = (opcao) => {
+  voto.value = voto.value === opcao ? null : opcao;
+};
+
+const TRECHO_ALTERNANCIA = `<UiButton
+  icone="hand-thumbs-up"
+  aria-label="Aceitar"
+  :selecionado="aceito"
+  @click="aceito = !aceito"
+/>`;
 
 const API = [
   {
@@ -152,6 +197,11 @@ const API = [
     figma: "Display desk / mobile",
     codigo: "(automático)",
     obs: "Altura 38px no desktop e 48px no mobile, trocando em 768px.",
+  },
+  {
+    figma: "— (tela de Sugestões)",
+    codigo: ':selecionado="true" | :selecionado="false"',
+    obs: "Botão de alternância, com aria-pressed. Ignora hierarquia e destaque.",
   },
 ];
 
@@ -293,6 +343,19 @@ const trecho = (linha, coluna) => {
   display: flex;
   flex-direction: column;
   gap: var(--espaco-ppp);
+  font-size: var(--rotulo-fs);
+  line-height: var(--rotulo-lh);
+}
+
+.guia-estilo-botao__alternancia {
+  display: flex;
+  gap: var(--espaco-p);
+}
+
+.guia-estilo-botao__trecho {
+  margin: 0;
+  padding: var(--espaco-m);
+  background-color: var(--Off_white);
   font-size: var(--rotulo-fs);
   line-height: var(--rotulo-lh);
 }
