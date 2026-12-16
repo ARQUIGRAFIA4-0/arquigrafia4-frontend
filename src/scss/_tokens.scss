@@ -67,6 +67,36 @@
   --abas-gap: var(--espaco-p);
   --abas-padding-vertical: var(--espaco-ppp);
 
+  /* Seletor (rádio) do LINA */
+  --seletor-tamanho: 12px;
+  --seletor-ponto: 8px;
+
+  /* checkbox do LINA */
+  --checkbox-tamanho: 24px;
+  --checkbox-raio: 3px;
+
+  /* toggle do LINA; o espaço do texto vem das telas do Interfaces */
+  --toggle-largura: 28px;
+  --toggle-altura: 16px;
+  --toggle-trilho-altura: 14px;
+  --toggle-bolinha: 12px;
+  --toggle-texto-gap: 10px;
+
+  /* Seletor_lista do LINA; a altura é a dos botões (--control-height-*) */
+  --seletor-lista-raio: 6px;
+  --seletor-lista-icone: 24px;
+  --seletor-lista-chevron: 11px;
+  --seletor-lista-gap-texto: 10px;
+
+  /* menu_opções e item_menu do LINA */
+  --menu-opcoes-raio: 6px;
+  --menu-opcoes-padding-vertical: 10px;
+  --menu-opcoes-padding-horizontal: 20px;
+  --menu-opcoes-gap: 14px;
+  --item-menu-check: 14px;
+  --item-menu-icone: 18px;
+  --item-menu-gap: 10px;
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;

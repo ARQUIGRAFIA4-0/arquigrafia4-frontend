@@ -206,7 +206,8 @@ export const DECISOES = [
       "O tamanho de 16px não está ligado a nenhum estilo de texto, o que indica um desvio no arquivo.",
     motivo:
       "O botão não muda de tamanho ao abrir e segue o estilo de texto dos demais botões.",
-    onde: "Futuro componente Seletor_lista.",
+    onde: "Seletor_lista do Design System (UiSeletorLista).",
+    pagina: "guia-estilo-seletor-lista",
     rever: "Se o design confirmar os 16px como intencionais.",
   },
   {
@@ -222,5 +223,120 @@ export const DECISOES = [
       "Mantém só os tipos do Figma, sem criar uma cor de aviso fora da paleta.",
     onde: "Futuro componente de alerta e os usos atuais de alert-warning.",
     rever: "Se o design criar um tipo aviso.",
+  },
+  {
+    id: "dec-16",
+    titulo: "Altura do botão de lista suspensa",
+    data: "dez/2026",
+    figma:
+      "O Seletor_lista tem 38px e não tem variante para celular. Nas telas do Interfaces, aparece com 32px, de uma versão anterior da biblioteca: a cópia do componente guardada no Interfaces ainda tem 32px.",
+    adotado:
+      "38px no desktop e 48px no celular, como o botão (Botão_p) e os campos (dec-12), trocando em 768px.",
+    circunstancia:
+      "Os botões de lista suspensa atuais do site já têm 38px no desktop e 48px no celular, pela regra global dos botões.",
+    motivo:
+      "O 38 é o valor mais recente do LINA. No celular, 48px dá a mesma área de toque dos botões ao lado e mantém a altura que os botões de lista do site já têm.",
+    onde: "Seletor_lista do Design System (UiSeletorLista).",
+    pagina: "guia-estilo-seletor-lista",
+    rever:
+      "Se o design definir um tamanho compacto ou uma variante para celular.",
+  },
+  {
+    id: "dec-17",
+    titulo: "Todo toggle é azul, com 28×16",
+    data: "dez/2026",
+    figma:
+      'O componente toggle tem 28×16, com trilho Azul_M (ligado) ou Cinza_M (desligado). É o usado nas telas do Interfaces, em cerca de 200 lugares, com texto de 12px a 10px. Uma versão com texto, maior (37×22), ligada em Laranja_E e com texto de 14px a 16px (nó 5427:202 do LINA), aparece só numa opção da tela de Percursos, "Tornar essa coleção em percurso", em 4 instâncias.',
+    adotado:
+      "Todo toggle tem 28×16, ligado em Azul_M e desligado em Cinza_M, com ou sem texto. O texto fica a 10px, no estilo rótulo (decisão dec-18).",
+    circunstancia:
+      "A versão laranja e maior aparece numa única opção de uma única tela, sem motivo aparente para diferir dos demais toggles.",
+    motivo:
+      "Foi tratada como inconsistência do arquivo: o mesmo controle com duas cores e dois tamanhos confundiria quem usa o site. O azul segue o componente e quase todas as telas. O trilho Azul_M tem 3,7:1 sobre o branco, acima do mínimo de 3:1 para elementos gráficos.",
+    onde: "Toggle do Design System (UiToggle).",
+    pagina: "guia-estilo-toggle",
+    rever:
+      "Se o design confirmar um toggle de destaque, laranja e maior, para opções isoladas.",
+  },
+  {
+    id: "dec-18",
+    titulo: "Texto ao lado dos controles",
+    data: "dez/2026",
+    figma:
+      "O Seletor (rádio) e o checkbox do LINA não têm texto, e a versão do toggle com texto é a laranja, que não foi seguida (dec-17). Nas telas do Interfaces, o texto do rádio e do toggle tem 12px no desktop e 10px no celular (estilo rótulo). Fica a 8px do rádio e a 10px do toggle, às vezes em Cinza_E, às vezes em Preto. O checkbox só aparece sem texto, sobre os cards de Coleções.",
+    adotado:
+      "Texto em Cinza_E. No rádio e no toggle, estilo rótulo (tokens --rotulo-*), a 8px do rádio e a 10px do toggle. No checkbox, estilo parágrafo (tokens --p-*, 14px), a 8px da caixa.",
+    circunstancia:
+      "O site usa checkbox com texto em formulários, como na escolha de licenças, e o Figma não tem esse caso. Com o texto do rádio (12px), a caixa de 24px do checkbox ficava desproporcional.",
+    motivo:
+      "Rádio e toggle seguem o padrão mais frequente das telas. No checkbox, 14px é o tamanho do texto do item de menu ao lado do check e do rádio nos filtros da Rede e do Acervo. Cinza_E é a cor do texto do toggle em todas as telas, e a mesma cor nos três controles deixa os formulários uniformes.",
+    onde: "Seletor (rádio), checkbox e toggle do Design System.",
+    pagina: "guia-estilo-seletor",
+    rever:
+      "Se o design definir o texto desses controles ou um checkbox com texto.",
+  },
+  {
+    id: "dec-19",
+    titulo: "Controles inativos",
+    data: "dez/2026",
+    figma:
+      "Só o Seletor (rádio) tem estado inativo: borda Cinza_C, sem fundo e sem ponto. O checkbox, o toggle, o Seletor_lista e o item_menu não têm.",
+    adotado:
+      "Rádio, checkbox e toggle inativos em Cinza_C: borda e ponto do rádio, desenho do checkbox, trilho do toggle e o texto ao lado. O Seletor_lista inativo fica com opacidade de 0,4, como o botão. O item de menu inativo tem texto e ícones em Cinza_C.",
+    circunstancia:
+      "O site já tem controles e opções de menu desativados, como um modo de busca ainda indisponível.",
+    motivo:
+      "Estende a regra do único controle que tem esse estado no Figma. O Seletor_lista é um botão e segue o Botão_p. Pelas regras de acessibilidade (WCAG), elementos inativos não têm contraste mínimo.",
+    onde: "Seletor (rádio), checkbox, toggle e Seletor_lista do Design System.",
+    pagina: "guia-estilo-seletor",
+    rever: "Se o design definir o estado inativo desses componentes.",
+  },
+  {
+    id: "dec-20",
+    titulo: "Hover dos controles",
+    data: "dez/2026",
+    figma: "Nenhum dos controles tem estado de hover.",
+    adotado:
+      "Rádio, checkbox e toggle: só o cursor muda, no controle e no texto. Seletor_lista fechado: o fundo Off_white recebe 8% de Cinza_E, a cor do conteúdo; aberto, o botão mantém a cor de aberto mesmo com o mouse sobre ele. Item de menu: fundo Preto.",
+    circunstancia:
+      "Os controles têm de 12 a 28px. O Seletor_lista e o menu ocupam áreas maiores, como um botão.",
+    motivo:
+      "Se o desenho de um controle pequeno muda no hover, ele parece marcado antes do clique. No Seletor_lista, com 8% de mistura, o texto Cinza_E fica com 11:1 sobre o fundo, acima do mínimo de 4,5:1. No menu, o texto Off_white tem 15,7:1 sobre o Preto.",
+    onde: "Seletor (rádio), checkbox, toggle e Seletor_lista do Design System.",
+    pagina: "guia-estilo-seletor",
+    rever: "Se o design definir o hover desses componentes.",
+  },
+  {
+    id: "dec-21",
+    titulo: "Menu de opções escuro",
+    data: "dez/2026",
+    figma:
+      "No item_menu do LINA, o modo escuro tem texto de 16px sem estilo vinculado, e o claro tem 14px (parágrafo/desk). Nas telas do Interfaces, o menu é sempre escuro, com texto de 14px (parágrafo/desk). O foco não é definido.",
+    adotado:
+      "Texto de 14px (estilo parágrafo). Nos itens do menu, o contorno de foco fica por dentro do item e usa Laranja_M, em vez do Laranja_E da decisão dec-02.",
+    circunstancia:
+      "O fundo do menu escuro é Cinza_E, e o Laranja_E sobre ele tem contraste de 2,5:1.",
+    motivo:
+      "O 14px segue as telas e o modo claro do LINA. O 16px sem estilo indica um desvio, como na dec-14. Para o foco, o mínimo é 3:1: o Laranja_M tem 4,3:1 sobre o Cinza_E e 5,3:1 sobre o Preto do hover, e continua na família do laranja.",
+    onde: "Menu do Seletor_lista do Design System (UiSeletorLista).",
+    pagina: "guia-estilo-seletor-lista",
+    rever: "Se o design definir o texto do modo escuro ou o foco dos itens.",
+  },
+  {
+    id: "dec-22",
+    titulo: "Botão de lista suspensa neutro, com menu escuro",
+    data: "dez/2026",
+    figma:
+      "O Seletor_lista tem a propriedade Destaque: aberto, o botão com destaque fica Laranja_E, e o neutro fica Cinza_E. O menu que ele abre (menu_opções) existe em versão escura (Cinza_E) e clara (Off_white), mas não laranja. Nas 12 páginas prontas do Interfaces, os 202 Seletor_lista são neutros e os 11 menus desenhados são escuros.",
+    adotado:
+      "O Seletor_lista é sempre neutro e abre o menu escuro: fechado, fundo Off_white com conteúdo Cinza_E; aberto, fundo Cinza_E, a mesma cor do menu. As variantes com destaque e o menu claro não são oferecidas.",
+    circunstancia:
+      "Botão aberto e menu de cores diferentes (laranja com cinza escuro, ou cinza escuro com claro) parecem duas peças sem relação. O site usa o menu claro em 16 listas de formulário e de busca, todas ligadas a campos, e o Figma não desenha a lista aberta em formulário.",
+    motivo:
+      "Com botão e menu da mesma cor, o menu parece sair do botão. Nenhuma tela usa o destaque. A lista aberta em formulário fica para a etapa Entrada de dado, junto com o botão de lista dentro do campo (Seletor_lista em Cinza_M), que é o caso desses formulários.",
+    onde: "Seletor_lista do Design System (UiSeletorLista).",
+    pagina: "guia-estilo-seletor-lista",
+    rever:
+      "Na etapa Entrada de dado, para a lista dos formulários, ou se uma tela precisar de um Seletor_lista com destaque.",
   },
 ];

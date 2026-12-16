@@ -350,6 +350,30 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloAbas.vue"),
             },
             {
+              path: "seletor",
+              name: "guia-estilo-seletor",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloSeletor.vue"),
+            },
+            {
+              path: "checkbox",
+              name: "guia-estilo-checkbox",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloCheckbox.vue"),
+            },
+            {
+              path: "toggle",
+              name: "guia-estilo-toggle",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloToggle.vue"),
+            },
+            {
+              path: "seletor-lista",
+              name: "guia-estilo-seletor-lista",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloSeletorLista.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>
