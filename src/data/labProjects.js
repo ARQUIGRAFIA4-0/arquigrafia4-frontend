@@ -1,6 +1,7 @@
 import lab01Projeto from '@/assets/lab_01_projeto.jpg';
 import lab02Projeto from '@/assets/lab_02_projeto.jpg';
 import lab03Projeto from '@/assets/lab_03_projeto.jpg';
+import lab05Projeto from '@/assets/lab_05_projeto.jpg';
 import lab01Pesquisador01 from '@/assets/lab_01_pesquisador01.jpeg';
 import lab02Pesquisador01 from '@/assets/lab_02_pesquisador01.png';
 import lab02Pesquisador02 from '@/assets/lab_02_pesquisador02.jpg';
@@ -9,6 +10,7 @@ import lab02Pesquisador04 from '@/assets/lab_02_pesquisador04.png';
 import lab03Pesquisador01 from '@/assets/lab_03_pesquisador01.png';
 import lab03Pesquisador02 from '@/assets/lab_03_pesquisador02.png';
 import lab04Pesquisador01 from '@/assets/lab_04_pesquisador01.webp';
+import lab05Pesquisador01 from '@/assets/lab_05_pesquisador01.jpg';
 import { markRaw } from 'vue';
 import CollectionCoversPreview from '@/components/lab/CollectionCoversPreview.vue';
 import CollectionCoversGuide from '@/components/lab/CollectionCoversGuide.vue';
@@ -148,6 +150,34 @@ export const labProjects = [
                 label: "Ver minhas coleções",
                 to: { name: "my-profile-collections" },
                 primary: true,
+            },
+        ],
+    },
+    {
+        id: 5,
+        slug: "relevo-historico-sp",
+        cardTitle: "Relevo Histórico de São Paulo",
+        fullTitle: "Relevo Histórico de São Paulo: Reconstrução Topográfica a partir do SARA Brasil (1930)",
+        subTitle: "Explore em 3D o relevo de São Paulo reconstruído a partir das curvas de nível do levantamento SARA Brasil (1930).",
+        image: lab05Projeto,
+        fullDescription: `<p>Desenvolvido na Faculdade de Arquitetura e Urbanismo e de Design da Universidade de São Paulo (FAU-USP), o projeto utiliza programação orientada à linguagem natural para reconstruir, em ambiente digital e tridimensional, uma representação aproximada do relevo histórico de São Paulo.</p><p>Como base altimétrica, foram utilizadas as pranchas georreferenciadas do levantamento SARA Brasil (1930), um dos registros mais precisos da topografia da cidade na primeira metade do século XX. A área modelada corresponde ao recorte da Planta Geral da Capital de São Paulo de 1897, organizada sob a direção de Gomes Cardim, o que permite cruzar o relevo com a conformação urbana da virada do século XIX.</p>`,
+        researchers: [
+            {
+                name: "Matheus Chuery Pinto",
+                avatar: lab05Pesquisador01,
+                bio: `<a href="https://orcid.org/0000-0001-6327-2220" target="_blank" rel="noopener noreferrer">Matheus Chuery Pinto</a> é arquiteto e urbanista pela Universidade Federal do Paraná (UFPR), mestrando em Tecnologia da Arquitetura pela Faculdade de Arquitetura e Urbanismo da Universidade de São Paulo (FAU-USP), com bolsa do CNPq (Processo nº 133553/2025-6). Desenvolve pesquisas sobre inteligência artificial, aprendizado de máquina e automação, investigando os avanços recentes dessas tecnologias e seus impactos nos métodos de projeto e trabalho. Sua pesquisa articula fundamentos teóricos e práticos da inteligência artificial, explorando, em uma abordagem interdisciplinar, as relações entre tecnologia, processos criativos e subjetividade humana, especialmente diante das diferenças entre a generatividade estatística dos sistemas computacionais e a experiência subjetiva que caracteriza a criação humana.`,
+            }
+        ],
+        links: [
+            {
+                type: "code",
+                label: "Código-fonte",
+                url: "https://doi.org/10.5281/zenodo.23428908",
+            },
+            {
+                type: "data",
+                label: "Dados abertos",
+                url: "https://doi.org/10.6084/m9.figshare.34625889",
             },
         ],
     }
