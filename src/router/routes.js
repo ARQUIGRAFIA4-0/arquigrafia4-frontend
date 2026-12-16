@@ -356,6 +356,12 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloSeletor.vue"),
             },
             {
+              path: "checkbox",
+              name: "guia-estilo-checkbox",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloCheckbox.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>
