@@ -55,6 +55,16 @@
   --placeholder-fw: 400;
   --placeholder-lh: 150%;
 
+  /* Menu principal e submenu - selecionado (mobile) */
+  --menu-sel-fs: 18px;
+  --menu-sel-fw: 700;
+  --menu-sel-lh: 100%;
+  --menu-sel-ls: -1.08px;
+
+  --submenu-sel-fs: 14px;
+  --submenu-sel-fw: 800;
+  --submenu-sel-lh: 150%;
+
   /* Shadows */
   --shadow-color-rgb: 17, 24, 39;
   --shadow-elevation-low:

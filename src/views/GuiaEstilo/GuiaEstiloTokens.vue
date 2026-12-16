@@ -183,8 +183,6 @@ const GRUPOS = [
         figma: "menuPrincipal/Selec_desk · Selec_mobile",
         exemplo: "Menu selecionado",
         espacamentoLetras: true,
-        selo: "diverge",
-        nota: "Definido só no desktop; mobile no Figma: Bold 18px",
       },
       {
         prefixo: "--menu-nsel",
@@ -196,8 +194,7 @@ const GRUPOS = [
         prefixo: "--submenu-sel",
         figma: "subMenu/Selec_desk · Selec_mobile",
         exemplo: "Submenu selecionado",
-        selo: "diverge",
-        nota: "Definido só no desktop; mobile no Figma: ExtraBold 14px/150%. O UiAbas usa --abas-sel-*",
+        nota: "Usado na aba selecionada do UiAbas",
       },
       {
         prefixo: "--submenu-nsel",
@@ -286,7 +283,7 @@ const GRUPOS = [
     titulo: "Abas",
     tipo: "valor",
     descricao:
-      "Medidas do item_tab_txt e do tab_horizontal_txt do LINA usadas pelo UiAbas. O espaço entre abas segue o Interfaces. A aba não selecionada usa --submenu-nsel-*.",
+      "Medidas do item_tab_txt e do tab_horizontal_txt do LINA usadas pelo UiAbas. O espaço entre abas segue o Interfaces. A aba selecionada usa --submenu-sel-* e a não selecionada, --submenu-nsel-*.",
     itens: [
       { nome: "--abas-altura", figma: "item_tab_txt (altura)" },
       { nome: "--abas-linha", figma: "linha da aba selecionada" },
@@ -295,9 +292,6 @@ const GRUPOS = [
         nome: "--abas-padding-vertical",
         figma: "tab_horizontal_txt (4 mobile · 0 desk)",
       },
-      { nome: "--abas-sel-fs", figma: "subMenu/Selec (14 mobile · 20 desk)" },
-      { nome: "--abas-sel-fw", figma: "ExtraBold mobile · Bold desk" },
-      { nome: "--abas-sel-lh", figma: "150% mobile · 100% desk" },
     ],
   },
 ];

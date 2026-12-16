@@ -128,16 +128,16 @@ watch(
   height: 0;
   overflow: hidden;
   visibility: hidden;
-  font-size: var(--abas-sel-fs);
-  font-weight: var(--abas-sel-fw);
+  font-size: var(--submenu-sel-fs);
+  font-weight: var(--submenu-sel-fw);
 }
 
 .ui-abas__aba--selecionada {
   border-bottom-color: var(--Laranja_E);
   color: var(--Laranja_E);
-  font-size: var(--abas-sel-fs);
-  font-weight: var(--abas-sel-fw);
-  line-height: var(--abas-sel-lh);
+  font-size: var(--submenu-sel-fs);
+  font-weight: var(--submenu-sel-fw);
+  line-height: var(--submenu-sel-lh);
 }
 
 .ui-abas__aba--inativa {
