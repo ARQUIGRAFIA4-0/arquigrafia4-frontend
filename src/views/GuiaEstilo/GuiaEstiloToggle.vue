@@ -3,14 +3,13 @@
     <section class="guia-estilo-toggle__secao" data-cy="guia-estilo-toggle">
       <h2>UiToggle</h2>
       <p>
-        Componentes <strong>toggle</strong> (nó 2023:1136) e
-        <strong>Toglee</strong> (nó 5427:202) do LINA. Arquivo:
+        Componente <strong>toggle</strong> do LINA (nó 2023:1136). Arquivo:
         <code>src/components/ui/UiToggle.vue</code>.
       </p>
       <p>
-        Liga e desliga uma opção, com efeito imediato. Com
-        <code>texto</code>, é o Toglee; sem texto, é o toggle sozinho. Clicar no
-        texto também liga e desliga, e o espaço do teclado também.
+        Liga e desliga uma opção, com efeito imediato. Pode ter um texto ao lado
+        (<code>texto</code>). Clicar no texto também liga e desliga, e o espaço
+        do teclado também.
       </p>
 
       <UiToggle
@@ -78,14 +77,15 @@
 
     <section class="guia-estilo-toggle__secao">
       <h2>
-        Toggle das telas, e não o do Toglee
+        Sempre azul
         <GuiaEstiloSelo tipo="decidido" decisao="dec-17" />
       </h2>
       <p>
-        O Toglee do LINA usa um toggle maior (37×22), ligado em Laranja_E, e
-        texto de 14px a 16px. Ele não aparece em nenhuma tela do Interfaces, que
-        usam o toggle de 28×16 em Azul_M, com texto de 12px a 10px. O componente
-        segue as telas.
+        Nas telas do Interfaces, quase todos os toggles têm 28×16 e ficam azuis
+        quando ligados, com texto de 12px a 10px. Uma versão maior (37×22) e
+        laranja aparece numa única opção da tela de Percursos. Ela foi tratada
+        como inconsistência do arquivo: aqui, todo toggle é azul, com ou sem
+        texto.
       </p>
     </section>
 
@@ -173,7 +173,7 @@ const ESTADOS = [
   },
   {
     id: "texto",
-    figma: "Toglee",
+    figma: "toggle + texto (telas)",
     ligado: true,
     texto: "Rótulo",
     trecho: '<UiToggle v-model="ligado" texto="Rótulo" />',
@@ -206,7 +206,7 @@ const API = [
     obs: 'true = ligado. O input tem role="switch".',
   },
   {
-    figma: "Toglee (toggle + texto)",
+    figma: "— (texto das telas)",
     codigo: 'texto="Rótulo"',
     obs: "Opcional. Sem texto, informe um aria-label ou um id ligado a um <label>.",
   },

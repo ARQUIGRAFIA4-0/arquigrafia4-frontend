@@ -243,26 +243,27 @@ export const DECISOES = [
   },
   {
     id: "dec-17",
-    titulo: "Toggle das telas, e não o do Toglee",
+    titulo: "Todo toggle é azul, com 28×16",
     data: "dez/2026",
     figma:
-      "O componente toggle tem 28×16, com trilho Azul_M (ligado) ou Cinza_M (desligado). O Toglee, que junta o toggle e um texto, usa um toggle de 37×22, ligado em Laranja_E, com texto de 14px a 16px. Nas telas do Interfaces, o toggle tem 28×16, ligado em Azul_M, com texto de 12px a 10px. O Toglee não aparece em nenhuma tela.",
+      'O componente toggle tem 28×16, com trilho Azul_M (ligado) ou Cinza_M (desligado). É o usado nas telas do Interfaces, em cerca de 200 lugares, com texto de 12px a 10px. Uma versão com texto, maior (37×22), ligada em Laranja_E e com texto de 14px a 16px (nó 5427:202 do LINA), aparece só numa opção da tela de Percursos, "Tornar essa coleção em percurso", em 4 instâncias.',
     adotado:
-      "Toggle de 28×16, ligado em Azul_M e desligado em Cinza_M. Com texto, o texto fica a 10px, no estilo rótulo (decisão dec-18).",
+      "Todo toggle tem 28×16, ligado em Azul_M e desligado em Cinza_M, com ou sem texto. O texto fica a 10px, no estilo rótulo (decisão dec-18).",
     circunstancia:
-      "O Toglee não segue o próprio componente toggle que ele usa e não é aplicado nas telas.",
+      "A versão laranja e maior aparece numa única opção de uma única tela, sem motivo aparente para diferir dos demais toggles.",
     motivo:
-      "O componente toggle e as telas concordam entre si (dec-01). O trilho Azul_M tem 3,7:1 sobre o branco, acima do mínimo de 3:1 para elementos gráficos.",
+      "Foi tratada como inconsistência do arquivo: o mesmo controle com duas cores e dois tamanhos confundiria quem usa o site. O azul segue o componente e quase todas as telas. O trilho Azul_M tem 3,7:1 sobre o branco, acima do mínimo de 3:1 para elementos gráficos.",
     onde: "Toggle do Design System (UiToggle).",
     pagina: "guia-estilo-toggle",
-    rever: "Se o design revisar o Toglee ou passar a usá-lo nas telas.",
+    rever:
+      "Se o design confirmar um toggle de destaque, laranja e maior, para opções isoladas.",
   },
   {
     id: "dec-18",
     titulo: "Texto ao lado dos controles",
     data: "dez/2026",
     figma:
-      "O Seletor (rádio), o checkbox e o toggle do LINA não têm texto. Nas telas do Interfaces, o texto do rádio e do toggle tem 12px no desktop e 10px no celular (estilo rótulo). Fica a 8px do rádio e a 10px do toggle, às vezes em Cinza_E, às vezes em Preto. O checkbox só aparece sem texto, sobre os cards de Coleções.",
+      "O Seletor (rádio) e o checkbox do LINA não têm texto, e a versão do toggle com texto é a laranja, que não foi seguida (dec-17). Nas telas do Interfaces, o texto do rádio e do toggle tem 12px no desktop e 10px no celular (estilo rótulo). Fica a 8px do rádio e a 10px do toggle, às vezes em Cinza_E, às vezes em Preto. O checkbox só aparece sem texto, sobre os cards de Coleções.",
     adotado:
       "Texto em Cinza_E. No rádio e no toggle, estilo rótulo (tokens --rotulo-*), a 8px do rádio e a 10px do toggle. No checkbox, estilo parágrafo (tokens --p-*, 14px), a 8px da caixa.",
     circunstancia:
