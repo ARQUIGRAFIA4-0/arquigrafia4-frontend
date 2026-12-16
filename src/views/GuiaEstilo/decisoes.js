@@ -223,4 +223,52 @@ export const DECISOES = [
     onde: "Futuro componente de alerta e os usos atuais de alert-warning.",
     rever: "Se o design criar um tipo aviso.",
   },
+  {
+    id: "dec-18",
+    titulo: "Texto ao lado dos controles",
+    data: "dez/2026",
+    figma:
+      "O Seletor (rádio), o checkbox e o toggle do LINA não têm texto. Nas telas do Interfaces, o texto do rádio e do toggle tem 12px no desktop e 10px no celular (estilo rótulo). Fica a 8px do rádio e a 10px do toggle, às vezes em Cinza_E, às vezes em Preto. O checkbox só aparece sem texto, sobre os cards de Coleções.",
+    adotado:
+      "Texto no estilo rótulo (tokens --rotulo-*), em Cinza_E, a 8px do rádio e do checkbox e a 10px do toggle. O checkbox com texto segue o rádio.",
+    circunstancia:
+      "O site usa checkbox com texto em formulários, como na escolha de licenças, e o Figma não tem esse caso.",
+    motivo:
+      "Segue o padrão mais frequente das telas. Cinza_E é a cor do texto do toggle em todas elas, e a mesma cor nos três controles deixa os formulários uniformes.",
+    onde: "Seletor (rádio), checkbox e toggle do Design System.",
+    pagina: "guia-estilo-seletor",
+    rever:
+      "Se o design definir o texto desses controles ou um checkbox com texto.",
+  },
+  {
+    id: "dec-19",
+    titulo: "Controles inativos",
+    data: "dez/2026",
+    figma:
+      "Só o Seletor (rádio) tem estado inativo: borda Cinza_C, sem fundo e sem ponto. O checkbox, o toggle, o Seletor_lista e o item_menu não têm.",
+    adotado:
+      "Rádio, checkbox e toggle inativos em Cinza_C: borda e ponto do rádio, desenho do checkbox, trilho do toggle e o texto ao lado. O Seletor_lista inativo fica com opacidade de 0,4, como o botão. O item de menu inativo tem texto e ícones em Cinza_C.",
+    circunstancia:
+      "O site já tem controles e opções de menu desativados, como um modo de busca ainda indisponível.",
+    motivo:
+      "Estende a regra do único controle que tem esse estado no Figma. O Seletor_lista é um botão e segue o Botão_p. Pelas regras de acessibilidade (WCAG), elementos inativos não têm contraste mínimo.",
+    onde: "Seletor (rádio), checkbox, toggle e Seletor_lista do Design System.",
+    pagina: "guia-estilo-seletor",
+    rever: "Se o design definir o estado inativo desses componentes.",
+  },
+  {
+    id: "dec-20",
+    titulo: "Hover dos controles",
+    data: "dez/2026",
+    figma: "Nenhum dos controles tem estado de hover.",
+    adotado:
+      "Rádio, checkbox e toggle: só o cursor muda, no controle e no texto. Seletor_lista fechado: o fundo Off_white recebe 8% da cor do conteúdo (Laranja_E ou Cinza_E). Item de menu: fundo Preto no menu escuro e Laranja_C no claro.",
+    circunstancia:
+      "Os controles têm de 12 a 28px. O Seletor_lista e o menu ocupam áreas maiores, como um botão.",
+    motivo:
+      "Se o desenho de um controle pequeno muda no hover, ele parece marcado antes do clique. No Seletor_lista, com 8% de mistura, o texto Laranja_E fica com 4,65:1 sobre o fundo, acima do mínimo de 4,5:1. No menu, o texto tem 15,7:1 sobre o Preto e 10,3:1 sobre o Laranja_C.",
+    onde: "Seletor (rádio), checkbox, toggle e Seletor_lista do Design System.",
+    pagina: "guia-estilo-seletor",
+    rever: "Se o design definir o hover desses componentes.",
+  },
 ];

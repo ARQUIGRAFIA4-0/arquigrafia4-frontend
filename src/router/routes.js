@@ -350,6 +350,12 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloAbas.vue"),
             },
             {
+              path: "seletor",
+              name: "guia-estilo-seletor",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloSeletor.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>
