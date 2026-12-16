@@ -194,6 +194,7 @@ import { useSearchQuery } from "@/composables/useSearchQuery";
 import createDefaultAdvancedFilters from "@/helpers/createDefaultAdvancedFilters";
 import { queryToFilters, filtersToQuery, clearAdvancedFilterKeys, hasAnyAdvancedFilter } from "@/helpers/searchQueryMapping";
 import { sanitizeDateParam } from "@/helpers/dateUtils";
+import { TOMBO_QUERY_KEY } from "@/constants/searchTombo";
 
 const route = useRoute();
 const router = useRouter();
@@ -946,6 +947,8 @@ function handleRemoveUrlChip(chip) {
     delete query.contributor;
   } else if (chip.type === "location_url") {
     delete query.location;
+  } else if (chip.type === "tombo_url") {
+    delete query[TOMBO_QUERY_KEY];
   } else if (chip.type === "license") {
     const rawLicenses = query['license[]'];
     const existing = rawLicenses
