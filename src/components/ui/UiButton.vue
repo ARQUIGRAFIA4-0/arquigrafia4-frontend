@@ -62,26 +62,20 @@ if (import.meta.env.DEV) {
    o Figma. Aqui ficam só as diferenças do Botão_p em relação aos .btn atuais. */
 .ui-button {
   --ui-button-cor: var(--Laranja_E);
+  --ui-button-hover: color-mix(in srgb, var(--ui-button-cor) 85%, black);
+  --ui-button-pressionado: color-mix(in srgb, var(--ui-button-cor) 70%, black);
 
   --bs-btn-color: var(--Branco);
   --bs-btn-bg: var(--ui-button-cor);
   --bs-btn-border-color: var(--ui-button-cor);
 
-  /* Hover e pressionado: provisórios (padrão Bootstrap) até o design definir. */
+  /* Hover e pressionado: o Figma não define; ver a decisão dec-03 no guia. */
   --bs-btn-hover-color: var(--Branco);
-  --bs-btn-hover-bg: color-mix(in srgb, var(--ui-button-cor) 85%, black);
-  --bs-btn-hover-border-color: color-mix(
-    in srgb,
-    var(--ui-button-cor) 80%,
-    black
-  );
+  --bs-btn-hover-bg: var(--ui-button-hover);
+  --bs-btn-hover-border-color: var(--ui-button-hover);
   --bs-btn-active-color: var(--Branco);
-  --bs-btn-active-bg: color-mix(in srgb, var(--ui-button-cor) 80%, black);
-  --bs-btn-active-border-color: color-mix(
-    in srgb,
-    var(--ui-button-cor) 75%,
-    black
-  );
+  --bs-btn-active-bg: var(--ui-button-pressionado);
+  --bs-btn-active-border-color: var(--ui-button-pressionado);
   --bs-btn-focus-box-shadow: none;
 
   /* Inativo no Figma: mesmas cores, só a opacidade muda. */
@@ -94,8 +88,11 @@ if (import.meta.env.DEV) {
   font-variation-settings: var(--fonte-9pt);
 }
 
+/* Escurecer um cinza quase preto não se nota; no hover, o neutro clareia. */
 .ui-button--neutro {
   --ui-button-cor: var(--Cinza_E);
+  --ui-button-hover: color-mix(in srgb, var(--Cinza_E) 90%, white);
+  --ui-button-pressionado: var(--Preto);
 }
 
 .ui-button--hierarquia-2 {
@@ -103,8 +100,8 @@ if (import.meta.env.DEV) {
   --bs-btn-bg: var(--Off_white);
   --bs-btn-hover-bg: var(--ui-button-cor);
   --bs-btn-hover-border-color: var(--ui-button-cor);
-  --bs-btn-active-bg: var(--ui-button-cor);
-  --bs-btn-active-border-color: var(--ui-button-cor);
+  --bs-btn-active-bg: var(--ui-button-pressionado);
+  --bs-btn-active-border-color: var(--ui-button-pressionado);
 }
 
 /* Foco: padrão do Design System, no lugar do anel do Bootstrap. */

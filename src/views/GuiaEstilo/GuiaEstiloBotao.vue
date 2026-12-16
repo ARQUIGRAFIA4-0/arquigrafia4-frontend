@@ -48,7 +48,8 @@
           <span class="guia-estilo-botao__figma">Figma: {{ linha.figma }}</span>
         </h3>
         <p v-if="linha.nota" class="guia-estilo-botao__nota">
-          <GuiaEstiloSelo tipo="provisorio" /> {{ linha.nota }}
+          <GuiaEstiloSelo tipo="decidido" :decisao="linha.decisao" />
+          {{ linha.nota }}
         </p>
         <div class="guia-estilo-botao__grade">
           <figure
@@ -70,12 +71,16 @@
     </section>
 
     <section class="guia-estilo-botao__secao">
-      <h2>Hover e pressionado <GuiaEstiloSelo tipo="provisorio" /></h2>
+      <h2>
+        Hover e pressionado
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-03" />
+      </h2>
       <p>
-        O Figma ainda não define esses estados. Até lá, seguem o padrão do
-        Bootstrap: no hover o fundo escurece 15% (contorno: preenche com a cor);
-        pressionado escurece 20%. Passe o mouse nos exemplos acima para
-        conferir.
+        O Figma não define esses estados. No hover, a hierarquia 1 escurece 15%
+        (com destaque) ou clareia 10% (neutro), e a hierarquia 2 preenche com a
+        cor. Pressionado, o botão escurece 30% (com destaque) ou fica Preto
+        (neutro), igual nas duas hierarquias. Passe o mouse e clique e segure
+        nos exemplos acima para conferir.
       </p>
     </section>
 
@@ -171,6 +176,7 @@ const LINHAS = [
     figma: "Hierarquia=2º, Destaque=off",
     props: { hierarquia: 2, destaque: false },
     nota: "No Figma, a variante só ícone usa Preto; aqui usa Cinza_E, como as demais.",
+    decisao: "dec-04",
   },
 ];
 
