@@ -177,8 +177,8 @@ if (import.meta.env.DEV) {
   transition: transform 0.15s ease;
 }
 
-/* Hover: decisão dec-20. */
-.ui-seletor-lista__botao:hover:not(:disabled) {
+/* Hover: decisão dec-20. Só fechado: aberto, o botão fica da cor do menu. */
+.ui-seletor-lista__botao:hover:not(:disabled):not([aria-expanded="true"]) {
   background-color: color-mix(
     in srgb,
     var(--ui-seletor-lista-cor) 8%,

@@ -296,7 +296,7 @@ export const DECISOES = [
     data: "dez/2026",
     figma: "Nenhum dos controles tem estado de hover.",
     adotado:
-      "Rádio, checkbox e toggle: só o cursor muda, no controle e no texto. Seletor_lista fechado: o fundo Off_white recebe 8% da cor do conteúdo (Laranja_E ou Cinza_E). Item de menu: fundo Preto no menu escuro e Laranja_C no claro.",
+      "Rádio, checkbox e toggle: só o cursor muda, no controle e no texto. Seletor_lista fechado: o fundo Off_white recebe 8% da cor do conteúdo (Laranja_E ou Cinza_E); aberto, o botão mantém a cor de aberto mesmo com o mouse sobre ele. Item de menu: fundo Preto no menu escuro e Laranja_C no claro.",
     circunstancia:
       "Os controles têm de 12 a 28px. O Seletor_lista e o menu ocupam áreas maiores, como um botão.",
     motivo:

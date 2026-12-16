@@ -174,8 +174,9 @@
     <section class="guia-estilo-seletor-lista__secao">
       <h2>Hover <GuiaEstiloSelo tipo="decidido" decisao="dec-20" /></h2>
       <p>
-        Fechado, o fundo Off_white recebe 8% da cor do conteúdo. No menu, o item
-        fica com fundo Preto (escuro) ou Laranja_C (claro).
+        Fechado, o fundo Off_white recebe 8% da cor do conteúdo. Aberto, o botão
+        fica da cor de aberto mesmo com o mouse sobre ele. No menu, o item fica
+        com fundo Preto (escuro) ou Laranja_C (claro).
       </p>
     </section>
 
