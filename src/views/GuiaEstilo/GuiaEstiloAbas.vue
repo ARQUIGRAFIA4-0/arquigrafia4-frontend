@@ -44,8 +44,12 @@
       <h2>Medidas</h2>
       <ul>
         <li>
-          Espaço entre abas: 12px no mobile e 40px no desktop, como nas telas do
-          Interfaces. O LINA usa 24px no desktop.
+          Espaço entre abas: 12px no mobile e 40px no desktop, como no Figma.
+        </li>
+        <li>
+          No desktop, o Figma põe 20px acima da faixa de abas. O componente não
+          inclui esse espaço, que fica a cargo de cada página.
+          <GuiaEstiloSelo tipo="decidido" decisao="dec-10" />
         </li>
         <li>
           Aba não selecionada em Light; selecionada em ExtraBold 14px no mobile
@@ -58,7 +62,7 @@
     </section>
 
     <section class="guia-estilo-abas__secao">
-      <h2>Hover</h2>
+      <h2>Hover <GuiaEstiloSelo tipo="decidido" decisao="dec-09" /></h2>
       <p>
         Ao passar o mouse, só a cor do texto muda para Laranja_E. O peso não
         muda, para a aba não mudar de largura.
@@ -108,6 +112,7 @@
 </template>
 
 <script setup>
+import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
 import UiAbas from "@/components/ui/UiAbas.vue";
 
 defineOptions({ name: "GuiaEstiloAbas" });

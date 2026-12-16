@@ -64,7 +64,8 @@ textarea::placeholder {
   box-shadow: none;
 }
 
-/* LINA — campos de 1 linha (desk 38 / mobile 48) */
+/* Campos de 1 linha com a altura dos botões (desk 38 / mobile 48), acima dos
+   30–32px do Figma: decisão dec-12 do guia de estilo. */
 .form-control:not(textarea),
 .form-select {
   box-sizing: border-box;

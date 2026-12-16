@@ -13,7 +13,14 @@
       :data-cy="`guia-estilo-tokens-${grupo.id}`"
     >
       <header class="guia-estilo-tokens__grupo-cabecalho">
-        <h2>{{ grupo.titulo }}</h2>
+        <h2>
+          {{ grupo.titulo }}
+          <GuiaEstiloSelo
+            v-if="grupo.decisao"
+            tipo="decidido"
+            :decisao="grupo.decisao"
+          />
+        </h2>
         <p>{{ grupo.descricao }}</p>
       </header>
 
@@ -56,7 +63,11 @@
                 grupo.tipo === "texto" ? resumoTexto(item) : valor(item.nome)
               }}
             </span>
-            <GuiaEstiloSelo v-if="item.selo" :tipo="item.selo" />
+            <GuiaEstiloSelo
+              v-if="item.selo"
+              :tipo="item.selo"
+              :decisao="item.decisao"
+            />
             <span v-if="item.nota" class="guia-estilo-tokens__nota">
               {{ item.nota }}
             </span>
@@ -231,8 +242,9 @@ const GRUPOS = [
     id: "grade",
     titulo: "Grid",
     tipo: "valor",
+    decisao: "dec-11",
     descricao:
-      "Grids do Figma: mobile com 6 colunas, desktop com 12. A troca em 768px é provisória.",
+      "Grids do Figma: mobile com 6 colunas, desktop com 12. A troca acontece em 768px.",
     itens: [
       { nome: "--grade-margem", figma: "grade_mobile 16 · grade_desktop 50" },
       { nome: "--grade-gutter", figma: "grade_mobile 16 · grade_desktop 20" },
@@ -242,8 +254,9 @@ const GRUPOS = [
     id: "foco",
     titulo: "Foco",
     tipo: "valor",
+    decisao: "dec-02",
     descricao:
-      "Padrão de foco do Design System para todo elemento interativo: contorno sólido em Laranja_E, afastado do elemento, só ao navegar pelo teclado (:focus-visible). Substitui o anel do Bootstrap, que quase não aparece sobre o branco.",
+      "Padrão de foco do Design System para todo elemento interativo, inclusive campos de texto: contorno sólido em Laranja_E, afastado do elemento, em :focus-visible (ao navegar pelo teclado e, nos campos, também ao clicar). Substitui o anel do Bootstrap, que quase não aparece sobre o branco.",
     itens: [
       { nome: "--foco-cor", figma: "Laranja_E" },
       { nome: "--foco-largura", figma: "espessura do contorno" },
@@ -291,6 +304,8 @@ const GRUPOS = [
       {
         nome: "--abas-padding-vertical",
         figma: "tab_horizontal_txt (4 mobile · 0 desk)",
+        selo: "decidido",
+        decisao: "dec-10",
       },
     ],
   },
