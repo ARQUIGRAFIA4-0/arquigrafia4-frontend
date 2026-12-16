@@ -54,8 +54,8 @@ if (import.meta.env.DEV) {
 </script>
 
 <style scoped>
-/* checkbox do LINA: os ícones square e check-square sobre fundo Branco. O texto
-   segue o do Seletor (decisão dec-18). */
+/* checkbox do LINA: os ícones square e check-square sobre fundo Branco. O texto,
+   no estilo parágrafo, acompanha a caixa de 24px (decisão dec-18). */
 .ui-checkbox {
   display: inline-flex;
   align-items: center;
@@ -100,10 +100,9 @@ if (import.meta.env.DEV) {
 
 .ui-checkbox__texto {
   color: var(--Cinza_E);
-  font-size: var(--rotulo-fs);
-  font-weight: var(--rotulo-fw);
-  line-height: var(--rotulo-lh);
-  font-variation-settings: var(--fonte-9pt);
+  font-size: var(--p-fs);
+  font-weight: var(--p-fw);
+  line-height: var(--p-lh);
 }
 
 /* Inativo: decisão dec-19. */

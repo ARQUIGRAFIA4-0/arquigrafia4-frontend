@@ -56,9 +56,10 @@
     >
       <h2>Com texto <GuiaEstiloSelo tipo="decidido" decisao="dec-18" /></h2>
       <p>
-        O Figma não tem checkbox com texto. O texto segue o do
-        <RouterLink :to="{ name: 'guia-estilo-seletor' }">Seletor</RouterLink>:
-        estilo rótulo, em Cinza_E, a 8px da caixa. Clicar no texto também marca.
+        O Figma não tem checkbox com texto. Aqui, o texto fica no estilo
+        parágrafo (14px), em Cinza_E, a 8px da caixa: maior que o do
+        <RouterLink :to="{ name: 'guia-estilo-seletor' }">Seletor</RouterLink>,
+        para acompanhar a caixa de 24px. Clicar no texto também marca.
       </p>
       <UiCheckbox v-model="aproximada" texto="Data aproximada" />
       <p class="guia-estilo-checkbox__valor">
@@ -149,6 +150,11 @@
     <section class="guia-estilo-checkbox__secao">
       <h2>Ainda não existe</h2>
       <ul>
+        <li>
+          A seleção completa de uma imagem, como no Figma de Coleções: além do
+          check, a imagem ganha borda Laranja_E e uma camada laranja. Entra na
+          etapa Cards, junto com o card de imagem.
+        </li>
         <li>Estado indeterminado (parte de uma lista marcada).</li>
         <li>
           Os checkboxes atuais do site ainda não usam este componente; a troca
@@ -237,7 +243,7 @@ const API = [
   {
     figma: "—",
     codigo: 'texto="Rótulo"',
-    obs: "Opcional. Sem texto, informe um aria-label.",
+    obs: "Opcional, em 14px. Sem texto, informe um aria-label.",
   },
   {
     figma: "—",

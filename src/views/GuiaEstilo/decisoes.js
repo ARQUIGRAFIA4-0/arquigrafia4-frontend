@@ -264,11 +264,11 @@ export const DECISOES = [
     figma:
       "O Seletor (rádio), o checkbox e o toggle do LINA não têm texto. Nas telas do Interfaces, o texto do rádio e do toggle tem 12px no desktop e 10px no celular (estilo rótulo). Fica a 8px do rádio e a 10px do toggle, às vezes em Cinza_E, às vezes em Preto. O checkbox só aparece sem texto, sobre os cards de Coleções.",
     adotado:
-      "Texto no estilo rótulo (tokens --rotulo-*), em Cinza_E, a 8px do rádio e do checkbox e a 10px do toggle. O checkbox com texto segue o rádio.",
+      "Texto em Cinza_E. No rádio e no toggle, estilo rótulo (tokens --rotulo-*), a 8px do rádio e a 10px do toggle. No checkbox, estilo parágrafo (tokens --p-*, 14px), a 8px da caixa.",
     circunstancia:
-      "O site usa checkbox com texto em formulários, como na escolha de licenças, e o Figma não tem esse caso.",
+      "O site usa checkbox com texto em formulários, como na escolha de licenças, e o Figma não tem esse caso. Com o texto do rádio (12px), a caixa de 24px do checkbox ficava desproporcional.",
     motivo:
-      "Segue o padrão mais frequente das telas. Cinza_E é a cor do texto do toggle em todas elas, e a mesma cor nos três controles deixa os formulários uniformes.",
+      "Rádio e toggle seguem o padrão mais frequente das telas. No checkbox, 14px é o tamanho do texto do item de menu ao lado do check e do rádio nos filtros da Rede e do Acervo. Cinza_E é a cor do texto do toggle em todas as telas, e a mesma cor nos três controles deixa os formulários uniformes.",
     onde: "Seletor (rádio), checkbox e toggle do Design System.",
     pagina: "guia-estilo-seletor",
     rever:
