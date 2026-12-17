@@ -50,11 +50,11 @@
 </template>
 
 <script>
-let contador = 0;
+let instancias = 0;
 </script>
 
 <script setup>
-import { computed, inject, useAttrs, watchEffect } from "vue";
+import { computed, inject, onBeforeUnmount, useAttrs, watchEffect } from "vue";
 import UiSeletorLista from "@/components/ui/UiSeletorLista.vue";
 import { CONTEXTO_CAMPO } from "@/components/ui/contextoCampo";
 
@@ -94,6 +94,12 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  // Mostra "12 / 500 caracteres" no texto de apoio da entrada de dado em
+  // volta; o limite é o maxlength.
+  contador: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const emit = defineEmits(["acao"]);
@@ -108,10 +114,20 @@ const rotulo = defineModel("rotulo", {
 
 const attrs = useAttrs();
 const contexto = inject(CONTEXTO_CAMPO, null);
+
+const limite = () => Number(attrs.maxlength ?? attrs.maxLength) || 0;
+
+contexto?.value.informarContagem?.(() =>
+  props.contador && limite()
+    ? { atual: String(modelo.value ?? "").length, limite: limite() }
+    : null,
+);
+onBeforeUnmount(() => contexto?.value.informarContagem?.(null));
+
 const estadoAtual = computed(
   () => props.estado || contexto?.value.estado || "ativo",
 );
-const idRotulo = `ui-caixa-texto-rotulo-${++contador}`;
+const idRotulo = `ui-caixa-texto-rotulo-${++instancias}`;
 
 const temRotulo = computed(
   () =>
@@ -164,6 +180,11 @@ if (import.meta.env.DEV) {
     if (!nomeado) {
       console.warn(
         "[UiCaixaTexto] Informe um id ligado a um <label>, um aria-label ou um aria-labelledby.",
+      );
+    }
+    if (props.contador && (!contexto || !limite())) {
+      console.warn(
+        "[UiCaixaTexto] O contador precisa de maxlength e aparece no texto de apoio de uma UiEntradaDado.",
       );
     }
     if (props.iconeAcao && !props.textoAcao) {

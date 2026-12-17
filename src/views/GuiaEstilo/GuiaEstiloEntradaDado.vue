@@ -71,17 +71,35 @@
           <UiEntradaDado
             titulo="Mini biografia"
             ajuda="Conte um pouco sobre você."
-            apoio="Máximo 500 caracteres."
             :estado="estado"
           >
             <UiCaixaTexto
               v-model="biografia"
               multilinha
               maxlength="500"
+              contador
               placeholder="Digite sua mini biografia"
             />
           </UiEntradaDado>
-          <figcaption>Texto longo.</figcaption>
+          <figcaption>Texto longo, com contador de caracteres.</figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-entrada-dado__exemplo"
+          data-cy="guia-estilo-entrada-dado-contador"
+        >
+          <UiEntradaDado
+            titulo="Título da coleção"
+            apoio="Preenchimento obrigatório."
+            :estado="estado"
+          >
+            <UiCaixaTexto
+              v-model="tituloColecao"
+              maxlength="255"
+              contador
+              placeholder="Crie um título para sua coleção"
+            />
+          </UiEntradaDado>
+          <figcaption>Contador junto do texto de apoio.</figcaption>
         </figure>
         <figure
           class="guia-estilo-entrada-dado__exemplo guia-estilo-entrada-dado__exemplo--largo"
@@ -180,6 +198,20 @@
     </section>
 
     <section class="guia-estilo-entrada-dado__secao">
+      <h2>
+        Contador de caracteres
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-26" />
+      </h2>
+      <p>
+        Com <code>contador</code> e <code>maxlength</code> na caixa de texto, a
+        linha do texto de apoio mostra "38 / 500 caracteres", à direita, no
+        lugar de "Máximo 500 caracteres.". Se já houver texto de apoio, a
+        contagem vem depois dele. O campo não deixa digitar além do limite; um
+        texto antigo, mais longo, deixa a contagem em Negativo_E.
+      </p>
+    </section>
+
+    <section class="guia-estilo-entrada-dado__secao">
       <h2>Ajuda</h2>
       <p>
         O texto da ajuda abre num popover, com o mouse sobre o ícone ou com o
@@ -222,6 +254,7 @@ const nome = ref("");
 const cidade = ref("");
 const cidadePublica = ref(true);
 const biografia = ref("");
+const tituloColecao = ref("");
 const item = ref("Imagem");
 
 const apoioDoEstado = computed(
@@ -286,6 +319,11 @@ const API = [
     figma: "Exibir informação em meu perfil público.",
     codigo: 'v-model:publico="booleano"',
     obs: "Mostra a linha do toggle. O texto muda com textoPublico.",
+  },
+  {
+    figma: "— (contador)",
+    codigo: 'contador maxlength="500" na caixa',
+    obs: "Mostra a contagem no texto de apoio (dec-26).",
   },
   {
     figma: "—",

@@ -58,7 +58,15 @@
             aria-label="Mini biografia"
             placeholder="Conte um pouco sobre você"
           />
-          <figcaption><code>multilinha</code> (txt longo)</figcaption>
+          <figcaption>
+            <span>
+              <code>multilinha</code> (txt longo). O contador de caracteres fica
+              no texto de apoio da
+              <RouterLink :to="{ name: 'guia-estilo-entrada-dado' }"
+                >entrada de dado</RouterLink
+              >.
+            </span>
+          </figcaption>
         </figure>
       </div>
       <pre
@@ -674,6 +682,11 @@ const API = [
     figma: "ícone direita",
     codigo: 'icone-acao="nome" texto-acao="Rótulo"',
     obs: "Botão dentro da caixa, que dispara o evento acao. textoAcao é o nome acessível.",
+  },
+  {
+    figma: "—",
+    codigo: 'contador maxlength="500"',
+    obs: "Dentro de uma entrada de dado, mostra a contagem no texto de apoio (dec-26).",
   },
   {
     figma: "—",

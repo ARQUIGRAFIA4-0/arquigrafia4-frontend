@@ -4,7 +4,7 @@
     :class="`ui-entrada-dado--${estado}`"
     :role="grupo ? 'group' : undefined"
     :aria-labelledby="grupo ? idTitulo : undefined"
-    :aria-describedby="grupo && apoio ? idApoio : undefined"
+    :aria-describedby="grupo && temApoio ? idApoio : undefined"
   >
     <div class="ui-entrada-dado__cabecalho">
       <span v-if="grupo" :id="idTitulo" class="ui-entrada-dado__titulo">
@@ -28,13 +28,23 @@
       <slot
         :id="id"
         :id-titulo="idTitulo"
-        :id-apoio="apoio ? idApoio : undefined"
+        :id-apoio="temApoio ? idApoio : undefined"
         :estado="estado"
       />
     </div>
 
-    <p v-if="apoio" :id="idApoio" class="ui-entrada-dado__apoio">
+    <p v-if="temApoio" :id="idApoio" class="ui-entrada-dado__apoio">
       {{ apoio }}
+      <span
+        v-if="contagem"
+        class="ui-entrada-dado__contador"
+        :class="{
+          'ui-entrada-dado__contador--excedido':
+            contagem.atual > contagem.limite,
+        }"
+      >
+        {{ numero(contagem.atual) }} / {{ numero(contagem.limite) }} caracteres
+      </span>
     </p>
 
     <UiToggle
@@ -48,7 +58,7 @@
 </template>
 
 <script>
-let contador = 0;
+let instancias = 0;
 </script>
 
 <script setup>
@@ -59,6 +69,7 @@ import {
   onMounted,
   provide,
   ref,
+  shallowRef,
   watch,
 } from "vue";
 import { Popover } from "bootstrap";
@@ -105,18 +116,27 @@ const props = defineProps({
 // A linha com toggle aparece quando v-model:publico recebe um booleano.
 const publico = defineModel("publico", { type: Boolean, default: undefined });
 
-const numero = ++contador;
-const id = computed(() => props.id || `ui-entrada-dado-${numero}`);
+const instancia = ++instancias;
+const id = computed(() => props.id || `ui-entrada-dado-${instancia}`);
 const idTitulo = computed(() => `${id.value}-titulo`);
 const idApoio = computed(() => `${id.value}-apoio`);
+
+// O campo com contador informa uma função que devolve { atual, limite }.
+const fonteContagem = shallowRef(null);
+const contagem = computed(() => fonteContagem.value?.() || null);
+const temApoio = computed(() => Boolean(props.apoio || contagem.value));
+const numero = (valor) => valor.toLocaleString("pt-BR");
 
 provide(
   CONTEXTO_CAMPO,
   computed(() => ({
     id: id.value,
     idTitulo: idTitulo.value,
-    idApoio: props.apoio ? idApoio.value : undefined,
+    idApoio: temApoio.value ? idApoio.value : undefined,
     estado: props.estado,
+    informarContagem: (fonte) => {
+      fonteContagem.value = fonte;
+    },
   })),
 );
 
@@ -223,6 +243,16 @@ onBeforeUnmount(() => popover?.dispose());
 }
 
 .ui-entrada-dado--erro .ui-entrada-dado__apoio {
+  color: var(--Negativo_E);
+}
+
+.ui-entrada-dado__contador {
+  white-space: nowrap;
+}
+
+/* Acima do limite (dados antigos, já que o campo não deixa digitar além),
+   como o erro (decisão dec-26). */
+.ui-entrada-dado__contador--excedido {
   color: var(--Negativo_E);
 }
 
