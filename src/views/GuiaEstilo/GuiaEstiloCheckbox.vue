@@ -116,7 +116,8 @@
       <p class="guia-estilo-checkbox__nota">
         <GuiaEstiloSelo tipo="decidido" decisao="dec-19" />
         O Figma não tem o inativo. Aqui, a caixa e o texto ficam em Cinza_C,
-        como no Seletor inativo.
+        como no Seletor inativo. O cursor vira o de bloqueio.
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-27" />
       </p>
     </section>
 

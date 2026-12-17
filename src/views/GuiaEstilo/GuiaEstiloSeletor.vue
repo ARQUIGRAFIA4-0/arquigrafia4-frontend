@@ -82,7 +82,8 @@
       <p class="guia-estilo-seletor__nota">
         <GuiaEstiloSelo tipo="decidido" decisao="dec-19" />
         O Figma só tem o inativo sem marcação. Marcado e inativo, o ponto também
-        fica em Cinza_C.
+        fica em Cinza_C. O cursor vira o de bloqueio.
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-27" />
       </p>
     </section>
 

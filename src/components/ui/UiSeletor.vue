@@ -91,9 +91,9 @@ if (import.meta.env.DEV) {
   font-variation-settings: var(--fonte-9pt);
 }
 
-/* Inativo: decisão dec-19. */
+/* Inativo: decisões dec-19 e dec-27. */
 .ui-seletor:has(.ui-seletor__entrada:disabled) {
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .ui-seletor__entrada:disabled + .ui-seletor__circulo {

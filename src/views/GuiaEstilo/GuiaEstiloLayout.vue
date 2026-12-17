@@ -64,6 +64,8 @@ const ITENS_MENU = [
   { titulo: "Checkbox", to: { name: "guia-estilo-checkbox" } },
   { titulo: "Toggle", to: { name: "guia-estilo-toggle" } },
   { titulo: "Seletor de lista", to: { name: "guia-estilo-seletor-lista" } },
+  { titulo: "Caixa de texto", to: { name: "guia-estilo-caixa-texto" } },
+  { titulo: "Entrada de dado", to: { name: "guia-estilo-entrada-dado" } },
   { titulo: "Decisões", to: { name: "guia-estilo-decisoes" } },
 ];
 </script>

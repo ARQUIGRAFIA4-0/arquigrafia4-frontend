@@ -131,6 +131,10 @@
         opção inativa do menu fica em Cinza_C e é pulada pelas setas (veja o
         exemplo de tipo texto, no alto).
       </p>
+      <p>
+        Nos dois, o cursor vira o de bloqueio.
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-27" />
+      </p>
       <figure
         class="guia-estilo-seletor-lista__exemplo"
         data-cy="guia-estilo-seletor-lista-inativo"
@@ -166,9 +170,12 @@
           Rede, que aguarda a definição de um tamanho compacto.
         </li>
         <li>
-          O Seletor_lista dentro de um campo de texto (no perfil e no cadastro
-          de obras) e a lista aberta dos formulários. Entram na etapa Entrada de
-          dado.
+          A lista aberta dos formulários, que entra na etapa Entrada de dado.
+          Dentro da caixa de texto, o seletor de lista já existe como rótulo
+          (prop <code>campo</code>); veja a
+          <RouterLink :to="{ name: 'guia-estilo-caixa-texto' }"
+            >caixa de texto</RouterLink
+          >.
         </li>
         <li>Menu de ações, com itens que fazem algo em vez de escolher.</li>
         <li>
@@ -256,6 +263,11 @@ const API = [
     figma: "Destaque on; Dark_mode off",
     codigo: "—",
     obs: "Não oferecidos: botão sempre neutro e menu sempre escuro (dec-22).",
+  },
+  {
+    figma: "caixa_texto Rótulo + Seletor_lista",
+    codigo: "campo",
+    obs: "Dentro da caixa de texto: Cinza_M, texto Branco, na altura da caixa. Use pela UiCaixaTexto (opcoesRotulo).",
   },
   {
     figma: "—",

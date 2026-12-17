@@ -177,7 +177,8 @@ export const DECISOES = [
       "Valor em produção desde ago/2026, ajustado junto com a altura dos botões em cerca de 20 telas. Não foi possível confirmar com o design se esse ajuste seguiu uma orientação.",
     motivo:
       "No celular, 48px é o tamanho de toque recomendado, e os 30 a 32px do Figma ficam abaixo dele. Nas barras com campo e botão lado a lado, as alturas precisam coincidir. Voltar aos valores do Figma mudaria todas essas telas.",
-    onde: ".form-control e .form-select (src/scss/inputs.scss) e o futuro campo do Design System.",
+    onde: ".form-control e .form-select (src/scss/inputs.scss) e as caixas de texto do Design System.",
+    pagina: "guia-estilo-caixa-texto",
     rever:
       "Se o design definir outra altura, ou quando o campo do Design System for construído.",
   },
@@ -192,7 +193,8 @@ export const DECISOES = [
       "Positivo_M sobre o branco tem contraste de 3,3:1, abaixo do mínimo de 4,5:1 para texto pequeno.",
     motivo:
       "Segue a regra de cores do próprio Figma, com tons E para texto e M para figuras. Positivo_E tem 7,1:1. A borda pode ficar em Positivo_M, porque para elementos gráficos o mínimo é 3:1.",
-    onde: "Futuro campo do Design System (página Entrada de dado do Figma).",
+    onde: "Entrada de dado e caixas de texto do Design System.",
+    pagina: "guia-estilo-entrada-dado",
     rever: "Se o design rever a cor do estado validado.",
   },
   {
@@ -338,5 +340,85 @@ export const DECISOES = [
     pagina: "guia-estilo-seletor-lista",
     rever:
       "Na etapa Entrada de dado, para a lista dos formulários, ou se uma tela precisar de um Seletor_lista com destaque.",
+  },
+  {
+    id: "dec-23",
+    titulo: "Lista aberta dos campos",
+    data: "dez/2026",
+    figma:
+      'A caixa_texto desenha a lista do auto-complete: o próprio campo cresce, e as sugestões aparecem abaixo de uma linha Cinza_M, no mesmo fundo Off_white e dentro da mesma borda. Ela aparece em 3 telas do Interfaces (cadastro de coletivo, edição de perfil coletivo e vocabulários). A caixa com chevron ("Selecione") e o rótulo com chevron (o Seletor_lista dentro do campo) não têm a lista aberta desenhada.',
+    adotado:
+      "A caixa de opções e a caixa com sugestões abrem a lista do próprio campo, como no auto-complete. O rótulo com chevron abre o menu escuro do seletor de lista (dec-21 e dec-22). Esta decisão completa a dec-22 e corrige a circunstância dela: o Figma desenha a lista do auto-complete, e o site tem 17 listas claras ligadas a campos (10 rótulos com chevron, 4 caixas de seleção e 3 auto-completes), e não 16.",
+    circunstancia:
+      "O site usa, nesses 17 casos, uma lista branca solta, com sombra, abaixo do campo.",
+    motivo:
+      "A lista acompanha a cor de quem a abre: o campo claro abre uma lista clara, e o rótulo escuro abre o menu escuro, como o seletor de lista fora do campo. A lista do campo segue o único desenho do Figma para esse caso.",
+    onde: "Caixa de opções, caixa com sugestões e rótulo com lista do Design System.",
+    pagina: "guia-estilo-caixa-texto",
+    rever:
+      "Se o design desenhar a lista aberta da caixa de seleção ou do rótulo com chevron.",
+  },
+  {
+    id: "dec-24",
+    titulo: "Item em destaque na lista do campo",
+    data: "dez/2026",
+    figma:
+      "No auto-complete, o item em destaque tem fundo Laranja_C e texto Laranja_E. Os itens têm 12px (rótulo/desk), a 4px um do outro, o que dá 18px por linha. A lista não está desenhada para o celular.",
+    adotado:
+      "Item em destaque com fundo Laranja_C e texto Cinza_E. O mouse e as setas do teclado destacam o mesmo item. Os itens têm 12px também no celular e pelo menos 24px de altura.",
+    circunstancia:
+      "Laranja_E sobre Laranja_C tem contraste de 4,2:1, abaixo do mínimo de 4,5:1 para texto de 12px.",
+    motivo:
+      "Cinza_E sobre Laranja_C tem 10,2:1, e o fundo laranja continua marcando o item. No celular, os 10px do rótulo ficariam pequenos para ler e tocar. Os 24px são a área mínima de toque das regras de acessibilidade (WCAG 2.5.8).",
+    onde: "Lista da caixa de opções e da caixa com sugestões (UiListaCampo).",
+    pagina: "guia-estilo-caixa-texto",
+    rever: "Se o design desenhar a lista no celular ou rever o destaque.",
+  },
+  {
+    id: "dec-25",
+    titulo: "Estados do campo que o Figma não desenha",
+    data: "dez/2026",
+    figma:
+      "A caixa_texto não tem estado inativo nem hover, e o ícone à direita (plus-square-fill, Cinza_E) também não tem hover. A propriedade Destaque deixa a borda e o rótulo em Azul_E; nas telas, aparece só na linha de redes sociais do perfil, sem indicar quando se aplica.",
+    adotado:
+      "Campo inativo com borda, texto e ícone em Cinza_C, sobre o Off_white. A caixa não muda no hover. O ícone de ação fica Laranja_E no hover e fica inativo, em Cinza_C, enquanto não há o que adicionar (por exemplo, sem texto digitado ou sem opção escolhida no rótulo). O Destaque não vira um estado: o foco é o contorno da decisão dec-02.",
+    circunstancia:
+      "O site tem campos desativados, como as redes já adicionadas no perfil, e ações dentro do campo, como adicionar uma rede ou um tema. No perfil, o botão de adicionar rede já fica desativado enquanto falta a rede ou o endereço.",
+    motivo:
+      "O inativo segue o dos controles (dec-19). A caixa é grande, e o cursor de texto já mostra que ela recebe digitação; uma borda diferente no hover se confundiria com o erro e o validado. O hover do ícone segue o dos itens pequenos (dec-06 e dec-09): o Laranja_E tem 5,2:1 sobre o Off_white, acima do mínimo de 3:1 para ícones. Pelas regras de acessibilidade (WCAG), elementos inativos não têm contraste mínimo.",
+    onde: "Caixas de texto do Design System.",
+    pagina: "guia-estilo-caixa-texto",
+    rever: "Se o design definir esses estados ou o uso do Destaque.",
+  },
+  {
+    id: "dec-26",
+    titulo: "Contador de caracteres",
+    data: "dez/2026",
+    figma:
+      'O Figma não tem contador. Nas telas, o texto de apoio da entrada_dado às vezes diz o limite, como "Máximo 500 caracteres.".',
+    adotado:
+      'Contador opcional na linha do texto de apoio, à direita, no formato "38 / 500 caracteres". Substitui o "Máximo 500 caracteres.". Quando já existe texto de apoio, a contagem fica numa linha própria, logo abaixo dele ("Preenchimento obrigatório." e, embaixo, "12 / 255 caracteres"), em qualquer largura. Acima do limite, fica em Negativo_E.',
+    circunstancia:
+      'O site tem 7 contadores em formulários (coleções, coletivos e comentários), todos abaixo do campo e à direita, mas com formatos diferentes, como "12 / 255 caracteres" e "12/500".',
+    motivo:
+      'Um formato só, no lugar em que o site e o Figma já põem esse tipo de informação. A palavra "caracteres" explica o número. Na mesma linha do texto de apoio, a contagem crescendo empurrava parte dele para a linha de baixo enquanto se digitava, conforme a largura; em linha própria, isso não acontece. O campo não deixa digitar além do limite; o vermelho só aparece quando um texto antigo já passa dele.',
+    onde: "Entrada de dado e caixa de texto do Design System.",
+    pagina: "guia-estilo-entrada-dado",
+    rever: "Se o design desenhar um contador.",
+  },
+  {
+    id: "dec-27",
+    titulo: "Cursor de bloqueio nos inativos",
+    data: "dez/2026",
+    figma: "Não define o cursor dos elementos inativos.",
+    adotado:
+      "Todo componente inativo do Design System mostra o cursor de bloqueio (not-allowed): campos, rádio, checkbox, toggle, seletor de lista e seus itens, itens da lista dos campos, botão e o ícone de ação da caixa de texto.",
+    circunstancia:
+      "O site já usa esse cursor em 29 lugares, em botões e campos desativados. Os controles do Design System usavam o cursor normal.",
+    motivo:
+      "O cursor explica, antes do clique, por que nada acontece, e deixa os inativos do Design System iguais aos do resto do site. Completa as cores de inativo das decisões dec-19 e dec-25.",
+    onde: "Todos os componentes do Design System com estado inativo.",
+    pagina: "guia-estilo-seletor",
+    rever: "Se o design definir o cursor dos elementos inativos.",
   },
 ];

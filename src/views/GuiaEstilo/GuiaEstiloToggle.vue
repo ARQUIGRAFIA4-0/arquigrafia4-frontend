@@ -71,7 +71,9 @@
       <p class="guia-estilo-toggle__nota">
         <GuiaEstiloSelo tipo="decidido" decisao="dec-19" />
         O Figma não tem o inativo. Aqui, o trilho e o texto ficam em Cinza_C, e
-        a posição da bolinha continua mostrando se está ligado.
+        a posição da bolinha continua mostrando se está ligado. O cursor vira o
+        de bloqueio.
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-27" />
       </p>
     </section>
 

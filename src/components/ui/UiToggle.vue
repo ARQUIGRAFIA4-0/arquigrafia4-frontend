@@ -1,5 +1,9 @@
 <template>
-  <label class="ui-toggle" :class="$attrs.class" :style="$attrs.style">
+  <label
+    class="ui-toggle"
+    :class="[$attrs.class, { 'ui-toggle--texto-antes': textoAntes }]"
+    :style="$attrs.style"
+  >
     <input
       v-model="modelo"
       v-bind="atributosEntrada()"
@@ -21,6 +25,11 @@ const props = defineProps({
   texto: {
     type: String,
     default: "",
+  },
+  // Texto à esquerda e toggle à direita, ocupando a linha (como na entrada_dado).
+  textoAntes: {
+    type: Boolean,
+    default: false,
   },
 });
 
@@ -54,6 +63,15 @@ if (import.meta.env.DEV) {
   align-items: center;
   gap: var(--toggle-texto-gap);
   cursor: pointer;
+}
+
+.ui-toggle--texto-antes {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ui-toggle--texto-antes .ui-toggle__texto {
+  order: -1;
 }
 
 .ui-toggle__trilho {
@@ -101,9 +119,10 @@ if (import.meta.env.DEV) {
   font-variation-settings: var(--fonte-9pt);
 }
 
-/* Inativo: decisão dec-19. A posição da bolinha continua mostrando o estado. */
+/* Inativo: decisões dec-19 e dec-27. A posição da bolinha continua mostrando
+   o estado. */
 .ui-toggle:has(.ui-toggle__entrada:disabled) {
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .ui-toggle__entrada:disabled + .ui-toggle__trilho {

@@ -97,6 +97,30 @@
   --item-menu-icone: 18px;
   --item-menu-gap: 10px;
 
+  /* caixa_texto do LINA; a altura de uma linha é a dos botões
+     (--control-height-*, decisão dec-12) */
+  --caixa-texto-borda: 0.75px;
+  --caixa-texto-raio: 5px;
+  --caixa-texto-padding-x: 8px;
+  --caixa-texto-padding-y: 4px;
+  --caixa-texto-gap: 18px;
+  --caixa-texto-icone: 20px;
+  --caixa-texto-longo-altura: 120px;
+
+  /* entrada_dado do LINA */
+  --entrada-dado-ajuda: 10px;
+  --entrada-dado-titulo-padding-y: var(--espaco-ppp);
+  --entrada-dado-titulo-gap: var(--espaco-p);
+  --entrada-dado-linha-padding-topo: var(--espaco-ppp);
+
+  /* Lista aberta dos campos: o auto-complete da caixa_texto, com itens de 12px
+     e 24px de altura no mínimo (decisão dec-24) */
+  --lista-campo-item-fs: 12px;
+  --lista-campo-item-altura: 24px;
+  --lista-campo-grupo-fs: 10px;
+  --lista-campo-icone: 14px;
+  --lista-campo-altura-max: 320px;
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;
@@ -123,6 +147,14 @@
 
     --abas-gap: var(--espaco-ggg);
     --abas-padding-vertical: 0px;
+
+    --caixa-texto-padding-x: 10px;
+    --caixa-texto-padding-y: 6px;
+
+    --entrada-dado-ajuda: 12px;
+    --entrada-dado-titulo-padding-y: var(--espaco-pp);
+    --entrada-dado-titulo-gap: var(--espaco-g);
+    --entrada-dado-linha-padding-topo: var(--espaco-pp);
 
     --grade-margem: 50px;
     --grade-gutter: 20px;
