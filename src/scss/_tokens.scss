@@ -107,6 +107,12 @@
   --caixa-texto-icone: 20px;
   --caixa-texto-longo-altura: 120px;
 
+  /* entrada_dado do LINA */
+  --entrada-dado-ajuda: 10px;
+  --entrada-dado-titulo-padding-y: var(--espaco-ppp);
+  --entrada-dado-titulo-gap: var(--espaco-p);
+  --entrada-dado-linha-padding-topo: var(--espaco-ppp);
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;
@@ -136,6 +142,11 @@
 
     --caixa-texto-padding-x: 10px;
     --caixa-texto-padding-y: 6px;
+
+    --entrada-dado-ajuda: 12px;
+    --entrada-dado-titulo-padding-y: var(--espaco-pp);
+    --entrada-dado-titulo-gap: var(--espaco-g);
+    --entrada-dado-linha-padding-topo: var(--espaco-pp);
 
     --grade-margem: 50px;
     --grade-gutter: 20px;

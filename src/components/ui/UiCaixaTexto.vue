@@ -3,7 +3,7 @@
     class="ui-caixa-texto"
     :class="[
       $attrs.class,
-      `ui-caixa-texto--${estado}`,
+      `ui-caixa-texto--${estadoAtual}`,
       {
         'ui-caixa-texto--multilinha': multilinha,
         'ui-caixa-texto--rotulo': temRotulo,
@@ -54,8 +54,9 @@ let contador = 0;
 </script>
 
 <script setup>
-import { computed, useAttrs, watchEffect } from "vue";
+import { computed, inject, useAttrs, watchEffect } from "vue";
 import UiSeletorLista from "@/components/ui/UiSeletorLista.vue";
+import { CONTEXTO_CAMPO } from "@/components/ui/contextoCampo";
 
 defineOptions({ name: "UiCaixaTexto", inheritAttrs: false });
 
@@ -65,9 +66,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  // Sem estado, vale o da entrada de dado em volta (ou "ativo").
   estado: {
     type: String,
-    default: "ativo",
+    default: undefined,
     validator: (valor) => ["ativo", "erro", "validado"].includes(valor),
   },
   // Com opções, o rótulo vira um Seletor_lista e v-model:rotulo guarda o valor
@@ -100,6 +102,10 @@ const rotulo = defineModel("rotulo", {
 });
 
 const attrs = useAttrs();
+const contexto = inject(CONTEXTO_CAMPO, null);
+const estadoAtual = computed(
+  () => props.estado || contexto?.value.estado || "ativo",
+);
 const idRotulo = `ui-caixa-texto-rotulo-${++contador}`;
 
 const temRotulo = computed(
@@ -120,7 +126,8 @@ const inativo = computed(
 );
 
 // class e style ficam na raiz; o resto (id, name, type, placeholder, disabled,
-// aria-*) vai para o input ou o textarea. O rótulo fixo entra na descrição.
+// aria-*) vai para o input ou o textarea. Dentro de uma entrada de dado, o id e
+// o texto de apoio vêm dela; o rótulo fixo também entra na descrição.
 const atributosEntrada = computed(() => {
   const resto = Object.fromEntries(
     Object.entries(attrs).filter(
@@ -128,20 +135,28 @@ const atributosEntrada = computed(() => {
     ),
   );
   const rotuloFixo = temRotulo.value && !props.opcoesRotulo.length;
-  const descricao = [resto["aria-describedby"], rotuloFixo && idRotulo]
+  const descricao = [
+    resto["aria-describedby"],
+    contexto?.value.idApoio,
+    rotuloFixo && idRotulo,
+  ]
     .filter(Boolean)
     .join(" ");
   return {
     ...(props.multilinha ? {} : { type: "text" }),
+    id: contexto?.value.id,
     ...resto,
     "aria-describedby": descricao || undefined,
-    "aria-invalid": props.estado === "erro" ? "true" : resto["aria-invalid"],
+    "aria-invalid":
+      estadoAtual.value === "erro" ? "true" : resto["aria-invalid"],
   };
 });
 
 if (import.meta.env.DEV) {
   watchEffect(() => {
-    if (!attrs.id && !attrs["aria-label"] && !attrs["aria-labelledby"]) {
+    const nomeado =
+      contexto || attrs.id || attrs["aria-label"] || attrs["aria-labelledby"];
+    if (!nomeado) {
       console.warn(
         "[UiCaixaTexto] Informe um id ligado a um <label>, um aria-label ou um aria-labelledby.",
       );

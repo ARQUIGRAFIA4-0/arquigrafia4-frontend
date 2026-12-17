@@ -193,7 +193,8 @@ export const DECISOES = [
       "Positivo_M sobre o branco tem contraste de 3,3:1, abaixo do mínimo de 4,5:1 para texto pequeno.",
     motivo:
       "Segue a regra de cores do próprio Figma, com tons E para texto e M para figuras. Positivo_E tem 7,1:1. A borda pode ficar em Positivo_M, porque para elementos gráficos o mínimo é 3:1.",
-    onde: "Futuro campo do Design System (página Entrada de dado do Figma).",
+    onde: "Entrada de dado e caixas de texto do Design System.",
+    pagina: "guia-estilo-entrada-dado",
     rever: "Se o design rever a cor do estado validado.",
   },
   {

@@ -380,6 +380,12 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloCaixaTexto.vue"),
             },
             {
+              path: "entrada-dado",
+              name: "guia-estilo-entrada-dado",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloEntradaDado.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>
