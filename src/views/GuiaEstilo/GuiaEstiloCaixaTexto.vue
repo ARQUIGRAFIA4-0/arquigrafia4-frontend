@@ -87,6 +87,64 @@
     </section>
 
     <section class="guia-estilo-caixa-texto__secao">
+      <h2>Rótulo</h2>
+      <p>
+        O rótulo fica à esquerda, dentro da borda, em Cinza_M com texto Branco.
+        Pode ser fixo, como o nome de uma rede já escolhida, ou trazer uma
+        lista, como o tipo de título de uma obra. Com lista, é o
+        <RouterLink :to="{ name: 'guia-estilo-seletor-lista' }"
+          >seletor de lista</RouterLink
+        >: aberto, fica Cinza_E e abre o menu escuro.
+      </p>
+      <div class="guia-estilo-caixa-texto__exemplos">
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-texto-rotulo-fixo"
+        >
+          <UiCaixaTexto
+            v-model="linkedin"
+            rotulo="Linkedin"
+            aria-label="Endereço do perfil"
+            placeholder="www.linkedin.com/seu-perfil"
+          />
+          <figcaption>Rótulo fixo: <code>rotulo="Linkedin"</code></figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-texto-rotulo-lista"
+        >
+          <UiCaixaTexto
+            v-model="titulo"
+            v-model:rotulo="tipoTitulo"
+            :opcoes-rotulo="TIPOS_TITULO"
+            aria-label="Título da obra"
+            placeholder="Título"
+          />
+          <figcaption>
+            Rótulo com lista. v-model:rotulo: <code>{{ tipoTitulo }}</code>
+          </figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-texto-rotulo-acao"
+        >
+          <UiCaixaTexto
+            v-model="enderecoRede"
+            v-model:rotulo="rede"
+            :opcoes-rotulo="REDES"
+            aria-label="Endereço do perfil na rede"
+            placeholder="Endereço do perfil"
+            icone-acao="plus-square-fill"
+            texto-acao="Adicionar rede"
+          />
+          <figcaption>
+            Com lista e ícone de ação, como em "Suas redes".
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guia-estilo-caixa-texto__secao">
       <h2>Estados</h2>
       <p>
         O estado muda a cor da borda. A mensagem que explica o erro ou a
@@ -159,6 +217,10 @@
           DM Sans.
         </li>
         <li>Ícone de ação de 20px em Cinza_E, a 18px do texto.</li>
+        <li>
+          Rótulo: 8px de cada lado e texto de 14px (botão/unico), separado do
+          texto digitado pelo mesmo espaço da borda.
+        </li>
       </ul>
     </section>
 
@@ -181,15 +243,16 @@
         A caixa não muda: o cursor de texto já mostra que ela recebe digitação.
         O ícone de ação fica Laranja_E, como o hover dos itens pequenos.
       </p>
+      <p>
+        O rótulo com lista recebe 8% de Branco sobre o Cinza_M, a regra do
+        seletor de lista fechado.
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-20" />
+      </p>
     </section>
 
     <section class="guia-estilo-caixa-texto__secao">
       <h2>Ainda não existe</h2>
       <ul>
-        <li>
-          O rótulo (prefixo) dentro da caixa, fixo ou com lista, como em "Suas
-          redes".
-        </li>
         <li>
           A caixa de opções ("Selecione" com chevron) e a caixa com sugestões
           (auto-complete).
@@ -218,6 +281,25 @@ const emailErro = ref("e-mail@");
 const emailValidado = ref("email@exemplo.org");
 const textoInativo = ref("Texto que não pode ser mudado");
 
+const TIPOS_TITULO = [
+  { valor: "principal", texto: "Principal" },
+  { valor: "alternativo", texto: "Alternativo" },
+  { valor: "outro", texto: "Outro" },
+];
+
+const REDES = [
+  { valor: "linkedin", texto: "Linkedin" },
+  { valor: "instagram", texto: "Instagram" },
+  { valor: "orcid", texto: "Orcid" },
+  { valor: "lattes", texto: "Lattes" },
+];
+
+const linkedin = ref("");
+const titulo = ref("");
+const tipoTitulo = ref("principal");
+const enderecoRede = ref("");
+const rede = ref(null);
+
 const adicionarTermo = () => {
   const texto = termo.value.trim();
   if (texto) termos.value.push(texto);
@@ -234,7 +316,19 @@ const TRECHO = `<UiCaixaTexto v-model="nome" aria-label="Nome" placeholder="Digi
   @acao="adicionar"
 />
 
-<UiCaixaTexto v-model="bio" multilinha aria-label="Mini biografia" />`;
+<UiCaixaTexto v-model="bio" multilinha aria-label="Mini biografia" />
+
+<UiCaixaTexto v-model="url" rotulo="Linkedin" aria-label="Endereço do perfil" />
+
+<UiCaixaTexto
+  v-model="titulo"
+  v-model:rotulo="tipo"
+  :opcoes-rotulo="[
+    { valor: 'principal', texto: 'Principal' },
+    { valor: 'alternativo', texto: 'Alternativo' },
+  ]"
+  aria-label="Título da obra"
+/>`;
 
 const API = [
   {
@@ -246,6 +340,16 @@ const API = [
     figma: "(texto digitado)",
     codigo: 'v-model="variavel"',
     obs: "Texto ou número.",
+  },
+  {
+    figma: "Rótulo=on, Seletor_lista=off",
+    codigo: 'rotulo="Texto"',
+    obs: "Rótulo fixo. Entra na descrição do campo (aria-describedby).",
+  },
+  {
+    figma: "Rótulo=on, Seletor_lista=on",
+    codigo: ':opcoes-rotulo="[{ valor, texto }]" v-model:rotulo',
+    obs: 'Seletor de lista com menu escuro. Sem valor, mostra "Selecione". Só em uma linha.',
   },
   {
     figma: "ícone direita",

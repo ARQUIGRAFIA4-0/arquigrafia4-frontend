@@ -1,7 +1,13 @@
 <template>
   <div
     class="ui-seletor-lista dropdown"
-    :class="[$attrs.class, { 'ui-seletor-lista--texto': Boolean(texto) }]"
+    :class="[
+      $attrs.class,
+      {
+        'ui-seletor-lista--texto': Boolean(texto),
+        'ui-seletor-lista--campo': campo,
+      },
+    ]"
     :style="$attrs.style"
   >
     <!-- O dropdown do Bootstrap (data-bs-toggle) abre, fecha e cuida das setas
@@ -78,6 +84,11 @@ const props = defineProps({
   texto: {
     type: String,
     default: "",
+  },
+  // Rótulo com lista dentro da caixa de texto (UiCaixaTexto).
+  campo: {
+    type: Boolean,
+    default: false,
   },
 });
 
@@ -162,8 +173,30 @@ if (import.meta.env.DEV) {
   background-color: color-mix(in srgb, var(--Cinza_E) 8%, var(--Off_white));
 }
 
+/* Dentro da caixa de texto: Cinza_M com conteúdo Branco, na altura da caixa e
+   com os cantos dela à esquerda (caixa_texto do LINA). O hover segue a dec-20. */
+.ui-seletor-lista--campo {
+  display: flex;
+  flex: 0 0 auto;
+  align-self: stretch;
+}
+
+.ui-seletor-lista--campo .ui-seletor-lista__botao {
+  height: auto;
+  border-radius: calc(var(--caixa-texto-raio) - var(--caixa-texto-borda)) 0 0
+    calc(var(--caixa-texto-raio) - var(--caixa-texto-borda));
+  background-color: var(--Cinza_M);
+  color: var(--Branco);
+}
+
+.ui-seletor-lista--campo
+  .ui-seletor-lista__botao:hover:not(:disabled):not([aria-expanded="true"]) {
+  background-color: color-mix(in srgb, var(--Branco) 8%, var(--Cinza_M));
+}
+
 /* Aberto (menu=aberto no Figma). */
-.ui-seletor-lista__botao[aria-expanded="true"] {
+.ui-seletor-lista__botao[aria-expanded="true"],
+.ui-seletor-lista--campo .ui-seletor-lista__botao[aria-expanded="true"] {
   background-color: var(--Cinza_E);
   color: var(--Branco);
 }

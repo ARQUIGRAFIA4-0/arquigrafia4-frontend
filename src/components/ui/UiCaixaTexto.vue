@@ -4,10 +4,26 @@
     :class="[
       $attrs.class,
       `ui-caixa-texto--${estado}`,
-      { 'ui-caixa-texto--multilinha': multilinha },
+      {
+        'ui-caixa-texto--multilinha': multilinha,
+        'ui-caixa-texto--rotulo': temRotulo,
+      },
     ]"
     :style="$attrs.style"
   >
+    <template v-if="temRotulo">
+      <UiSeletorLista
+        v-if="opcoesRotulo.length"
+        v-model="rotulo"
+        campo
+        :opcoes="opcoesRotulo"
+        :texto="textoRotulo"
+        :disabled="inativo"
+      />
+      <span v-else :id="idRotulo" class="ui-caixa-texto__rotulo">
+        {{ rotulo }}
+      </span>
+    </template>
     <textarea
       v-if="multilinha"
       v-model="modelo"
@@ -33,8 +49,13 @@
   </div>
 </template>
 
+<script>
+let contador = 0;
+</script>
+
 <script setup>
 import { computed, useAttrs, watchEffect } from "vue";
+import UiSeletorLista from "@/components/ui/UiSeletorLista.vue";
 
 defineOptions({ name: "UiCaixaTexto", inheritAttrs: false });
 
@@ -48,6 +69,14 @@ const props = defineProps({
     type: String,
     default: "ativo",
     validator: (valor) => ["ativo", "erro", "validado"].includes(valor),
+  },
+  // Com opções, o rótulo vira um Seletor_lista e v-model:rotulo guarda o valor
+  // escolhido: [{ valor, texto, inativo? }].
+  opcoesRotulo: {
+    type: Array,
+    default: () => [],
+    validator: (lista) =>
+      lista.every((opcao) => opcao && "valor" in opcao && opcao.texto),
   },
   // Ícone à direita (nome do Bootstrap Icon, sem "bi-"), que dispara `acao`.
   iconeAcao: {
@@ -64,23 +93,48 @@ const emit = defineEmits(["acao"]);
 
 const modelo = defineModel({ type: [String, Number], default: "" });
 
+// Rótulo do Figma: texto fixo à esquerda ou, com opcoesRotulo, o valor escolhido.
+const rotulo = defineModel("rotulo", {
+  type: [String, Number],
+  default: null,
+});
+
 const attrs = useAttrs();
+const idRotulo = `ui-caixa-texto-rotulo-${++contador}`;
+
+const temRotulo = computed(
+  () =>
+    !props.multilinha &&
+    (props.opcoesRotulo.length > 0 ||
+      (rotulo.value !== null && rotulo.value !== "")),
+);
+
+const textoRotulo = computed(
+  () =>
+    props.opcoesRotulo.find((opcao) => opcao.valor === rotulo.value)?.texto ||
+    "Selecione",
+);
 
 const inativo = computed(
   () => attrs.disabled !== undefined && attrs.disabled !== false,
 );
 
 // class e style ficam na raiz; o resto (id, name, type, placeholder, disabled,
-// aria-*) vai para o input ou o textarea.
+// aria-*) vai para o input ou o textarea. O rótulo fixo entra na descrição.
 const atributosEntrada = computed(() => {
   const resto = Object.fromEntries(
     Object.entries(attrs).filter(
       ([nome]) => !["class", "style"].includes(nome),
     ),
   );
+  const rotuloFixo = temRotulo.value && !props.opcoesRotulo.length;
+  const descricao = [resto["aria-describedby"], rotuloFixo && idRotulo]
+    .filter(Boolean)
+    .join(" ");
   return {
     ...(props.multilinha ? {} : { type: "text" }),
     ...resto,
+    "aria-describedby": descricao || undefined,
     "aria-invalid": props.estado === "erro" ? "true" : resto["aria-invalid"],
   };
 });
@@ -107,7 +161,6 @@ if (import.meta.env.DEV) {
 .ui-caixa-texto {
   display: flex;
   align-items: center;
-  gap: var(--caixa-texto-gap);
   box-sizing: border-box;
   width: 100%;
   height: var(--control-height-mobile);
@@ -125,6 +178,11 @@ if (import.meta.env.DEV) {
   padding-block: var(--caixa-texto-padding-y);
 }
 
+/* O rótulo ocupa a altura toda, encostado na borda da esquerda. */
+.ui-caixa-texto--rotulo {
+  padding-left: 0;
+}
+
 .ui-caixa-texto--erro {
   border-color: var(--Negativo_E);
 }
@@ -138,6 +196,27 @@ if (import.meta.env.DEV) {
 .ui-caixa-texto:has(.ui-caixa-texto__entrada:focus-visible) {
   outline: var(--foco-largura) solid var(--foco-cor);
   outline-offset: var(--foco-afastamento);
+}
+
+.ui-caixa-texto__rotulo {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: stretch;
+  padding: 0 var(--espaco-pp);
+  border-radius: calc(var(--caixa-texto-raio) - var(--caixa-texto-borda)) 0 0
+    calc(var(--caixa-texto-raio) - var(--caixa-texto-borda));
+  background-color: var(--Cinza_M);
+  color: var(--Branco);
+  font-size: var(--btn-uni-fs);
+  font-weight: var(--btn-uni-fw);
+  line-height: var(--btn-uni-lh);
+  font-variation-settings: var(--fonte-9pt);
+  white-space: nowrap;
+}
+
+.ui-caixa-texto--rotulo .ui-caixa-texto__entrada {
+  margin-left: var(--caixa-texto-padding-x);
 }
 
 .ui-caixa-texto__entrada {
@@ -172,6 +251,7 @@ textarea.ui-caixa-texto__entrada {
 .ui-caixa-texto__acao {
   display: inline-flex;
   flex: 0 0 auto;
+  margin-left: var(--caixa-texto-gap);
   padding: 0;
   border: 0;
   border-radius: 2px;
@@ -208,6 +288,10 @@ textarea.ui-caixa-texto__entrada {
 
 .ui-caixa-texto__entrada:disabled::placeholder {
   color: var(--Cinza_C);
+}
+
+.ui-caixa-texto:has(.ui-caixa-texto__entrada:disabled) .ui-caixa-texto__rotulo {
+  background-color: var(--Cinza_C);
 }
 
 .ui-caixa-texto__acao:disabled {
