@@ -406,4 +406,19 @@ export const DECISOES = [
     pagina: "guia-estilo-entrada-dado",
     rever: "Se o design desenhar um contador.",
   },
+  {
+    id: "dec-27",
+    titulo: "Cursor de bloqueio nos inativos",
+    data: "dez/2026",
+    figma: "Não define o cursor dos elementos inativos.",
+    adotado:
+      "Todo componente inativo do Design System mostra o cursor de bloqueio (not-allowed): campos, rádio, checkbox, toggle, seletor de lista e seus itens, itens da lista dos campos, botão e o ícone de ação da caixa de texto.",
+    circunstancia:
+      "O site já usa esse cursor em 29 lugares, em botões e campos desativados. Os controles do Design System usavam o cursor normal.",
+    motivo:
+      "O cursor explica, antes do clique, por que nada acontece, e deixa os inativos do Design System iguais aos do resto do site. Completa as cores de inativo das decisões dec-19 e dec-25.",
+    onde: "Todos os componentes do Design System com estado inativo.",
+    pagina: "guia-estilo-seletor",
+    rever: "Se o design definir o cursor dos elementos inativos.",
+  },
 ];

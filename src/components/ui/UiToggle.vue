@@ -119,9 +119,10 @@ if (import.meta.env.DEV) {
   font-variation-settings: var(--fonte-9pt);
 }
 
-/* Inativo: decisão dec-19. A posição da bolinha continua mostrando o estado. */
+/* Inativo: decisões dec-19 e dec-27. A posição da bolinha continua mostrando
+   o estado. */
 .ui-toggle:has(.ui-toggle__entrada:disabled) {
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .ui-toggle__entrada:disabled + .ui-toggle__trilho {

@@ -132,6 +132,13 @@ if (import.meta.env.DEV) {
   outline-offset: var(--foco-afastamento);
 }
 
+/* O Bootstrap tira os eventos do botão inativo; sem eles, o cursor de
+   bloqueio (dec-27) não aparece. As cores continuam as de inativo. */
+.ui-button:disabled {
+  pointer-events: auto;
+  cursor: not-allowed;
+}
+
 .ui-button .bi {
   font-size: var(--botao-icone);
   line-height: 1;

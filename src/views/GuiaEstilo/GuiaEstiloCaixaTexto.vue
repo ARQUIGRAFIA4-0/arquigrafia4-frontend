@@ -219,6 +219,7 @@
             <span>
               <code>disabled</code>
               <GuiaEstiloSelo tipo="decidido" decisao="dec-25" />
+              <GuiaEstiloSelo tipo="decidido" decisao="dec-27" />
             </span>
           </figcaption>
         </figure>
@@ -374,8 +375,10 @@
           />
           <figcaption>
             <span>
-              <code>disabled</code>: borda, texto e ícone em Cinza_C
+              <code>disabled</code>: borda, texto e ícone em Cinza_C, com o
+              cursor de bloqueio
               <GuiaEstiloSelo tipo="decidido" decisao="dec-25" />
+              <GuiaEstiloSelo tipo="decidido" decisao="dec-27" />
             </span>
           </figcaption>
         </figure>

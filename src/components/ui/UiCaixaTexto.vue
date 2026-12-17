@@ -319,15 +319,18 @@ textarea.ui-caixa-texto__entrada {
   outline-offset: var(--foco-afastamento);
 }
 
-/* Inativo: borda, texto e ícone em Cinza_C (decisão dec-25). */
+/* Inativo: borda, texto e ícone em Cinza_C, com o cursor de bloqueio
+   (decisões dec-25 e dec-27). */
 .ui-caixa-texto:has(.ui-caixa-texto__entrada:disabled) {
   border-color: var(--Cinza_C);
   color: var(--Cinza_C);
+  cursor: not-allowed;
 }
 
 .ui-caixa-texto__entrada:disabled {
   -webkit-text-fill-color: currentColor;
   opacity: 1;
+  cursor: not-allowed;
 }
 
 .ui-caixa-texto__entrada:disabled::placeholder {
@@ -340,6 +343,7 @@ textarea.ui-caixa-texto__entrada {
 
 .ui-caixa-texto__acao:disabled {
   color: var(--Cinza_C);
+  cursor: not-allowed;
 }
 
 @media (min-width: 768px) {

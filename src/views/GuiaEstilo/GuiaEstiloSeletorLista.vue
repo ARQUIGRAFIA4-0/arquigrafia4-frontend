@@ -131,6 +131,10 @@
         opção inativa do menu fica em Cinza_C e é pulada pelas setas (veja o
         exemplo de tipo texto, no alto).
       </p>
+      <p>
+        Nos dois, o cursor vira o de bloqueio.
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-27" />
+      </p>
       <figure
         class="guia-estilo-seletor-lista__exemplo"
         data-cy="guia-estilo-seletor-lista-inativo"

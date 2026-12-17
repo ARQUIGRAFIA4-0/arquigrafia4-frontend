@@ -105,9 +105,9 @@ if (import.meta.env.DEV) {
   line-height: var(--p-lh);
 }
 
-/* Inativo: decisão dec-19. */
+/* Inativo: decisões dec-19 e dec-27. */
 .ui-checkbox:has(.ui-checkbox__entrada:disabled) {
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .ui-checkbox__entrada:disabled + .ui-checkbox__caixa,

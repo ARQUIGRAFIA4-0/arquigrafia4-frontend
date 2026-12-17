@@ -239,10 +239,10 @@ watch(
   color: var(--Cinza_E);
 }
 
-/* Inativo como o item de menu (decisão dec-19). */
+/* Inativo como o item de menu (decisões dec-19 e dec-27). */
 .ui-lista-campo__item[aria-disabled="true"] {
   color: var(--Cinza_C);
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .ui-lista-campo__icone {

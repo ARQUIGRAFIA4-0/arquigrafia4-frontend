@@ -212,6 +212,7 @@ if (import.meta.env.DEV) {
 .ui-caixa-sugestoes__entrada:disabled {
   -webkit-text-fill-color: currentColor;
   opacity: 1;
+  cursor: not-allowed;
 }
 
 .ui-caixa-sugestoes__entrada:disabled::placeholder {

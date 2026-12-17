@@ -181,7 +181,7 @@ const API = [
   {
     figma: "Estado ativo / inativo",
     codigo: "disabled",
-    obs: "Atributo nativo do HTML. Inativo = opacidade 0,4.",
+    obs: "Atributo nativo do HTML. Inativo = opacidade 0,4 e cursor de bloqueio (dec-27).",
   },
   {
     figma: "Icone on / off",

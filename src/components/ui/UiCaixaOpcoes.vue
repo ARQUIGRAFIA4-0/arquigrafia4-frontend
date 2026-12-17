@@ -300,7 +300,11 @@ if (import.meta.env.DEV) {
   transform: rotate(180deg);
 }
 
-/* Inativo: decisão dec-25. */
+/* Inativo: decisões dec-25 e dec-27. */
+.ui-caixa-opcoes__botao:disabled {
+  cursor: not-allowed;
+}
+
 .ui-caixa-opcoes__botao:disabled .ui-caixa-opcoes__valor,
 .ui-caixa-opcoes__botao:disabled .ui-caixa-opcoes__chevron {
   color: var(--Cinza_C);

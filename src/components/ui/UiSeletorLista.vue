@@ -210,9 +210,10 @@ if (import.meta.env.DEV) {
   outline-offset: var(--foco-afastamento);
 }
 
-/* Inativo como o Botão_p: decisão dec-19. */
+/* Inativo como o Botão_p: decisões dec-19 e dec-27. */
 .ui-seletor-lista__botao:disabled {
   opacity: var(--botao-inativo-opacidade);
+  cursor: not-allowed;
 }
 
 /* menu_opções do LINA, escuro (Dark_mode=on). Os 14px entre itens viram
@@ -245,6 +246,13 @@ if (import.meta.env.DEV) {
   align-items: center;
   gap: var(--item-menu-gap);
   line-height: var(--p-lh);
+}
+
+/* O Bootstrap tira os eventos do item inativo; sem eles, o cursor de bloqueio
+   (dec-27) não aparece. O fundo continua sem hover. */
+.ui-seletor-lista__item:disabled {
+  pointer-events: auto;
+  cursor: not-allowed;
 }
 
 .ui-seletor-lista__check {
