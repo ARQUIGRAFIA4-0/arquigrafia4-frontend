@@ -374,6 +374,12 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloSeletorLista.vue"),
             },
             {
+              path: "caixa-texto",
+              name: "guia-estilo-caixa-texto",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloCaixaTexto.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>

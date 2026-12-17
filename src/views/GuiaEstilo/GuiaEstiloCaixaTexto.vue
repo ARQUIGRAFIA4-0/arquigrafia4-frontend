@@ -1,0 +1,337 @@
+<template>
+  <div class="guia-estilo-caixa-texto">
+    <section
+      class="guia-estilo-caixa-texto__secao"
+      data-cy="guia-estilo-caixa-texto"
+    >
+      <h2>UiCaixaTexto</h2>
+      <p>
+        Componente <strong>caixa_texto</strong> do LINA (nó 179:1854, página
+        Entrada de dado). Arquivo:
+        <code>src/components/ui/UiCaixaTexto.vue</code>.
+      </p>
+      <p>
+        É a caixa onde se digita. Sozinha, precisa de um nome acessível
+        (aria-label ou um label ligado ao id). Num formulário, fica dentro da
+        entrada de dado, que dá o título, a ajuda e o texto de apoio.
+      </p>
+
+      <div class="guia-estilo-caixa-texto__exemplos">
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-texto-curto"
+        >
+          <UiCaixaTexto
+            v-model="nome"
+            aria-label="Nome"
+            placeholder="Digite o nome"
+          />
+          <figcaption>
+            Texto curto. v-model: <code>{{ nome || "(vazio)" }}</code>
+          </figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-texto-acao"
+        >
+          <UiCaixaTexto
+            v-model="termo"
+            aria-label="Tema de interesse"
+            placeholder="Digite um tema"
+            icone-acao="plus-square-fill"
+            texto-acao="Adicionar tema"
+            @acao="adicionarTermo"
+          />
+          <figcaption>
+            Com ícone de ação. Adicionados:
+            <code>{{ termos.join(", ") || "(nenhum)" }}</code>
+          </figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-caixa-texto__exemplo guia-estilo-caixa-texto__exemplo--largo"
+          data-cy="guia-estilo-caixa-texto-longo"
+        >
+          <UiCaixaTexto
+            v-model="biografia"
+            multilinha
+            aria-label="Mini biografia"
+            placeholder="Conte um pouco sobre você"
+          />
+          <figcaption><code>multilinha</code> (txt longo)</figcaption>
+        </figure>
+      </div>
+      <pre
+        class="guia-estilo-caixa-texto__trecho"
+      ><code>{{ TRECHO }}</code></pre>
+
+      <div class="table-responsive">
+        <table class="table guia-estilo-caixa-texto__api">
+          <thead>
+            <tr>
+              <th scope="col">Figma</th>
+              <th scope="col">Código</th>
+              <th scope="col">Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="linha in API" :key="linha.codigo">
+              <td>{{ linha.figma }}</td>
+              <td>
+                <code>{{ linha.codigo }}</code>
+              </td>
+              <td>{{ linha.obs }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guia-estilo-caixa-texto__secao">
+      <h2>Estados</h2>
+      <p>
+        O estado muda a cor da borda. A mensagem que explica o erro ou a
+        validação fica no texto de apoio da entrada de dado.
+      </p>
+      <div class="guia-estilo-caixa-texto__exemplos">
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-texto-erro"
+        >
+          <UiCaixaTexto
+            v-model="emailErro"
+            estado="erro"
+            aria-label="E-mail com erro"
+          />
+          <figcaption><code>estado="erro"</code>: borda Negativo_E</figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-texto-validado"
+        >
+          <UiCaixaTexto
+            v-model="emailValidado"
+            estado="validado"
+            aria-label="E-mail validado"
+          />
+          <figcaption>
+            <span>
+              <code>estado="validado"</code>: borda Positivo_M
+              <GuiaEstiloSelo tipo="decidido" decisao="dec-13" />
+            </span>
+          </figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-texto-inativo"
+        >
+          <UiCaixaTexto
+            v-model="textoInativo"
+            icone-acao="plus-square-fill"
+            texto-acao="Adicionar"
+            aria-label="Campo inativo"
+            disabled
+          />
+          <figcaption>
+            <span>
+              <code>disabled</code>: borda, texto e ícone em Cinza_C
+              <GuiaEstiloSelo tipo="decidido" decisao="dec-25" />
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guia-estilo-caixa-texto__secao">
+      <h2>Medidas</h2>
+      <ul>
+        <li>
+          Uma linha: 38px no desktop e 48px no celular, a altura dos botões.
+          <GuiaEstiloSelo tipo="decidido" decisao="dec-12" />
+        </li>
+        <li>Várias linhas: 120px no mínimo; cresce quando arrastada.</li>
+        <li>
+          Borda de 0,75px em Preto, cantos de 5px, fundo Off_white. Dos lados,
+          10px no desktop e 8px no celular.
+        </li>
+        <li>
+          Texto digitado de 14px no desktop e 12px no celular (EntradaDado), em
+          Cinza_M, como nas telas. Placeholder em itálico, com a variação 9pt da
+          DM Sans.
+        </li>
+        <li>Ícone de ação de 20px em Cinza_E, a 18px do texto.</li>
+      </ul>
+    </section>
+
+    <section class="guia-estilo-caixa-texto__secao">
+      <h2>Foco <GuiaEstiloSelo tipo="decidido" decisao="dec-02" /></h2>
+      <p>
+        O contorno Laranja_E do
+        <RouterLink :to="{ name: 'guia-estilo-tokens' }"
+          >padrão de foco</RouterLink
+        >
+        envolve a caixa inteira, por fora da borda. Assim ele não se confunde
+        com o erro e o validado, que mudam a cor da própria borda. O Destaque do
+        Figma (borda Azul_E) não é usado como foco.
+      </p>
+    </section>
+
+    <section class="guia-estilo-caixa-texto__secao">
+      <h2>Hover <GuiaEstiloSelo tipo="decidido" decisao="dec-25" /></h2>
+      <p>
+        A caixa não muda: o cursor de texto já mostra que ela recebe digitação.
+        O ícone de ação fica Laranja_E, como o hover dos itens pequenos.
+      </p>
+    </section>
+
+    <section class="guia-estilo-caixa-texto__secao">
+      <h2>Ainda não existe</h2>
+      <ul>
+        <li>
+          O rótulo (prefixo) dentro da caixa, fixo ou com lista, como em "Suas
+          redes".
+        </li>
+        <li>
+          A caixa de opções ("Selecione" com chevron) e a caixa com sugestões
+          (auto-complete).
+        </li>
+        <li>
+          Os campos atuais do site (UiInput e .form-control) ainda não usam este
+          componente; a troca vem depois.
+        </li>
+      </ul>
+    </section>
+  </div>
+</template>
+
+<script setup>
+import { ref } from "vue";
+import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
+import UiCaixaTexto from "@/components/ui/UiCaixaTexto.vue";
+
+defineOptions({ name: "GuiaEstiloCaixaTexto" });
+
+const nome = ref("");
+const biografia = ref("");
+const termo = ref("");
+const termos = ref([]);
+const emailErro = ref("e-mail@");
+const emailValidado = ref("email@exemplo.org");
+const textoInativo = ref("Texto que não pode ser mudado");
+
+const adicionarTermo = () => {
+  const texto = termo.value.trim();
+  if (texto) termos.value.push(texto);
+  termo.value = "";
+};
+
+const TRECHO = `<UiCaixaTexto v-model="nome" aria-label="Nome" placeholder="Digite o nome" />
+
+<UiCaixaTexto
+  v-model="termo"
+  aria-label="Tema de interesse"
+  icone-acao="plus-square-fill"
+  texto-acao="Adicionar tema"
+  @acao="adicionar"
+/>
+
+<UiCaixaTexto v-model="bio" multilinha aria-label="Mini biografia" />`;
+
+const API = [
+  {
+    figma: "Dimensão=txt curto / txt longo",
+    codigo: "multilinha",
+    obs: "Sem a prop, input; com ela, textarea de 120px no mínimo.",
+  },
+  {
+    figma: "(texto digitado)",
+    codigo: 'v-model="variavel"',
+    obs: "Texto ou número.",
+  },
+  {
+    figma: "ícone direita",
+    codigo: 'icone-acao="nome" texto-acao="Rótulo"',
+    obs: "Botão dentro da caixa, que dispara o evento acao. textoAcao é o nome acessível.",
+  },
+  {
+    figma: "Estado (entrada_dado)",
+    codigo: 'estado="ativo | erro | validado"',
+    obs: "Muda a cor da borda. No erro, o campo ganha aria-invalid.",
+  },
+  {
+    figma: "Destaque",
+    codigo: "—",
+    obs: "Não oferecido: o foco segue o padrão do Design System (dec-25).",
+  },
+  {
+    figma: "—",
+    codigo: "disabled, placeholder, type, id…",
+    obs: "Vão para o input ou o textarea. class e style ficam na caixa.",
+  },
+];
+</script>
+
+<style scoped>
+.guia-estilo-caixa-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xg);
+}
+
+.guia-estilo-caixa-texto__secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-m);
+}
+
+.guia-estilo-caixa-texto__secao h2,
+.guia-estilo-caixa-texto__secao p,
+.guia-estilo-caixa-texto__secao ul {
+  margin: 0;
+}
+
+.guia-estilo-caixa-texto__secao h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-pp);
+}
+
+.guia-estilo-caixa-texto__exemplos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--espaco-gg);
+}
+
+.guia-estilo-caixa-texto__exemplo {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--espaco-pp);
+  min-width: 0;
+  margin: 0;
+}
+
+.guia-estilo-caixa-texto__exemplo--largo {
+  grid-column: 1 / -1;
+}
+
+.guia-estilo-caixa-texto__exemplo figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-ppp);
+  font-size: var(--rotulo-fs);
+  line-height: var(--rotulo-lh);
+}
+
+.guia-estilo-caixa-texto__trecho {
+  margin: 0;
+  padding: var(--espaco-m);
+  background-color: var(--Off_white);
+  font-size: var(--rotulo-fs);
+  line-height: var(--rotulo-lh);
+}
+
+.guia-estilo-caixa-texto__api {
+  font-size: var(--p-fs);
+}
+</style>

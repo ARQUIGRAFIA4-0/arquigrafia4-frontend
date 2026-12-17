@@ -177,7 +177,8 @@ export const DECISOES = [
       "Valor em produção desde ago/2026, ajustado junto com a altura dos botões em cerca de 20 telas. Não foi possível confirmar com o design se esse ajuste seguiu uma orientação.",
     motivo:
       "No celular, 48px é o tamanho de toque recomendado, e os 30 a 32px do Figma ficam abaixo dele. Nas barras com campo e botão lado a lado, as alturas precisam coincidir. Voltar aos valores do Figma mudaria todas essas telas.",
-    onde: ".form-control e .form-select (src/scss/inputs.scss) e o futuro campo do Design System.",
+    onde: ".form-control e .form-select (src/scss/inputs.scss) e as caixas de texto do Design System.",
+    pagina: "guia-estilo-caixa-texto",
     rever:
       "Se o design definir outra altura, ou quando o campo do Design System for construído.",
   },
@@ -338,5 +339,21 @@ export const DECISOES = [
     pagina: "guia-estilo-seletor-lista",
     rever:
       "Na etapa Entrada de dado, para a lista dos formulários, ou se uma tela precisar de um Seletor_lista com destaque.",
+  },
+  {
+    id: "dec-25",
+    titulo: "Estados do campo que o Figma não desenha",
+    data: "dez/2026",
+    figma:
+      "A caixa_texto não tem estado inativo nem hover, e o ícone à direita (plus-square-fill, Cinza_E) também não tem hover. A propriedade Destaque deixa a borda e o rótulo em Azul_E; nas telas, aparece só na linha de redes sociais do perfil, sem indicar quando se aplica.",
+    adotado:
+      "Campo inativo com borda, texto e ícone em Cinza_C, sobre o Off_white. A caixa não muda no hover. O ícone de ação fica Laranja_E no hover. O Destaque não vira um estado: o foco é o contorno da decisão dec-02.",
+    circunstancia:
+      "O site tem campos desativados, como as redes já adicionadas no perfil, e ações dentro do campo, como adicionar uma rede ou um tema.",
+    motivo:
+      "O inativo segue o dos controles (dec-19). A caixa é grande, e o cursor de texto já mostra que ela recebe digitação; uma borda diferente no hover se confundiria com o erro e o validado. O hover do ícone segue o dos itens pequenos (dec-06 e dec-09): o Laranja_E tem 5,2:1 sobre o Off_white, acima do mínimo de 3:1 para ícones. Pelas regras de acessibilidade (WCAG), elementos inativos não têm contraste mínimo.",
+    onde: "Caixas de texto do Design System.",
+    pagina: "guia-estilo-caixa-texto",
+    rever: "Se o design definir esses estados ou o uso do Destaque.",
   },
 ];

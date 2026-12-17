@@ -97,6 +97,16 @@
   --item-menu-icone: 18px;
   --item-menu-gap: 10px;
 
+  /* caixa_texto do LINA; a altura de uma linha é a dos botões
+     (--control-height-*, decisão dec-12) */
+  --caixa-texto-borda: 0.75px;
+  --caixa-texto-raio: 5px;
+  --caixa-texto-padding-x: 8px;
+  --caixa-texto-padding-y: 4px;
+  --caixa-texto-gap: 18px;
+  --caixa-texto-icone: 20px;
+  --caixa-texto-longo-altura: 120px;
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;
@@ -123,6 +133,9 @@
 
     --abas-gap: var(--espaco-ggg);
     --abas-padding-vertical: 0px;
+
+    --caixa-texto-padding-x: 10px;
+    --caixa-texto-padding-y: 6px;
 
     --grade-margem: 50px;
     --grade-gutter: 20px;
