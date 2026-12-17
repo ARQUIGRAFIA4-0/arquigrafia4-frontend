@@ -174,6 +174,11 @@
           acima e abaixo e 24px entre os dois no desktop; 4px e 12px no celular.
         </li>
         <li>
+          O ícone de ajuda fica 12px para dentro da borda direita da caixa, no
+          desktop e no celular. O recuo é do Figma: está no componente e em
+          todas as telas com ajuda.
+        </li>
+        <li>
           No celular, o título tem 16px; o Figma pede 14px.
           <GuiaEstiloSelo tipo="diverge" />
         </li>
