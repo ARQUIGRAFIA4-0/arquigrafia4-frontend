@@ -246,7 +246,10 @@ onBeforeUnmount(() => popover?.dispose());
   color: var(--Negativo_E);
 }
 
+/* Linha própria: com texto de apoio ao lado, a contagem crescendo empurraria
+   parte dele para a linha de baixo enquanto se digita (decisão dec-26). */
 .ui-entrada-dado__contador {
+  display: block;
   white-space: nowrap;
 }
 

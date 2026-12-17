@@ -99,7 +99,7 @@
               placeholder="Crie um título para sua coleção"
             />
           </UiEntradaDado>
-          <figcaption>Contador junto do texto de apoio.</figcaption>
+          <figcaption>Contador abaixo do texto de apoio.</figcaption>
         </figure>
         <figure
           class="guia-estilo-entrada-dado__exemplo guia-estilo-entrada-dado__exemplo--largo"
@@ -206,8 +206,10 @@
         Com <code>contador</code> e <code>maxlength</code> na caixa de texto, a
         linha do texto de apoio mostra "38 / 500 caracteres", à direita, no
         lugar de "Máximo 500 caracteres.". Se já houver texto de apoio, a
-        contagem vem depois dele. O campo não deixa digitar além do limite; um
-        texto antigo, mais longo, deixa a contagem em Negativo_E.
+        contagem fica numa linha própria, logo abaixo dele, em qualquer largura:
+        assim ela não empurra parte do texto para baixo enquanto se digita. O
+        campo não deixa digitar além do limite; um texto antigo, mais longo,
+        deixa a contagem em Negativo_E.
       </p>
     </section>
 

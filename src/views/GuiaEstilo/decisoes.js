@@ -397,11 +397,11 @@ export const DECISOES = [
     figma:
       'O Figma não tem contador. Nas telas, o texto de apoio da entrada_dado às vezes diz o limite, como "Máximo 500 caracteres.".',
     adotado:
-      'Contador opcional na linha do texto de apoio, à direita, no formato "38 / 500 caracteres". Substitui o "Máximo 500 caracteres." e vem depois do texto de apoio que já existir ("Preenchimento obrigatório. 12 / 255 caracteres"). Acima do limite, fica em Negativo_E.',
+      'Contador opcional na linha do texto de apoio, à direita, no formato "38 / 500 caracteres". Substitui o "Máximo 500 caracteres.". Quando já existe texto de apoio, a contagem fica numa linha própria, logo abaixo dele ("Preenchimento obrigatório." e, embaixo, "12 / 255 caracteres"), em qualquer largura. Acima do limite, fica em Negativo_E.',
     circunstancia:
       'O site tem 7 contadores em formulários (coleções, coletivos e comentários), todos abaixo do campo e à direita, mas com formatos diferentes, como "12 / 255 caracteres" e "12/500".',
     motivo:
-      'Um formato só, no lugar em que o site e o Figma já põem esse tipo de informação. A palavra "caracteres" explica o número. O campo não deixa digitar além do limite; o vermelho só aparece quando um texto antigo já passa dele.',
+      'Um formato só, no lugar em que o site e o Figma já põem esse tipo de informação. A palavra "caracteres" explica o número. Na mesma linha do texto de apoio, a contagem crescendo empurrava parte dele para a linha de baixo enquanto se digitava, conforme a largura; em linha própria, isso não acontece. O campo não deixa digitar além do limite; o vermelho só aparece quando um texto antigo já passa dele.',
     onde: "Entrada de dado e caixa de texto do Design System.",
     pagina: "guia-estilo-entrada-dado",
     rever: "Se o design desenhar um contador.",
