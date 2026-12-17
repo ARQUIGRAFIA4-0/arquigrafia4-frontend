@@ -235,6 +235,69 @@
       </div>
     </section>
 
+    <section
+      class="guia-estilo-caixa-texto__secao"
+      data-cy="guia-estilo-caixa-sugestoes"
+    >
+      <h2>UiCaixaSugestoes</h2>
+      <p>
+        O auto-complete da caixa_texto: sugestões enquanto se digita, em grupos
+        com subtítulo, e a ação de adicionar o termo digitado. Arquivo:
+        <code>src/components/ui/UiCaixaSugestoes.vue</code>.
+      </p>
+      <p>
+        Quem usa filtra as sugestões (na API ou na tela) e decide o que fazer
+        com a escolha. As setas andam pela lista, Enter escolhe e Esc fecha; o
+        foco fica no campo.
+      </p>
+      <div class="guia-estilo-caixa-texto__exemplos">
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-sugestoes-exemplo"
+        >
+          <UiEntradaDado
+            titulo="Temas de interesse"
+            ajuda="Digite um tema e escolha uma sugestão ou adicione o termo."
+          >
+            <UiCaixaSugestoes
+              v-model="busca"
+              :sugestoes="sugestoesFiltradas"
+              texto-adicionar="Adicionar termo"
+              placeholder="Digite um tema"
+              @escolher="escolherTema($event.texto)"
+              @adicionar="escolherTema"
+            />
+          </UiEntradaDado>
+          <figcaption>
+            Escolhidos: <code>{{ temas.join(", ") || "(nenhum)" }}</code>
+          </figcaption>
+        </figure>
+      </div>
+      <pre
+        class="guia-estilo-caixa-texto__trecho"
+      ><code>{{ TRECHO_SUGESTOES }}</code></pre>
+      <div class="table-responsive">
+        <table class="table guia-estilo-caixa-texto__api">
+          <thead>
+            <tr>
+              <th scope="col">Figma</th>
+              <th scope="col">Código</th>
+              <th scope="col">Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="linha in API_SUGESTOES" :key="linha.codigo">
+              <td>{{ linha.figma }}</td>
+              <td>
+                <code>{{ linha.codigo }}</code>
+              </td>
+              <td>{{ linha.obs }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="guia-estilo-caixa-texto__secao">
       <h2>Lista aberta <GuiaEstiloSelo tipo="decidido" decisao="dec-23" /></h2>
       <p>
@@ -360,7 +423,10 @@
     <section class="guia-estilo-caixa-texto__secao">
       <h2>Ainda não existe</h2>
       <ul>
-        <li>A caixa com sugestões (auto-complete).</li>
+        <li>
+          Os estados de carregando e de nenhuma sugestão, que o Figma não
+          desenha.
+        </li>
         <li>Escolha de mais de uma opção na caixa de opções.</li>
         <li>
           Os campos atuais do site (UiInput e .form-control) ainda não usam este
@@ -372,9 +438,10 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
 import UiCaixaOpcoes from "@/components/ui/UiCaixaOpcoes.vue";
+import UiCaixaSugestoes from "@/components/ui/UiCaixaSugestoes.vue";
 import UiCaixaTexto from "@/components/ui/UiCaixaTexto.vue";
 import UiEntradaDado from "@/components/ui/UiEntradaDado.vue";
 
@@ -415,6 +482,43 @@ const ESCOLARIDADES = [
   { valor: "pos", texto: "Pós-graduação" },
   { valor: "outro", texto: "Prefiro não informar", inativo: true },
 ];
+
+const TEMAS = [
+  { valor: "concreto", texto: "Concreto", grupo: "Materiais" },
+  { valor: "conifera", texto: "Conífera", grupo: "Materiais" },
+  { valor: "madeira", texto: "Madeira", grupo: "Materiais" },
+  {
+    valor: "habitacional",
+    texto: "Conjunto habitacional",
+    grupo: "Tipologias",
+  },
+  { valor: "residencial", texto: "Conjunto residencial", grupo: "Tipologias" },
+  { valor: "museu", texto: "Museu", grupo: "Tipologias" },
+];
+
+const semAcento = (texto) =>
+  texto
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
+
+const busca = ref("");
+const temas = ref([]);
+
+const sugestoesFiltradas = computed(() => {
+  const termo = semAcento(busca.value.trim());
+  if (!termo) return [];
+  return TEMAS.filter(
+    (tema) =>
+      semAcento(tema.texto).includes(termo) &&
+      !temas.value.includes(tema.texto),
+  );
+});
+
+const escolherTema = (texto) => {
+  if (!temas.value.includes(texto)) temas.value.push(texto);
+  busca.value = "";
+};
 
 const denuncia = ref(null);
 const escolaridade = ref(null);
@@ -463,6 +567,44 @@ const TRECHO_OPCOES = `<UiEntradaDado titulo="Tipo de denúncia" apoio="Preenchi
     ]"
   />
 </UiEntradaDado>`;
+
+const TRECHO_SUGESTOES = `<UiEntradaDado titulo="Temas de interesse">
+  <UiCaixaSugestoes
+    v-model="busca"
+    :sugestoes="sugestoesFiltradas"
+    texto-adicionar="Adicionar termo"
+    @escolher="(sugestao) => adicionar(sugestao.texto)"
+    @adicionar="(texto) => adicionar(texto)"
+  />
+</UiEntradaDado>`;
+
+const API_SUGESTOES = [
+  {
+    figma: "auto-complete=on (texto digitado)",
+    codigo: 'v-model="busca"',
+    obs: "O texto do campo. A lista abre com o foco e fecha com Esc ou depois de uma escolha.",
+  },
+  {
+    figma: "Sugestão; Subitem",
+    codigo: ':sugestoes="[{ valor, texto, grupo? }]"',
+    obs: "Já filtradas. Sugestões seguidas com o mesmo grupo ficam sob um subtítulo.",
+  },
+  {
+    figma: "adição=on (+ Adicionar termo)",
+    codigo: 'texto-adicionar="Adicionar termo"',
+    obs: "Mostra a ação no fim da lista, com o texto digitado em negrito.",
+  },
+  {
+    figma: "seleção=on (item em destaque)",
+    codigo: "@escolher / @adicionar",
+    obs: "escolher recebe a sugestão; adicionar recebe o texto digitado.",
+  },
+  {
+    figma: "—",
+    codigo: "placeholder, disabled, id…",
+    obs: "Vão para o input. Fora de uma entrada de dado, aria-label é obrigatório.",
+  },
+];
 
 const API_OPCOES = [
   {
