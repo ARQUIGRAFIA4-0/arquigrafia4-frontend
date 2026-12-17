@@ -113,6 +113,14 @@
   --entrada-dado-titulo-gap: var(--espaco-p);
   --entrada-dado-linha-padding-topo: var(--espaco-ppp);
 
+  /* Lista aberta dos campos: o auto-complete da caixa_texto, com itens de 12px
+     e 24px de altura no mínimo (decisão dec-24) */
+  --lista-campo-item-fs: 12px;
+  --lista-campo-item-altura: 24px;
+  --lista-campo-grupo-fs: 10px;
+  --lista-campo-icone: 14px;
+  --lista-campo-altura-max: 320px;
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;

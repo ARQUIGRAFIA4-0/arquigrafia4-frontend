@@ -144,6 +144,113 @@
       </div>
     </section>
 
+    <section
+      class="guia-estilo-caixa-texto__secao"
+      data-cy="guia-estilo-caixa-opcoes"
+    >
+      <h2>UiCaixaOpcoes</h2>
+      <p>
+        A caixa com chevron das telas ("Selecione"), para escolher uma opção de
+        uma lista fixa. Arquivo:
+        <code>src/components/ui/UiCaixaOpcoes.vue</code>.
+      </p>
+      <p>
+        Abre com clique, Enter, espaço ou seta para baixo. As setas, Home e End
+        andam pelas opções, uma letra pula para a opção que começa com ela,
+        Enter escolhe e Esc fecha. O foco fica sempre na caixa.
+      </p>
+      <div class="guia-estilo-caixa-texto__exemplos">
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-opcoes-entrada"
+        >
+          <UiEntradaDado
+            titulo="Tipo de denúncia"
+            ajuda="Escolha o motivo da denúncia."
+            apoio="Preenchimento obrigatório."
+          >
+            <UiCaixaOpcoes v-model="denuncia" :opcoes="DENUNCIAS" />
+          </UiEntradaDado>
+          <figcaption>
+            Dentro da entrada de dado. v-model:
+            <code>{{ denuncia ?? "(nada)" }}</code>
+          </figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-opcoes-sozinha"
+        >
+          <UiCaixaOpcoes
+            v-model="escolaridade"
+            :opcoes="ESCOLARIDADES"
+            placeholder="Nível"
+            aria-label="Escolaridade"
+          />
+          <figcaption>
+            Sozinha, com uma opção inativa. v-model:
+            <code>{{ escolaridade ?? "(nada)" }}</code>
+          </figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-caixa-texto__exemplo"
+          data-cy="guia-estilo-caixa-opcoes-inativa"
+        >
+          <UiCaixaOpcoes
+            v-model="escolaridade"
+            :opcoes="ESCOLARIDADES"
+            placeholder="Nível"
+            aria-label="Escolaridade inativa"
+            disabled
+          />
+          <figcaption>
+            <span>
+              <code>disabled</code>
+              <GuiaEstiloSelo tipo="decidido" decisao="dec-25" />
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+      <pre
+        class="guia-estilo-caixa-texto__trecho"
+      ><code>{{ TRECHO_OPCOES }}</code></pre>
+      <div class="table-responsive">
+        <table class="table guia-estilo-caixa-texto__api">
+          <thead>
+            <tr>
+              <th scope="col">Figma</th>
+              <th scope="col">Código</th>
+              <th scope="col">Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="linha in API_OPCOES" :key="linha.codigo">
+              <td>{{ linha.figma }}</td>
+              <td>
+                <code>{{ linha.codigo }}</code>
+              </td>
+              <td>{{ linha.obs }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guia-estilo-caixa-texto__secao">
+      <h2>Lista aberta <GuiaEstiloSelo tipo="decidido" decisao="dec-23" /></h2>
+      <p>
+        A caixa de opções e a caixa com sugestões abrem a lista do próprio
+        campo, como no auto-complete do Figma: a caixa cresce para baixo, por
+        cima do que vem depois, e uma linha Cinza_M separa o campo das opções. O
+        rótulo com lista é um seletor de lista e abre o menu escuro dele.
+      </p>
+      <p>
+        Opções de 12px em Cinza_M, com 24px de altura no mínimo. O mouse e as
+        setas destacam a mesma opção, com fundo Laranja_C e texto Cinza_E. Até
+        320px de altura; depois, a lista rola.
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-24" />
+      </p>
+    </section>
+
     <section class="guia-estilo-caixa-texto__secao">
       <h2>Estados</h2>
       <p>
@@ -253,10 +360,8 @@
     <section class="guia-estilo-caixa-texto__secao">
       <h2>Ainda não existe</h2>
       <ul>
-        <li>
-          A caixa de opções ("Selecione" com chevron) e a caixa com sugestões
-          (auto-complete).
-        </li>
+        <li>A caixa com sugestões (auto-complete).</li>
+        <li>Escolha de mais de uma opção na caixa de opções.</li>
         <li>
           Os campos atuais do site (UiInput e .form-control) ainda não usam este
           componente; a troca vem depois.
@@ -269,7 +374,9 @@
 <script setup>
 import { ref } from "vue";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
+import UiCaixaOpcoes from "@/components/ui/UiCaixaOpcoes.vue";
 import UiCaixaTexto from "@/components/ui/UiCaixaTexto.vue";
+import UiEntradaDado from "@/components/ui/UiEntradaDado.vue";
 
 defineOptions({ name: "GuiaEstiloCaixaTexto" });
 
@@ -294,6 +401,23 @@ const REDES = [
   { valor: "lattes", texto: "Lattes" },
 ];
 
+const DENUNCIAS = [
+  { valor: "direitos", texto: "Violação de direitos autorais" },
+  { valor: "ofensivo", texto: "Conteúdo ofensivo" },
+  { valor: "incorreto", texto: "Informação incorreta" },
+  { valor: "outro", texto: "Outro motivo" },
+];
+
+const ESCOLARIDADES = [
+  { valor: "fundamental", texto: "Ensino fundamental" },
+  { valor: "medio", texto: "Ensino médio" },
+  { valor: "superior", texto: "Ensino superior" },
+  { valor: "pos", texto: "Pós-graduação" },
+  { valor: "outro", texto: "Prefiro não informar", inativo: true },
+];
+
+const denuncia = ref(null);
+const escolaridade = ref(null);
 const linkedin = ref("");
 const titulo = ref("");
 const tipoTitulo = ref("principal");
@@ -329,6 +453,44 @@ const TRECHO = `<UiCaixaTexto v-model="nome" aria-label="Nome" placeholder="Digi
   ]"
   aria-label="Título da obra"
 />`;
+
+const TRECHO_OPCOES = `<UiEntradaDado titulo="Tipo de denúncia" apoio="Preenchimento obrigatório.">
+  <UiCaixaOpcoes
+    v-model="tipo"
+    :opcoes="[
+      { valor: 'direitos', texto: 'Violação de direitos autorais' },
+      { valor: 'ofensivo', texto: 'Conteúdo ofensivo' },
+    ]"
+  />
+</UiEntradaDado>`;
+
+const API_OPCOES = [
+  {
+    figma: "caixa_texto com chevron-down",
+    codigo: ':opcoes="[{ valor, texto, inativo? }]"',
+    obs: "Obrigatório. A opção inativa aparece em Cinza_C e é pulada pelas setas.",
+  },
+  {
+    figma: "(opção escolhida)",
+    codigo: 'v-model="variavel"',
+    obs: "O valor da opção; null mostra o placeholder.",
+  },
+  {
+    figma: '"Selecione"',
+    codigo: 'placeholder="Texto"',
+    obs: 'Padrão: "Selecione".',
+  },
+  {
+    figma: "Estado (entrada_dado)",
+    codigo: 'estado="ativo | erro | validado"',
+    obs: "Dentro de uma entrada de dado, vem dela, com o nome e a descrição.",
+  },
+  {
+    figma: "—",
+    codigo: "disabled, aria-label, id…",
+    obs: "Vão para o botão. Fora de uma entrada de dado, aria-label é obrigatório.",
+  },
+];
 
 const API = [
   {

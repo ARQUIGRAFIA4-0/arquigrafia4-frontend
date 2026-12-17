@@ -342,6 +342,39 @@ export const DECISOES = [
       "Na etapa Entrada de dado, para a lista dos formulários, ou se uma tela precisar de um Seletor_lista com destaque.",
   },
   {
+    id: "dec-23",
+    titulo: "Lista aberta dos campos",
+    data: "dez/2026",
+    figma:
+      'A caixa_texto desenha a lista do auto-complete: o próprio campo cresce, e as sugestões aparecem abaixo de uma linha Cinza_M, no mesmo fundo Off_white e dentro da mesma borda. Ela aparece em 3 telas do Interfaces (cadastro de coletivo, edição de perfil coletivo e vocabulários). A caixa com chevron ("Selecione") e o rótulo com chevron (o Seletor_lista dentro do campo) não têm a lista aberta desenhada.',
+    adotado:
+      "A caixa de opções e a caixa com sugestões abrem a lista do próprio campo, como no auto-complete. O rótulo com chevron abre o menu escuro do seletor de lista (dec-21 e dec-22). Esta decisão completa a dec-22 e corrige a circunstância dela: o Figma desenha a lista do auto-complete, e o site tem 17 listas claras ligadas a campos (10 rótulos com chevron, 4 caixas de seleção e 3 auto-completes), e não 16.",
+    circunstancia:
+      "O site usa, nesses 17 casos, uma lista branca solta, com sombra, abaixo do campo.",
+    motivo:
+      "A lista acompanha a cor de quem a abre: o campo claro abre uma lista clara, e o rótulo escuro abre o menu escuro, como o seletor de lista fora do campo. A lista do campo segue o único desenho do Figma para esse caso.",
+    onde: "Caixa de opções, caixa com sugestões e rótulo com lista do Design System.",
+    pagina: "guia-estilo-caixa-texto",
+    rever:
+      "Se o design desenhar a lista aberta da caixa de seleção ou do rótulo com chevron.",
+  },
+  {
+    id: "dec-24",
+    titulo: "Item em destaque na lista do campo",
+    data: "dez/2026",
+    figma:
+      "No auto-complete, o item em destaque tem fundo Laranja_C e texto Laranja_E. Os itens têm 12px (rótulo/desk), a 4px um do outro, o que dá 18px por linha. A lista não está desenhada para o celular.",
+    adotado:
+      "Item em destaque com fundo Laranja_C e texto Cinza_E. O mouse e as setas do teclado destacam o mesmo item. Os itens têm 12px também no celular e pelo menos 24px de altura.",
+    circunstancia:
+      "Laranja_E sobre Laranja_C tem contraste de 4,2:1, abaixo do mínimo de 4,5:1 para texto de 12px.",
+    motivo:
+      "Cinza_E sobre Laranja_C tem 10,2:1, e o fundo laranja continua marcando o item. No celular, os 10px do rótulo ficariam pequenos para ler e tocar. Os 24px são a área mínima de toque das regras de acessibilidade (WCAG 2.5.8).",
+    onde: "Lista da caixa de opções e da caixa com sugestões (UiListaCampo).",
+    pagina: "guia-estilo-caixa-texto",
+    rever: "Se o design desenhar a lista no celular ou rever o destaque.",
+  },
+  {
     id: "dec-25",
     titulo: "Estados do campo que o Figma não desenha",
     data: "dez/2026",
