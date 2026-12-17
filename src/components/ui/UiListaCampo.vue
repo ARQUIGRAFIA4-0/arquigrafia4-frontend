@@ -54,8 +54,8 @@
                 aria-hidden="true"
               />
               <span>
-                {{ item.texto
-                }}<strong v-if="item.realce"> {{ item.realce }}</strong>
+                {{ item.texto }}
+                <strong v-if="item.realce">{{ item.realce }}</strong>
               </span>
             </li>
           </ul>
