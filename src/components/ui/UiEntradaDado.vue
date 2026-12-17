@@ -184,8 +184,11 @@ onBeforeUnmount(() => popover?.dispose());
   border-radius: 50%;
   background: none;
   color: var(--Cinza_E);
-  font-size: var(--entrada-dado-ajuda);
   line-height: 1;
+}
+
+.ui-entrada-dado__ajuda .bi {
+  font-size: var(--entrada-dado-ajuda);
 }
 
 .ui-entrada-dado__ajuda .bi::before {
