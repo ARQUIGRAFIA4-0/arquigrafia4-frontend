@@ -41,7 +41,7 @@
       type="button"
       class="ui-caixa-texto__acao"
       :aria-label="textoAcao"
-      :disabled="inativo"
+      :disabled="inativo || acaoInativa"
       @click="emit('acao')"
     >
       <i :class="['bi', `bi-${iconeAcao}`]" aria-hidden="true" />
@@ -88,6 +88,11 @@ const props = defineProps({
   textoAcao: {
     type: String,
     default: "",
+  },
+  // Desativa só o ícone de ação, enquanto não há o que adicionar.
+  acaoInativa: {
+    type: Boolean,
+    default: false,
   },
 });
 
@@ -272,8 +277,11 @@ textarea.ui-caixa-texto__entrada {
   border-radius: 2px;
   background: none;
   color: var(--Cinza_E);
-  font-size: var(--caixa-texto-icone);
   line-height: 1;
+}
+
+.ui-caixa-texto__acao .bi {
+  font-size: var(--caixa-texto-icone);
 }
 
 .ui-caixa-texto__acao .bi::before {

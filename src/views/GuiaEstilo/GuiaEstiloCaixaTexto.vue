@@ -40,6 +40,7 @@
             placeholder="Digite um tema"
             icone-acao="plus-square-fill"
             texto-acao="Adicionar tema"
+            :acao-inativa="!termo.trim()"
             @acao="adicionarTermo"
           />
           <figcaption>
@@ -136,9 +137,13 @@
             placeholder="Endereço do perfil"
             icone-acao="plus-square-fill"
             texto-acao="Adicionar rede"
+            :acao-inativa="!rede || !enderecoRede.trim()"
+            @acao="adicionarRede"
           />
           <figcaption>
-            Com lista e ícone de ação, como em "Suas redes".
+            Com lista e ícone de ação, como em "Suas redes". O ícone fica
+            inativo até haver rede e endereço. Adicionadas:
+            <code>{{ redes.join(", ") || "(nenhuma)" }}</code>
           </figcaption>
         </figure>
       </div>
@@ -412,6 +417,8 @@
       <p>
         A caixa não muda: o cursor de texto já mostra que ela recebe digitação.
         O ícone de ação fica Laranja_E, como o hover dos itens pequenos.
+        Enquanto não há o que adicionar, ele fica inativo, em Cinza_C (prop
+        <code>acao-inativa</code>).
       </p>
       <p>
         O rótulo com lista recebe 8% de Branco sobre o Cinza_M, a regra do
@@ -527,6 +534,14 @@ const titulo = ref("");
 const tipoTitulo = ref("principal");
 const enderecoRede = ref("");
 const rede = ref(null);
+const redes = ref([]);
+
+const adicionarRede = () => {
+  const nomeRede = REDES.find((r) => r.valor === rede.value)?.texto;
+  redes.value.push(`${nomeRede}: ${enderecoRede.value.trim()}`);
+  rede.value = null;
+  enderecoRede.value = "";
+};
 
 const adicionarTermo = () => {
   const texto = termo.value.trim();
@@ -659,6 +674,11 @@ const API = [
     figma: "ícone direita",
     codigo: 'icone-acao="nome" texto-acao="Rótulo"',
     obs: "Botão dentro da caixa, que dispara o evento acao. textoAcao é o nome acessível.",
+  },
+  {
+    figma: "—",
+    codigo: "acao-inativa",
+    obs: "Desativa só o ícone de ação, enquanto não há o que adicionar (dec-25).",
   },
   {
     figma: "Estado (entrada_dado)",

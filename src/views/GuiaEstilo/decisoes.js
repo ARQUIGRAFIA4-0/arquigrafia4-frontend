@@ -381,9 +381,9 @@ export const DECISOES = [
     figma:
       "A caixa_texto não tem estado inativo nem hover, e o ícone à direita (plus-square-fill, Cinza_E) também não tem hover. A propriedade Destaque deixa a borda e o rótulo em Azul_E; nas telas, aparece só na linha de redes sociais do perfil, sem indicar quando se aplica.",
     adotado:
-      "Campo inativo com borda, texto e ícone em Cinza_C, sobre o Off_white. A caixa não muda no hover. O ícone de ação fica Laranja_E no hover. O Destaque não vira um estado: o foco é o contorno da decisão dec-02.",
+      "Campo inativo com borda, texto e ícone em Cinza_C, sobre o Off_white. A caixa não muda no hover. O ícone de ação fica Laranja_E no hover e fica inativo, em Cinza_C, enquanto não há o que adicionar (por exemplo, sem texto digitado ou sem opção escolhida no rótulo). O Destaque não vira um estado: o foco é o contorno da decisão dec-02.",
     circunstancia:
-      "O site tem campos desativados, como as redes já adicionadas no perfil, e ações dentro do campo, como adicionar uma rede ou um tema.",
+      "O site tem campos desativados, como as redes já adicionadas no perfil, e ações dentro do campo, como adicionar uma rede ou um tema. No perfil, o botão de adicionar rede já fica desativado enquanto falta a rede ou o endereço.",
     motivo:
       "O inativo segue o dos controles (dec-19). A caixa é grande, e o cursor de texto já mostra que ela recebe digitação; uma borda diferente no hover se confundiria com o erro e o validado. O hover do ícone segue o dos itens pequenos (dec-06 e dec-09): o Laranja_E tem 5,2:1 sobre o Off_white, acima do mínimo de 3:1 para ícones. Pelas regras de acessibilidade (WCAG), elementos inativos não têm contraste mínimo.",
     onde: "Caixas de texto do Design System.",
