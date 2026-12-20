@@ -190,6 +190,69 @@
       </p>
     </section>
 
+    <section class="guia-estilo-tags__secao" data-cy="guia-estilo-grupo">
+      <h2>UiGrupoTags</h2>
+      <p>
+        Componente <strong>Container Tags</strong> do LINA (nó 5520:168).
+        Arquivo: <code>src/components/ui/UiGrupoTags.vue</code>.
+      </p>
+      <p>
+        Uma lista de tags em linhas que quebram, com 8px entre elas. Recebe as
+        tags como dados e avisa o que foi removido ou clicado. Depois de remover
+        uma tag pelo X, o foco vai para o X da tag que ficou no lugar.
+      </p>
+      <div class="guia-estilo-tags__exemplos">
+        <figure
+          class="guia-estilo-tags__exemplo guia-estilo-tags__exemplo--largo"
+          data-cy="guia-estilo-grupo-filtros"
+        >
+          <UiGrupoTags
+            :tags="filtros"
+            estado="selecionado"
+            removiveis
+            aria-label="Filtros da busca"
+            @remover="removerFiltro"
+            @vazio="filtrosVazios = true"
+          />
+          <p v-if="!filtros.length" class="guia-estilo-tags__legenda">
+            Nenhum filtro.
+          </p>
+          <UiButton
+            :hierarquia="2"
+            :destaque="false"
+            texto="Restaurar filtros"
+            data-cy="guia-estilo-grupo-restaurar"
+            @click="restaurarFiltros"
+          />
+          <figcaption>
+            Removíveis e selecionadas, com rótulo, como os filtros da busca
+            avançada. Evento vazio:
+            <code data-cy="guia-estilo-grupo-vazio">{{ filtrosVazios }}</code>
+          </figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-tags__exemplo guia-estilo-tags__exemplo--largo"
+          data-cy="guia-estilo-grupo-assuntos"
+        >
+          <UiGrupoTags
+            :tags="ASSUNTOS"
+            clicaveis
+            aria-label="Tags da imagem"
+            @clique="assunto = $event.texto"
+          />
+          <figcaption>
+            Clicáveis, como os assuntos da imagem. Último clique:
+            <code data-cy="guia-estilo-grupo-clique">{{
+              assunto || "nenhum"
+            }}</code>
+          </figcaption>
+        </figure>
+      </div>
+      <pre
+        class="guia-estilo-tags__trecho"
+      ><code>{{ TRECHO_GRUPO }}</code></pre>
+    </section>
+
     <section class="guia-estilo-tags__secao">
       <h2>Ainda não existe</h2>
       <ul>
@@ -213,6 +276,8 @@
 <script setup>
 import { ref } from "vue";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
+import UiButton from "@/components/ui/UiButton.vue";
+import UiGrupoTags from "@/components/ui/UiGrupoTags.vue";
 import UiTag from "@/components/ui/UiTag.vue";
 import UiToggle from "@/components/ui/UiToggle.vue";
 
@@ -224,6 +289,45 @@ const TERMOS_CARD = ["Concreto", "Brise", "vidro", "modernismo"];
 const comRotulo = ref(false);
 const evento = ref("");
 const cliques = ref(0);
+
+const FILTROS = [
+  { valor: "agente", rotulo: "Agente:", texto: "Pietro Maria Bardi" },
+  { valor: "assunto", rotulo: "Assunto:", texto: "fruição pública" },
+  { valor: "contexto", rotulo: "Contexto:", texto: "Guarani-M’bya" },
+  { valor: "praca", texto: "Praça" },
+  { valor: "concreto", texto: "Concreto" },
+  { valor: "autoconstrucao", texto: "Autoconstrução" },
+];
+const ASSUNTOS = [
+  { valor: 1, texto: "Fruição urbana" },
+  { valor: 2, texto: "Modernismo" },
+  { valor: 3, texto: "Paisagem" },
+  { valor: 4, texto: "Coletivo" },
+  { valor: 5, texto: "Espaço público" },
+];
+
+const filtros = ref([...FILTROS]);
+const filtrosVazios = ref(false);
+const assunto = ref("");
+
+const removerFiltro = (filtro) => {
+  filtros.value = filtros.value.filter((item) => item.valor !== filtro.valor);
+};
+
+const restaurarFiltros = () => {
+  filtros.value = [...FILTROS];
+  filtrosVazios.value = false;
+};
+
+const TRECHO_GRUPO = `<UiGrupoTags
+  :tags="filtros"
+  estado="selecionado"
+  removiveis
+  aria-label="Filtros da busca"
+  @remover="removerFiltro"
+/>
+
+<UiGrupoTags :tags="assuntos" clicaveis @clique="buscarAssunto" />`;
 
 const TRECHO = `<UiTag texto="Concreto" contexto="card" />
 
@@ -319,6 +423,14 @@ const API = [
   gap: var(--espaco-pp);
   min-width: 0;
   margin: 0;
+}
+
+.guia-estilo-tags__exemplo--largo {
+  grid-column: 1 / -1;
+}
+
+.guia-estilo-tags__exemplo > .ui-button {
+  align-self: flex-start;
 }
 
 .guia-estilo-tags__linha {
