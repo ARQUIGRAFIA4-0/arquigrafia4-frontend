@@ -1,0 +1,351 @@
+<template>
+  <div class="guia-estilo-tags">
+    <section class="guia-estilo-tags__secao" data-cy="guia-estilo-tag">
+      <h2>UiTag</h2>
+      <p>
+        Componente <strong>Tag</strong> do LINA (nó 175:5623, página Tags).
+        Arquivo: <code>src/components/ui/UiTag.vue</code>.
+      </p>
+      <p>
+        Um termo curto, com rótulo opcional à esquerda e X opcional à direita. A
+        tag pode ser só exibição, um botão, um link ou ter o X para remover:
+        nunca as duas coisas, para não haver um botão dentro de outro.
+      </p>
+
+      <div class="guia-estilo-tags__controles">
+        <UiToggle v-model="comRotulo" texto="Rótulo" />
+      </div>
+
+      <div class="table-responsive">
+        <table class="table guia-estilo-tags__matriz">
+          <thead>
+            <tr>
+              <th scope="col">Estado</th>
+              <th scope="col">Sem X</th>
+              <th scope="col">Com X</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="estado in ESTADOS" :key="estado">
+              <th scope="row">
+                <code>{{ estado }}</code>
+              </th>
+              <td>
+                <UiTag
+                  :data-cy="`guia-estilo-tag-${estado}`"
+                  :estado="estado"
+                  :rotulo="comRotulo ? 'Autoria:' : ''"
+                  texto="Pietro Maria Bardi"
+                />
+              </td>
+              <td>
+                <UiTag
+                  v-if="estado !== 'indisponivel'"
+                  :data-cy="`guia-estilo-tag-${estado}-x`"
+                  :estado="estado"
+                  :rotulo="comRotulo ? 'Autoria:' : ''"
+                  texto="Pietro Maria Bardi"
+                  removivel
+                  @remover="evento = `remover (${estado})`"
+                />
+                <span v-else>—</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="guia-estilo-tags__legenda" data-cy="guia-estilo-tag-evento">
+        Último evento: <code>{{ evento || "nenhum" }}</code>
+      </p>
+
+      <pre class="guia-estilo-tags__trecho"><code>{{ TRECHO }}</code></pre>
+
+      <div class="table-responsive">
+        <table class="table guia-estilo-tags__api">
+          <thead>
+            <tr>
+              <th scope="col">Figma</th>
+              <th scope="col">Código</th>
+              <th scope="col">Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="linha in API" :key="linha.codigo">
+              <td>{{ linha.figma }}</td>
+              <td>
+                <code>{{ linha.codigo }}</code>
+              </td>
+              <td>{{ linha.obs }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guia-estilo-tags__secao">
+      <h2>Outros usos</h2>
+      <div class="guia-estilo-tags__exemplos">
+        <figure
+          class="guia-estilo-tags__exemplo"
+          data-cy="guia-estilo-tag-card"
+        >
+          <div class="guia-estilo-tags__linha">
+            <UiTag
+              v-for="termo in TERMOS_CARD"
+              :key="termo"
+              :texto="termo"
+              contexto="card"
+            />
+          </div>
+          <figcaption>
+            <code>contexto="card"</code>: 24px, em Cinza_M, dentro dos cards.
+          </figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-tags__exemplo"
+          data-cy="guia-estilo-tag-clicaveis"
+        >
+          <div class="guia-estilo-tags__linha">
+            <UiTag
+              data-cy="guia-estilo-tag-clicavel"
+              texto="Fruição urbana"
+              clicavel
+              @click="cliques += 1"
+            />
+            <UiTag
+              data-cy="guia-estilo-tag-clicavel-selecionada"
+              texto="Modernismo"
+              estado="selecionado"
+              clicavel
+              @click="cliques += 1"
+            />
+            <UiTag
+              data-cy="guia-estilo-tag-clicavel-indisponivel"
+              texto="Paisagem"
+              estado="indisponivel"
+              clicavel
+              @click="cliques += 1"
+            />
+            <UiTag
+              data-cy="guia-estilo-tag-link"
+              texto="ver decisões"
+              :para="{ name: 'guia-estilo-decisoes' }"
+            />
+          </div>
+          <figcaption>
+            <code>clicavel</code> (botão) e <code>para</code> (link). Cliques:
+            <code data-cy="guia-estilo-tag-cliques">{{ cliques }}</code>
+          </figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-tags__exemplo"
+          data-cy="guia-estilo-tag-longa"
+        >
+          <div class="guia-estilo-tags__estreito">
+            <UiTag
+              texto="Visualização de dados urbanos e imaginário da cidade"
+            />
+          </div>
+          <figcaption>
+            Texto longo numa largura de 160px: uma linha, com reticências.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="guia-estilo-tags__secao">
+      <h2>Medidas</h2>
+      <ul>
+        <li>
+          Livre: 32px de altura, no desktop e no celular, com 12px nas laterais.
+          Card: 24px de altura, com 8px nas laterais.
+        </li>
+        <li>
+          Borda de 1px, por dentro do padding, e raio de 2px. Texto no estilo
+          rótulo: 12px no desktop e 10px no celular.
+        </li>
+        <li>
+          Rótulo a 5px do texto. X de 13px no desktop e 10px no celular, a 9px
+          do texto.
+        </li>
+        <li>
+          Disponível: contorno e texto Cinza_E. Selecionada: fundo Laranja_E e
+          texto Branco. Indisponível: fundo Off_white, contorno e texto Cinza_C,
+          sem X. Card: contorno e texto Cinza_M.
+        </li>
+      </ul>
+    </section>
+
+    <section class="guia-estilo-tags__secao">
+      <h2>
+        Interação
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-30" />
+      </h2>
+      <p>
+        A tag clicável disponível fica com contorno e texto Laranja_E no hover;
+        na selecionada, só o cursor muda. O X tem área de toque de 24px e, no
+        hover, só o cursor muda. O foco é o contorno Laranja_E, e Branco no X da
+        tag selecionada. A indisponível clicável fica desativada. O texto fica
+        numa linha só, com reticências se não couber.
+      </p>
+    </section>
+
+    <section class="guia-estilo-tags__secao">
+      <h2>Ainda não existe</h2>
+      <ul>
+        <li>
+          Limite com "+N" ou "mostrar mais": muda de tela para tela e fica com
+          cada uma; o dos cards se decide na etapa Cards.
+        </li>
+        <li>
+          Tag que alterna entre disponível e selecionada, como as opções da
+          busca no celular do Figma.
+        </li>
+        <li>
+          As tags atuais do site (btn-tag e as tags dos cards) continuam até a
+          troca geral.
+        </li>
+      </ul>
+    </section>
+  </div>
+</template>
+
+<script setup>
+import { ref } from "vue";
+import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
+import UiTag from "@/components/ui/UiTag.vue";
+import UiToggle from "@/components/ui/UiToggle.vue";
+
+defineOptions({ name: "GuiaEstiloTags" });
+
+const ESTADOS = ["disponivel", "selecionado", "indisponivel"];
+const TERMOS_CARD = ["Concreto", "Brise", "vidro", "modernismo"];
+
+const comRotulo = ref(false);
+const evento = ref("");
+const cliques = ref(0);
+
+const TRECHO = `<UiTag texto="Concreto" contexto="card" />
+
+<UiTag texto="Fruição urbana" clicavel @click="buscarAssunto(assunto)" />
+
+<UiTag
+  rotulo="Agente:"
+  texto="Pietro Maria Bardi"
+  estado="selecionado"
+  removivel
+  @remover="removerFiltro(filtro)"
+/>`;
+
+const API = [
+  {
+    figma: "estado=disponível / selecionado / indisponível",
+    codigo: 'estado="disponivel | selecionado | indisponivel"',
+    obs: "Sem acento no código. Padrão: disponivel.",
+  },
+  {
+    figma: "contexto=livre / card",
+    codigo: 'contexto="livre | card"',
+    obs: "Card: 24px, em Cinza_M, só disponível.",
+  },
+  {
+    figma: "rótulo=on",
+    codigo: 'rotulo="Autoria:"',
+    obs: "Prefixo no mesmo estilo, a 5px do texto.",
+  },
+  {
+    figma: "ícone dir=on",
+    codigo: "removivel",
+    obs: 'X "Remover …", que dispara o evento remover. Não existe na indisponível nem no card.',
+  },
+  {
+    figma: "dispositivo=desktop / mobile",
+    codigo: "automático (768px)",
+    obs: "Muda o tamanho do texto e do X.",
+  },
+  {
+    figma: "—",
+    codigo: "clicavel",
+    obs: "A tag vira um botão; o @click vai para ele.",
+  },
+  {
+    figma: "—",
+    codigo: 'para="rota"',
+    obs: "A tag vira um link de rota.",
+  },
+];
+</script>
+
+<style scoped>
+.guia-estilo-tags {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xg);
+}
+
+.guia-estilo-tags__secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-m);
+}
+
+.guia-estilo-tags__secao h2,
+.guia-estilo-tags__secao p,
+.guia-estilo-tags__secao ul {
+  margin: 0;
+}
+
+.guia-estilo-tags__secao h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-pp);
+}
+
+.guia-estilo-tags__matriz td,
+.guia-estilo-tags__matriz th {
+  vertical-align: middle;
+}
+
+.guia-estilo-tags__exemplos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--espaco-gg);
+}
+
+.guia-estilo-tags__exemplo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-pp);
+  min-width: 0;
+  margin: 0;
+}
+
+.guia-estilo-tags__linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-pp);
+}
+
+.guia-estilo-tags__estreito {
+  width: 160px;
+}
+
+.guia-estilo-tags__exemplo figcaption,
+.guia-estilo-tags__legenda {
+  font-size: var(--rotulo-fs);
+  line-height: var(--rotulo-lh);
+}
+
+.guia-estilo-tags__trecho {
+  margin: 0;
+  padding: var(--espaco-m);
+  background-color: var(--Off_white);
+  font-size: var(--rotulo-fs);
+  line-height: var(--rotulo-lh);
+}
+
+.guia-estilo-tags__api {
+  font-size: var(--p-fs);
+}
+</style>

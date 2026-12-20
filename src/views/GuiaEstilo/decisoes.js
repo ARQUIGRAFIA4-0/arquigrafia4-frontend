@@ -454,4 +454,20 @@ export const DECISOES = [
     pagina: "guia-estilo-alerta",
     rever: "Se o design desenhar a pilha ou a posição no celular.",
   },
+  {
+    id: "dec-30",
+    titulo: "Interação da tag",
+    data: "dez/2026",
+    figma:
+      "A Tag tem os estados disponível, selecionado e indisponível, e um X opcional à direita (13px no desktop e 10px no celular). Não define hover, foco, área de toque nem o que fazer com um texto longo.",
+    adotado:
+      "Tag clicável disponível: no hover, contorno e texto em Laranja_E. Tag selecionada: no hover, só o cursor muda. O X tem área de toque de 24px e, no hover, só o cursor muda. O foco é o contorno Laranja_E (dec-02), e Branco no X da tag selecionada. A tag indisponível clicável fica desativada, com o cursor de bloqueio (dec-27). O texto fica numa linha só e termina em reticências se não couber.",
+    circunstancia:
+      "O site tem tags que levam à busca (os assuntos da imagem e as tags da coleção) e tags com X em formulários e filtros, onde o X é hoje um botão dentro de outro botão. A tag tem altura fixa: 32px, ou 24px nos cards.",
+    motivo:
+      "O hover segue o dos itens pequenos (dec-06 e dec-09): o Laranja_E tem 5,4:1 sobre o branco. Na selecionada, que já é laranja, mudar o desenho a faria parecer desmarcada. O X segue o do alerta (dec-28), e o Branco tem 5,4:1 sobre o Laranja_E, onde o contorno laranja não apareceria. Com a altura fixa, o texto não pode quebrar a linha.",
+    onde: "Tag do Design System (UiTag).",
+    pagina: "guia-estilo-tags",
+    rever: "Se o design definir o hover, o foco ou o texto longo da tag.",
+  },
 ];

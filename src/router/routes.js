@@ -392,6 +392,11 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloAlerta.vue"),
             },
             {
+              path: "tags",
+              name: "guia-estilo-tags",
+              component: () => import("../views/GuiaEstilo/GuiaEstiloTags.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>

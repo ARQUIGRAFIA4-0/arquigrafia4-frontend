@@ -153,6 +153,18 @@
   --alerta-pilha-gap: var(--espaco-pp);
   --alerta-pilha-z: 1090;
 
+  /* Tag do LINA (contextos livre e card). A borda fica por dentro do padding,
+     como no Figma. */
+  --tag-altura: 32px;
+  --tag-altura-card: 24px;
+  --tag-padding-x: var(--espaco-p);
+  --tag-padding-x-card: var(--espaco-pp);
+  --tag-borda: 1px;
+  --tag-raio: 2px;
+  --tag-gap: 9px;
+  --tag-rotulo-gap: 5px;
+  --tag-remover: 10px;
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;
@@ -187,6 +199,8 @@
     --entrada-dado-titulo-padding-y: var(--espaco-pp);
     --entrada-dado-titulo-gap: var(--espaco-g);
     --entrada-dado-linha-padding-topo: var(--espaco-pp);
+
+    --tag-remover: 13px;
 
     --grade-margem: 50px;
     --grade-gutter: 20px;
