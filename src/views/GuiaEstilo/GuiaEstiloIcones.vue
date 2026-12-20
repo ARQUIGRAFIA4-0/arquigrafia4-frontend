@@ -213,6 +213,81 @@
       </p>
     </section>
 
+    <section
+      class="guia-estilo-icones__secao"
+      data-cy="guia-estilo-icones-curtida"
+    >
+      <h2>UiCurtida</h2>
+      <p>
+        Componente <strong>curtida</strong> do LINA (nó 4606:4125). Arquivo:
+        <code>src/components/ui/UiCurtida.vue</code>. O coração de 18px dos
+        comentários, com a contagem ao lado. O coração do menu da imagem é o
+        favorito, outro elemento.
+      </p>
+
+      <div class="guia-estilo-icones__linha">
+        <figure
+          v-for="exemplo in CURTIDAS"
+          :key="exemplo.nome"
+          class="guia-estilo-icones__exemplo"
+          :data-cy="`guia-estilo-curtida-${exemplo.nome}`"
+        >
+          <UiCurtida
+            :model-value="exemplo.curtida"
+            :total="exemplo.total"
+            :inativo="exemplo.inativo"
+          />
+          <figcaption>{{ exemplo.legenda }}</figcaption>
+        </figure>
+      </div>
+
+      <div class="guia-estilo-icones__experimente">
+        <span>Experimente:</span>
+        <UiCurtida
+          v-model="curtido"
+          :total="23 + (curtido ? 1 : 0)"
+          data-cy="guia-estilo-curtida-interativa"
+        />
+      </div>
+
+      <pre
+        class="guia-estilo-icones__trecho"
+      ><code>{{ TRECHO_CURTIDA }}</code></pre>
+
+      <div class="table-responsive">
+        <table class="table guia-estilo-icones__api">
+          <thead>
+            <tr>
+              <th scope="col">Figma</th>
+              <th scope="col">Código</th>
+              <th scope="col">Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="linha in API_CURTIDA" :key="linha.codigo">
+              <td>{{ linha.figma }}</td>
+              <td>
+                <code>{{ linha.codigo }}</code>
+              </td>
+              <td>{{ linha.obs }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guia-estilo-icones__subtitulo">
+        Interação
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-35" />
+      </h3>
+      <p>
+        No hover, o contorno do coração fica Laranja_E; o preenchido continua só
+        para o curtido, e nele só o cursor muda. O Laranja_C do Figma tem 1,8:1
+        sobre o branco, e o coração quase some. O botão tem alvo de 24px, o nome
+        "Curtir" e o estado em <code>aria-pressed</code>; a contagem fica fora
+        do botão, como texto.
+      </p>
+    </section>
+
     <section class="guia-estilo-icones__secao">
       <h2>Ainda não existe</h2>
       <ul>
@@ -221,8 +296,9 @@
           são imagens; entram quando a busca por cor existir.
         </li>
         <li>
-          Os ícones das telas ainda não usam este componente; a troca vem
-          depois.
+          Os ícones das telas ainda não usam estes componentes; a troca vem
+          depois. Nos comentários, o coração não curtido passa a vazado em
+          Cinza_M.
         </li>
       </ul>
     </section>
@@ -230,7 +306,9 @@
 </template>
 
 <script setup>
+import { ref } from "vue";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
+import UiCurtida from "@/components/ui/UiCurtida.vue";
 import UiIcone from "@/components/ui/UiIcone.vue";
 
 defineOptions({ name: "GuiaEstiloIcones" });
@@ -265,6 +343,51 @@ const PROPRIOS = [
   { nome: "ordenacao-recentes", figma: "ordenacao-tempo=recentes" },
   { nome: "ordenacao-antigas", figma: "ordenacao-tempo=antigas" },
   { nome: "busca-vazia", figma: "busca-vazia", tamanho: 85 },
+];
+
+const CURTIDAS = [
+  { nome: "padrao", curtida: false, total: 8, legenda: "Não curtido" },
+  { nome: "curtida", curtida: true, total: 24, legenda: "Curtido" },
+  { nome: "sem-total", curtida: false, total: null, legenda: "Sem contagem" },
+  {
+    nome: "inativa",
+    curtida: false,
+    total: 3,
+    inativo: true,
+    legenda: "Inativo",
+  },
+];
+
+const curtido = ref(false);
+
+const TRECHO_CURTIDA = `<UiCurtida v-model="comentario.curtido" :total="comentario.curtidas" />`;
+
+const API_CURTIDA = [
+  {
+    figma: "Propriedade 1=default / pressionado",
+    codigo: 'v-model="curtido"',
+    obs: "Coração vazado em Cinza_M; curtido, preenchido em Laranja_E.",
+  },
+  {
+    figma: "Propriedade 1=hover",
+    codigo: "automático",
+    obs: "Contorno em Laranja_E (dec-35).",
+  },
+  {
+    figma: "contagem ao lado (telas)",
+    codigo: ':total="24"',
+    obs: "14px em Preto, a 8px do coração; sem total, some.",
+  },
+  {
+    figma: "—",
+    codigo: 'rotulo="Curtir"',
+    obs: "Nome do botão; o estado vai em aria-pressed.",
+  },
+  {
+    figma: "—",
+    codigo: "inativo",
+    obs: "Desativa, em Cinza_C, com o cursor de bloqueio (dec-27).",
+  },
 ];
 
 const COM_MARCA = ["search", "calendar2-week", "sliders"];
@@ -400,6 +523,20 @@ const API = [
 
 .guia-estilo-icones__cor--escuro .guia-estilo-icones__cor-texto {
   color: var(--Branco);
+}
+
+.guia-estilo-icones__experimente {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-p);
+}
+
+.guia-estilo-icones__subtitulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-pp);
+  margin: 0;
 }
 
 .guia-estilo-icones__trecho {

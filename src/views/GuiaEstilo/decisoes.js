@@ -535,4 +535,20 @@ export const DECISOES = [
     rever:
       "Se o design definir uma escala de tamanhos ou uma cor padrão para os ícones.",
   },
+  {
+    id: "dec-35",
+    titulo: "Interação da curtida",
+    data: "dez/2026",
+    figma:
+      "A curtida tem três estados: coração vazado em Cinza_M (padrão), coração preenchido em Laranja_C (hover) e preenchido em Laranja_E (pressionado). Nos comentários, a contagem fica ao lado, em 14px Preto, a 8px do coração.",
+    adotado:
+      'O hover pinta o contorno do coração vazado de Laranja_E; o preenchido fica só para o curtido, e nele o hover só muda o cursor. O botão tem alvo de 24px, o nome "Curtir" e o estado em aria-pressed; a contagem fica fora do botão, como texto. O foco é o contorno Laranja_E (dec-02). O inativo fica em Cinza_C, com o cursor de bloqueio (dec-27).',
+    circunstancia:
+      "Hoje os comentários mostram sempre o coração preenchido em Cinza_E, e o hover é igual ao curtido.",
+    motivo:
+      "O Laranja_C tem 1,8:1 sobre o branco: no hover, o coração quase some. O Laranja_E segue o hover dos ícones de ação (dec-25) e tem 5,4:1. Preencher o coração no hover o faria parecer curtido antes do clique. Com a contagem fora do botão, o leitor de tela anuncia o nome e o estado sem repetir o número a cada mudança.",
+    onde: "Curtida do Design System (UiCurtida).",
+    pagina: "guia-estilo-icones",
+    rever: "Se o design revisar o hover da curtida.",
+  },
 ];
