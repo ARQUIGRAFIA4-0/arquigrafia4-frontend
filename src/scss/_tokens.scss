@@ -203,6 +203,12 @@
   --carregando-altura: 99px;
   --carregando-ciclo: 1s;
 
+  /* item_tab_icone do LINA, como nas telas do Interfaces (dec-37) */
+  --aba-icone-tamanho: 36px;
+  --aba-icone-icone: 24px;
+  --aba-icone-raio: 6px;
+  --aba-icone-gap: var(--espaco-m);
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;
@@ -239,6 +245,8 @@
     --entrada-dado-linha-padding-topo: var(--espaco-pp);
 
     --tag-remover: 13px;
+
+    --aba-icone-gap: var(--espaco-ppp);
 
     --thumbnail-largura: 108px;
     --thumbnail-altura: 80px;

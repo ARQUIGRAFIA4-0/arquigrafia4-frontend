@@ -567,4 +567,20 @@ export const DECISOES = [
     pagina: "guia-estilo-icones",
     rever: "Se o design definir o carregamento com movimento reduzido.",
   },
+  {
+    id: "dec-37",
+    titulo: "Aparência e interação da aba de ícone",
+    data: "dez/2026",
+    figma:
+      "A aba de ícone do LINA tem 36px no desktop e 28px no celular (ícone de 24 e 16), raio de 6px; selecionada em Laranja_E (ou Cinza_M, sem destaque) com ícone Branco, e não selecionada em Off_white com ícone Laranja_E ou Cinza_M. Nas telas do Interfaces, ela é o botão das barras de coleções, percursos e mapa: ação sem fundo com ícone Cinza_E; alternável desligado com fundo Cinza_C; ligado em Laranja_E com ícone Off_white; 36×32px com ícone de 24 no celular. Não define hover nem foco.",
+    adotado:
+      "A aba de ícone (UiAbaIcone) segue as telas: ação sem fundo, com ícone Cinza_E; alternável desligado com fundo Cinza_C e ícone Cinza_E; ligado com fundo Laranja_E e ícone Branco, anunciado com aria-pressed. Mede 36px com ícone de 24, no desktop e no celular. Só existe a versão com destaque. No hover, o ícone da ação fica Laranja_E; nos alternáveis, só o cursor muda. O foco é o contorno Laranja_E (dec-02), afastado 2px. O inativo fica sem fundo, com ícone Cinza_C e o cursor de bloqueio (dec-27).",
+    circunstancia:
+      "O site já usa essa aparência na barra das coleções (informações em Cinza_C ou Laranja_E) e no botão de 3D do mapa, com 40px e 38px.",
+    motivo:
+      "As telas prevalecem sobre a biblioteca (dec-01), e o projeto escolheu segui-las. No 3D do Explore, o ícone Off_white sobre o Cinza_C teria 2,3:1; o Cinza_E tem 5,5:1. O tamanho de 36px arredonda o 36×32 das telas do celular, desenhadas à mão, e dá um alvo maior. Nenhuma tela usa a versão sem destaque (como na dec-22). O Laranja_E sobre o Cinza_C teria 2,4:1 no hover.",
+    onde: "Aba de ícone do Design System (UiAbaIcone).",
+    pagina: "guia-estilo-abas",
+    rever: "Se o design revisar a aba de ícone das barras.",
+  },
 ];

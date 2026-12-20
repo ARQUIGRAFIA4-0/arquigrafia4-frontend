@@ -97,10 +97,126 @@
       ><code>{{ TRECHO_LAYOUT }}</code></pre>
     </section>
 
+    <section class="guia-estilo-abas__secao" data-cy="guia-estilo-aba-icone">
+      <h2>UiAbaIcone</h2>
+      <p>
+        Componente <strong>item_tab_icone</strong> do LINA (nó 163:4028).
+        Arquivo: <code>src/components/ui/UiAbaIcone.vue</code>. Nas telas do
+        Interfaces, é o botão de ícone das barras que abrem um painel ou trocam
+        de modo: informações, baixar e editar nas coleções e nos percursos, e o
+        3D no mapa do Explore. Segue a aparência dessas telas.
+      </p>
+
+      <div class="guia-estilo-abas__estados">
+        <figure
+          v-for="exemplo in ESTADOS_ICONE"
+          :key="exemplo.nome"
+          class="guia-estilo-abas__estado"
+          :data-cy="`guia-estilo-aba-icone-${exemplo.nome}`"
+        >
+          <UiAbaIcone
+            :icone="exemplo.icone"
+            :rotulo="exemplo.rotulo"
+            :selecionado="exemplo.selecionado"
+            :inativo="exemplo.inativo"
+          />
+          <figcaption>{{ exemplo.legenda }}</figcaption>
+        </figure>
+      </div>
+
+      <p>Uma barra como a das coleções (experimente):</p>
+      <div
+        class="guia-estilo-abas__barra-icones"
+        role="group"
+        aria-label="Ações da coleção de exemplo"
+        data-cy="guia-estilo-aba-icone-barra"
+      >
+        <UiAbaIcone
+          icone="info-circle"
+          rotulo="Informações da coleção"
+          :selecionado="infoAberta"
+          @click="infoAberta = !infoAberta"
+        />
+        <UiAbaIcone
+          icone="cloud-download-fill"
+          rotulo="Baixar coleção"
+          @click="baixadas += 1"
+        />
+        <UiAbaIcone
+          icone="pencil-square"
+          rotulo="Editar coleção"
+          :selecionado="editando"
+          @click="editando = !editando"
+        />
+      </div>
+      <p class="guia-estilo-abas__legenda">
+        Informações:
+        <code data-cy="guia-estilo-aba-icone-info">{{
+          infoAberta ? "abertas" : "fechadas"
+        }}</code>
+        · downloads:
+        <code data-cy="guia-estilo-aba-icone-baixadas">{{ baixadas }}</code>
+      </p>
+
+      <pre
+        class="guia-estilo-abas__trecho"
+      ><code>{{ TRECHO_ICONE }}</code></pre>
+
+      <div class="table-responsive">
+        <table class="table guia-estilo-abas__api">
+          <thead>
+            <tr>
+              <th scope="col">Figma</th>
+              <th scope="col">Código</th>
+              <th scope="col">Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="linha in API_ICONE" :key="linha.codigo">
+              <td>{{ linha.figma }}</td>
+              <td>
+                <code>{{ linha.codigo }}</code>
+              </td>
+              <td>{{ linha.obs }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guia-estilo-abas__secao">
+      <h2>
+        Aba de ícone: estados e medidas
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-37" />
+      </h2>
+      <ul>
+        <li>
+          36×36px com ícone de 24px e raio de 6px, no desktop e no celular.
+        </li>
+        <li>
+          Ação (como baixar): sem fundo, ícone Cinza_E; no hover, o ícone fica
+          Laranja_E.
+        </li>
+        <li>
+          Alternável desligado: fundo Cinza_C, ícone Cinza_E. Ligado: fundo
+          Laranja_E, ícone Branco. No hover, só o cursor muda.
+        </li>
+        <li>Inativo: ícone Cinza_C, sem fundo, com o cursor de bloqueio.</li>
+        <li>
+          Na barra, 4px entre os botões no desktop e 16px no celular, como nas
+          telas.
+        </li>
+      </ul>
+      <p>
+        O LINA desenha o não selecionado em Off_white e uma versão sem destaque
+        (selecionado em Cinza_M), que nenhuma tela usa. A coluna de abas de
+        ícone (tab_icone) também não aparece nas telas e não virou componente.
+      </p>
+    </section>
+
     <section class="guia-estilo-abas__secao">
       <h2>Ainda não existe</h2>
       <ul>
-        <li>Abas de ícone (item_tab_icone e tab_icone do LINA).</li>
         <li>Abas que trocam o conteúdo na mesma página, sem mudar de rota.</li>
         <li>
           As abas atuais do site ainda não usam este componente; a migração vem
@@ -112,7 +228,9 @@
 </template>
 
 <script setup>
+import { ref } from "vue";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
+import UiAbaIcone from "@/components/ui/UiAbaIcone.vue";
 import UiAbas from "@/components/ui/UiAbas.vue";
 
 defineOptions({ name: "GuiaEstiloAbas" });
@@ -171,6 +289,83 @@ const TRECHO_ABAS = `<UiAbas
   ]"
 />`;
 
+const ESTADOS_ICONE = [
+  {
+    nome: "acao",
+    icone: "cloud-download-fill",
+    rotulo: "Baixar",
+    selecionado: null,
+    legenda: "Ação",
+  },
+  {
+    nome: "desligado",
+    icone: "pencil-square",
+    rotulo: "Editar",
+    selecionado: false,
+    legenda: "Alternável desligado",
+  },
+  {
+    nome: "ligado",
+    icone: "info-circle",
+    rotulo: "Informações",
+    selecionado: true,
+    legenda: "Alternável ligado",
+  },
+  {
+    nome: "inativo",
+    icone: "box",
+    rotulo: "Ver em 3D",
+    selecionado: false,
+    inativo: true,
+    legenda: "Inativo",
+  },
+];
+
+const infoAberta = ref(true);
+const editando = ref(false);
+const baixadas = ref(0);
+
+const TRECHO_ICONE = `<UiAbaIcone
+  icone="info-circle"
+  rotulo="Informações da coleção"
+  :selecionado="infoAberta"
+  @click="infoAberta = !infoAberta"
+/>
+<UiAbaIcone icone="cloud-download-fill" rotulo="Baixar coleção" @click="baixar" />`;
+
+const API_ICONE = [
+  {
+    figma: "Selecionado=on / off",
+    codigo: ':selecionado="aberto"',
+    obs: "Alternável, com aria-pressed. Sem a prop, é uma ação.",
+  },
+  {
+    figma: "Ativo=off",
+    codigo: "inativo",
+    obs: "Desativa, em Cinza_C, com o cursor de bloqueio (dec-27).",
+  },
+  {
+    figma: "display=desktop / mobile",
+    codigo: "—",
+    obs: "36px nos dois, como nas telas (dec-37).",
+  },
+  {
+    figma: "Destaque=on / off",
+    codigo: "—",
+    obs: "Só com destaque: o selecionado é Laranja_E.",
+  },
+  {
+    figma: "ícone da instância",
+    codigo: 'icone="info-circle"',
+    obs: "Nome do UiIcone, inclusive da biblioteca própria.",
+  },
+  {
+    figma: "—",
+    codigo: 'rotulo="Informações da coleção"',
+    obs: "Obrigatório: nome do botão e dica no hover.",
+  },
+];
+
 const TRECHO_LAYOUT = `<!-- src/views/GuiaEstilo/GuiaEstiloLayout.vue -->
 <div class="guia-estilo__abas">
   <UiAbas :itens="ITENS_MENU" aria-label="Seções do guia de estilo" />
@@ -204,6 +399,31 @@ const TRECHO_LAYOUT = `<!-- src/views/GuiaEstilo/GuiaEstiloLayout.vue -->
   flex-wrap: wrap;
   align-items: center;
   gap: var(--espaco-pp);
+}
+
+.guia-estilo-abas__estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-g);
+}
+
+.guia-estilo-abas__estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-pp);
+  margin: 0;
+}
+
+.guia-estilo-abas__estado figcaption,
+.guia-estilo-abas__legenda {
+  font-size: var(--rotulo-fs);
+  line-height: var(--rotulo-lh);
+}
+
+.guia-estilo-abas__barra-icones {
+  display: flex;
+  gap: var(--aba-icone-gap);
 }
 
 .guia-estilo-abas__trecho {
