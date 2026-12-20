@@ -415,6 +415,12 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloIcones.vue"),
             },
             {
+              path: "acordeon",
+              name: "guia-estilo-acordeon",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloAcordeon.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>

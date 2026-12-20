@@ -583,4 +583,20 @@ export const DECISOES = [
     pagina: "guia-estilo-abas",
     rever: "Se o design revisar a aba de ícone das barras.",
   },
+  {
+    id: "dec-38",
+    titulo: "Interação do acordeon",
+    data: "dez/2026",
+    figma:
+      'O acordeon tem cabeçalhos de 72px com linha Cinza_M em cima, título Medium 20px (16px no celular) em Preto e chevron de 24px em Cinza_M, para baixo fechado e para cima aberto. O conteúdo tem recuo de 48px no desktop. Um subnível tem cabeçalhos de 64px com título de 16px. A variante "Expandido" mostra todos os itens abertos ao mesmo tempo; no fechado, uma linha fecha a lista. Não define hover, foco nem animação.',
+    adotado:
+      "Vários itens podem ficar abertos ao mesmo tempo; um modo com um aberto por vez fica disponível. O cabeçalho é um título com um botão que anuncia se o item está aberto (aria-expanded) e qual conteúdo controla. No hover, o título e o chevron ficam Laranja_E. O foco é o contorno Laranja_E (dec-02), por dentro do cabeçalho. O chevron gira em 0,2s, sem giro com o movimento reduzido. Uma linha fecha a lista principal também quando o último item está aberto.",
+    circunstancia:
+      "O site tem um acordeon próprio na página do vocabulário controlado, com um item aberto por vez e um subnível.",
+    motivo:
+      "A variante do Figma mostra os itens abertos juntos, e quem lê pode comparar seções sem perder o que abriu. O hover segue o das abas (dec-09). Um contorno por fora vazaria das linhas que ocupam a largura toda. Sem a linha final, o último item aberto não teria fim visível.",
+    onde: "Acordeon do Design System (UiAcordeon e UiAcordeonItem).",
+    pagina: "guia-estilo-acordeon",
+    rever: "Se o design definir a interação do acordeon.",
+  },
 ];

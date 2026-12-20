@@ -209,6 +209,14 @@
   --aba-icone-raio: 6px;
   --aba-icone-gap: var(--espaco-m);
 
+  /* Acordeon do LINA */
+  --acordeon-altura: 72px;
+  --acordeon-altura-interno: 64px;
+  --acordeon-chevron: 24px;
+  --acordeon-borda: 1px;
+  --acordeon-recuo: 0px;
+  --acordeon-espaco: var(--espaco-g);
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;
@@ -247,6 +255,9 @@
     --tag-remover: 13px;
 
     --aba-icone-gap: var(--espaco-ppp);
+
+    --acordeon-recuo: 48px;
+    --acordeon-espaco: var(--espaco-gg);
 
     --thumbnail-largura: 108px;
     --thumbnail-altura: 80px;
