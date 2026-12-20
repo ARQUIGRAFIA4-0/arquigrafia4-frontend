@@ -70,6 +70,7 @@ const ITENS_MENU = [
   { titulo: "Tags", to: { name: "guia-estilo-tags" } },
   { titulo: "Avatar", to: { name: "guia-estilo-avatar" } },
   { titulo: "Thumbnail", to: { name: "guia-estilo-thumbnail" } },
+  { titulo: "Ícones", to: { name: "guia-estilo-icones" } },
   { titulo: "Decisões", to: { name: "guia-estilo-decisoes" } },
 ];
 </script>

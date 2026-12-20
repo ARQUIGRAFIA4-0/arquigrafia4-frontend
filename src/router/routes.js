@@ -409,6 +409,12 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloThumbnail.vue"),
             },
             {
+              path: "icones",
+              name: "guia-estilo-icones",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloIcones.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>

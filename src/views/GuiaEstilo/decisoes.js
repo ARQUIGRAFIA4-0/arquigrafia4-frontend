@@ -518,4 +518,21 @@ export const DECISOES = [
     pagina: "guia-estilo-thumbnail",
     rever: "Se o design definir a interação do thumbnail.",
   },
+  {
+    id: "dec-34",
+    titulo: "Cor e tamanho dos ícones",
+    data: "dez/2026",
+    figma:
+      'A biblioteca tem 1.126 Bootstrap Icons de 24px em Cinza_M e uma biblioteca própria com logos (ORCID, Lattes, IIIF, Google e redes sociais), ícones do Arquigrafia e versões "ativas" com uma bolinha Laranja_M. Não há escala de tamanhos. Nas telas, os ícones soltos aparecem em Cinza_E (cerca de 2.100), Cinza_M (900), Off_white (550), Branco (420) e Preto (350), com tamanhos de 10 a 40px.',
+    adotado:
+      'O ícone (UiIcone) usa a cor do texto em volta (currentColor) e não tem cor própria: quem o usa decide. A referência das telas: Cinza_E nas ações sobre fundo claro, Cinza_M nos ícones de apoio, Preto junto de texto, Off_white ou Branco sobre fundo escuro ou laranja, Laranja_E no hover e no selecionado. Não há escala: cada componente declara o tamanho num token, e o padrão é 24px, o da biblioteca. A biblioteca própria também segue a cor do texto, menos o logo do Google, que mantém as cores da marca. As versões "ativas" viram uma marca que serve para qualquer ícone. Os logos de Facebook, WhatsApp, X, Instagram e LinkedIn são os do Bootstrap Icons, como no Figma.',
+    circunstancia:
+      "O site usa Bootstrap Icons em 75 arquivos, com 86 tamanhos declarados um a um, e 17 SVGs com a cor fixa no arquivo.",
+    motivo:
+      "A cor do ícone muda com o fundo e a função, e as telas variam por área: Cinza_M predomina em Perfil, Rede e Sobre; Cinza_E, em Coleções, Percursos e Imagem. Uma cor fixa no componente teria de ser sobrescrita quase sempre. Os tamanhos das telas não formam uma escala.",
+    onde: "Ícone do Design System (UiIcone).",
+    pagina: "guia-estilo-icones",
+    rever:
+      "Se o design definir uma escala de tamanhos ou uma cor padrão para os ícones.",
+  },
 ];

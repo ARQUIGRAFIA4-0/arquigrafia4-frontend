@@ -1,0 +1,416 @@
+<template>
+  <div class="guia-estilo-icones">
+    <section class="guia-estilo-icones__secao" data-cy="guia-estilo-icones">
+      <h2>UiIcone</h2>
+      <p>
+        Página <strong>Ícones</strong> do LINA: a biblioteca padrão (Bootstrap
+        Icons) e a biblioteca própria do Arquigrafia. Arquivos:
+        <code>src/components/ui/UiIcone.vue</code> e
+        <code>src/components/ui/iconesArquigrafia.js</code>.
+      </p>
+      <p>
+        O mesmo componente desenha os dois tipos: o nome de um Bootstrap Icon
+        usa a fonte; o nome de um ícone próprio usa o SVG exportado do Figma.
+      </p>
+
+      <div
+        class="guia-estilo-icones__linha"
+        data-cy="guia-estilo-icones-tamanhos"
+      >
+        <figure
+          v-for="tamanho in TAMANHOS"
+          :key="tamanho"
+          class="guia-estilo-icones__exemplo"
+        >
+          <UiIcone nome="download" :tamanho="tamanho" />
+          <figcaption>{{ tamanho }}px</figcaption>
+        </figure>
+        <figure class="guia-estilo-icones__exemplo">
+          <UiIcone nome="logo-orcid" :tamanho="24" />
+          <figcaption>próprio, 24px</figcaption>
+        </figure>
+      </div>
+
+      <pre class="guia-estilo-icones__trecho"><code>{{ TRECHO }}</code></pre>
+
+      <div class="table-responsive">
+        <table class="table guia-estilo-icones__api">
+          <thead>
+            <tr>
+              <th scope="col">Figma</th>
+              <th scope="col">Código</th>
+              <th scope="col">Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="linha in API" :key="linha.codigo">
+              <td>{{ linha.figma }}</td>
+              <td>
+                <code>{{ linha.codigo }}</code>
+              </td>
+              <td>{{ linha.obs }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section
+      class="guia-estilo-icones__secao"
+      data-cy="guia-estilo-icones-cores"
+    >
+      <h2>
+        Cor e tamanho
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-34" />
+      </h2>
+      <p>
+        O ícone usa a cor do texto em volta (<code>currentColor</code>); quem o
+        usa decide a cor. A biblioteca do Figma é toda Cinza_M, mas as telas
+        variam conforme o fundo e a função:
+      </p>
+      <ul class="guia-estilo-icones__cores">
+        <li
+          v-for="cor in CORES"
+          :key="cor.token"
+          class="guia-estilo-icones__cor"
+          :class="{ 'guia-estilo-icones__cor--escuro': cor.escuro }"
+          :data-cy="`guia-estilo-icones-cor-${cor.token}`"
+          :style="{ color: `var(--${cor.token})` }"
+        >
+          <UiIcone nome="share-fill" />
+          <span class="guia-estilo-icones__cor-texto">
+            <strong>{{ cor.token }}</strong>
+            {{ cor.uso }}
+          </span>
+        </li>
+      </ul>
+      <p>
+        Não há escala de tamanhos: as telas usam de 10 a 40px (20 é o mais
+        comum). Cada componente declara o seu num token, e o padrão do
+        <code>UiIcone</code> é 24px, o da biblioteca.
+      </p>
+    </section>
+
+    <section class="guia-estilo-icones__secao">
+      <h2>Bootstrap Icons</h2>
+      <p>
+        Os 1.126 ícones da biblioteca padrão são os do
+        <a
+          href="https://icons.getbootstrap.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Bootstrap Icons</a
+        >. Use o nome sem o prefixo <code>bi-</code>. O <code>.bi</code> global
+        do site tem 20px; por isso o tamanho vai no próprio ícone, nunca numa
+        regra solta.
+      </p>
+      <p>Os logos de redes sociais do Figma também são do Bootstrap Icons:</p>
+      <div class="guia-estilo-icones__linha">
+        <figure
+          v-for="nome in LOGOS_BOOTSTRAP"
+          :key="nome"
+          class="guia-estilo-icones__exemplo"
+        >
+          <UiIcone :nome="nome" />
+          <figcaption>
+            <code>{{ nome }}</code>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section
+      class="guia-estilo-icones__secao"
+      data-cy="guia-estilo-icones-proprios"
+    >
+      <h2>Biblioteca própria</h2>
+      <p>
+        Ícones e logos do quadro Biblioteca_ícones_arquigrafia, em
+        <code>currentColor</code>; só o Google mantém as cores da marca.
+      </p>
+      <ul class="guia-estilo-icones__grade" role="list">
+        <li
+          v-for="icone in PROPRIOS"
+          :key="icone.nome"
+          class="guia-estilo-icones__exemplo"
+          :data-cy="`guia-estilo-icone-${icone.nome}`"
+        >
+          <UiIcone :nome="icone.nome" :tamanho="icone.tamanho || 24" />
+          <code>{{ icone.nome }}</code>
+          <span class="guia-estilo-icones__figma">{{ icone.figma }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <section
+      class="guia-estilo-icones__secao"
+      data-cy="guia-estilo-icones-marca"
+    >
+      <h2>Filtro ativo</h2>
+      <p>
+        As versões "ativas" do Figma (<code>search_active</code>,
+        <code>calendar2-week_active</code>, <code>sliders-active</code>) são o
+        ícone com uma bolinha Laranja_M e anel Off_white no canto. No código, é
+        a prop <code>marca</code>, que serve para qualquer ícone. A bolinha não
+        tem texto: o nome do botão deve dizer que o filtro está ativo.
+      </p>
+      <div class="guia-estilo-icones__linha">
+        <figure
+          v-for="nome in COM_MARCA"
+          :key="nome"
+          class="guia-estilo-icones__exemplo"
+          :data-cy="`guia-estilo-icones-marca-${nome}`"
+        >
+          <UiIcone :nome="nome" marca />
+          <figcaption>
+            <code>{{ nome }}</code>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section
+      class="guia-estilo-icones__secao"
+      data-cy="guia-estilo-icones-ordenacao"
+    >
+      <h2>Ordenação</h2>
+      <p>
+        O <code>ordenacao-tempo</code> do Figma: um calendário com a seta da
+        ordem, 38×24px. Aparece na Rede e na edição de dados, no celular.
+      </p>
+      <div class="guia-estilo-icones__linha">
+        <figure
+          v-for="nome in ORDENACAO"
+          :key="nome"
+          class="guia-estilo-icones__exemplo"
+        >
+          <UiIcone :nome="nome" />
+          <figcaption>
+            <code>{{ nome }}</code>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section
+      class="guia-estilo-icones__secao"
+      data-cy="guia-estilo-icones-rotulo"
+    >
+      <h2>Ícone com significado</h2>
+      <p>
+        Quase sempre o ícone acompanha um texto ou fica dentro de um botão com
+        nome, e é decorativo (<code>aria-hidden</code>). Quando ele sozinho diz
+        algo, <code>rotulo</code> o torna uma imagem com nome:
+      </p>
+      <p>
+        Coleção de exemplo
+        <UiIcone
+          nome="lock-fill"
+          :tamanho="16"
+          rotulo="Coleção privada"
+          data-cy="guia-estilo-icones-com-rotulo"
+        />
+      </p>
+    </section>
+
+    <section class="guia-estilo-icones__secao">
+      <h2>Ainda não existe</h2>
+      <ul>
+        <li>
+          Os ícones <code>cores</code> e <code>azul</code> da biblioteca própria
+          são imagens; entram quando a busca por cor existir.
+        </li>
+        <li>
+          Os ícones das telas ainda não usam este componente; a troca vem
+          depois.
+        </li>
+      </ul>
+    </section>
+  </div>
+</template>
+
+<script setup>
+import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
+import UiIcone from "@/components/ui/UiIcone.vue";
+
+defineOptions({ name: "GuiaEstiloIcones" });
+
+const TAMANHOS = [12, 16, 20, 24, 36];
+
+const CORES = [
+  { token: "Cinza_E", uso: "ações sobre fundo claro" },
+  { token: "Cinza_M", uso: "ícones de apoio e a biblioteca" },
+  { token: "Preto", uso: "junto de texto" },
+  { token: "Laranja_E", uso: "hover e selecionado" },
+  { token: "Off_white", uso: "sobre fundo escuro", escuro: true },
+  { token: "Branco", uso: "sobre laranja ou escuro", escuro: true },
+];
+
+const LOGOS_BOOTSTRAP = [
+  "facebook",
+  "whatsapp",
+  "twitter-x",
+  "instagram",
+  "linkedin",
+];
+
+const PROPRIOS = [
+  { nome: "logo-orcid", figma: "logo_ORCID" },
+  { nome: "logo-lattes", figma: "logo_lattes" },
+  { nome: "logo-iiif", figma: "logo_IIIF" },
+  { nome: "logo-google", figma: "logo_google" },
+  { nome: "mar-de-imagens", figma: "sea" },
+  { nome: "dados", figma: "dados" },
+  { nome: "conexao", figma: "conexão" },
+  { nome: "ordenacao-recentes", figma: "ordenacao-tempo=recentes" },
+  { nome: "ordenacao-antigas", figma: "ordenacao-tempo=antigas" },
+  { nome: "busca-vazia", figma: "busca-vazia", tamanho: 85 },
+];
+
+const COM_MARCA = ["search", "calendar2-week", "sliders"];
+
+const ORDENACAO = ["ordenacao-recentes", "ordenacao-antigas"];
+
+const TRECHO = `<UiIcone nome="download" />
+<UiIcone nome="logo-orcid" :tamanho="16" />
+<UiIcone nome="search" marca />
+<UiIcone nome="lock-fill" :tamanho="16" rotulo="Coleção privada" />`;
+
+const API = [
+  {
+    figma: "Biblioteca_ícones_padrão",
+    codigo: 'nome="download"',
+    obs: "Bootstrap Icons, sem o prefixo bi-.",
+  },
+  {
+    figma: "Biblioteca_ícones_arquigrafia",
+    codigo: 'nome="logo-orcid"',
+    obs: "Os nomes da biblioteca própria, abaixo.",
+  },
+  {
+    figma: "tamanho da instância",
+    codigo: ':tamanho="20"',
+    obs: 'Em px, ou o token do componente, como "var(--curtida-icone)"; padrão 24, o da biblioteca.',
+  },
+  {
+    figma: "cor da instância",
+    codigo: "cor do texto em volta",
+    obs: "currentColor: quem usa o ícone decide a cor.",
+  },
+  {
+    figma: "search_active e similares",
+    codigo: "marca",
+    obs: "Bolinha Laranja_M com anel Off_white.",
+  },
+  {
+    figma: "—",
+    codigo: 'rotulo="Coleção privada"',
+    obs: "Só quando o ícone sozinho diz algo; vazio, é decorativo.",
+  },
+];
+</script>
+
+<style scoped>
+.guia-estilo-icones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xg);
+}
+
+.guia-estilo-icones__secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-m);
+}
+
+.guia-estilo-icones__secao h2,
+.guia-estilo-icones__secao p,
+.guia-estilo-icones__secao ul {
+  margin: 0;
+}
+
+.guia-estilo-icones__secao h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-pp);
+}
+
+.guia-estilo-icones__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espaco-g);
+}
+
+.guia-estilo-icones__exemplo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-pp);
+  margin: 0;
+  color: var(--Cinza_M);
+}
+
+.guia-estilo-icones__exemplo figcaption,
+.guia-estilo-icones__exemplo code,
+.guia-estilo-icones__figma {
+  font-size: var(--rotulo-fs);
+  line-height: var(--rotulo-lh);
+}
+
+.guia-estilo-icones__figma {
+  color: var(--Cinza_M);
+}
+
+.guia-estilo-icones__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--espaco-g);
+  padding: 0;
+  list-style: none;
+}
+
+.guia-estilo-icones__cores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--espaco-p);
+  padding: 0;
+  list-style: none;
+}
+
+.guia-estilo-icones__cor {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-p);
+  padding: var(--espaco-p);
+  border: 1px solid var(--Cinza_C);
+  border-radius: var(--espaco-pp);
+}
+
+.guia-estilo-icones__cor-texto {
+  color: var(--Preto);
+  font-size: var(--rotulo-fs);
+  line-height: var(--rotulo-lh);
+}
+
+.guia-estilo-icones__cor--escuro {
+  background-color: var(--Cinza_E);
+}
+
+.guia-estilo-icones__cor--escuro .guia-estilo-icones__cor-texto {
+  color: var(--Branco);
+}
+
+.guia-estilo-icones__trecho {
+  margin: 0;
+  padding: var(--espaco-m);
+  background-color: var(--Off_white);
+  font-size: var(--rotulo-fs);
+  line-height: var(--rotulo-lh);
+}
+
+.guia-estilo-icones__api {
+  font-size: var(--p-fs);
+}
+</style>
