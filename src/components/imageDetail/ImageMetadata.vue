@@ -25,10 +25,10 @@
         <div v-else class="metadata-person-avatar metadata-person-avatar--placeholder">
           <span>{{ displayInitial }}</span>
         </div>
-        <RouterLink v-if="collectiveId" :to="`/coletivos/${collectiveId}`" class="metadata-uploader-link">
+        <RouterLink v-if="collectiveId" :to="`/coletivos/${collectiveId}`" class="metadata-link">
           {{ displayName }}
         </RouterLink>
-        <RouterLink v-else-if="uploaderUserId" :to="`/perfil/${uploaderUserId}`" class="metadata-uploader-link">
+        <RouterLink v-else-if="uploaderUserId" :to="`/perfil/${uploaderUserId}`" class="metadata-link">
           {{ displayName }}
         </RouterLink>
         <p v-else class="metadata-text">{{ displayName }}</p>
@@ -57,7 +57,7 @@
     <div v-if="props.image?.works?.length" class="metadata-section">
       <h2 class="h5 metadata-title">Obra</h2>
       <p v-for="work in props.image.works" :key="work.id" class="metadata-text mb-2">
-        <RouterLink :to="`/obras/${work.id}`" class="metadata-uploader-link">
+        <RouterLink :to="`/obras/${work.id}`" class="metadata-link">
           {{ work.title }}
         </RouterLink>
       </p>
@@ -292,18 +292,33 @@ const markerPosition = computed(() => {
   border: 1px solid #ced4da;
 }
 
-.metadata-uploader-link {
+.metadata-link {
   color: #495057;
-  text-decoration: none;
   line-height: 1.6;
   margin: 0;
   cursor: pointer;
-  transition: text-decoration 0.2s ease;
+  text-decoration: underline;
+  text-decoration-color: var(--Cinza_C);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.metadata-uploader-link:hover {
-  text-decoration: underline;
-  color: #343a40;
+.metadata-link:hover {
+  color: var(--Laranja_E);
+  text-decoration-color: var(--Laranja_E);
+}
+
+.metadata-link:focus-visible {
+  outline: var(--foco-largura) solid var(--foco-cor);
+  outline-offset: var(--foco-afastamento);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metadata-link {
+    transition: none;
+  }
 }
 
 .metadata-work-location {

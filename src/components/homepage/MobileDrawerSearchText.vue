@@ -44,6 +44,7 @@
             type="text"
             class="form-control border-preto"
             :placeholder="textQueryPlaceholder"
+            :maxlength="textQueryMaxLength"
             @keydown.enter="onTermInputEnter"
             @focus="ensureVocabLoaded"
           />
@@ -333,6 +334,7 @@ import {
 } from "@/composables/useVocabTerms";
 import { CC_LICENSES } from "@/constants/creativeCommonsLicenses";
 import { CHARACTERISTIC_PAIRS } from "@/constants/characteristicPairs";
+import { TOMBO_FIELD_OPTION } from "@/constants/searchTombo";
 
 defineOptions({ name: "MobileDrawerSearchText" });
 
@@ -375,10 +377,14 @@ const fieldOptions = ref([
   { value: "tag", label: "Tag", placeholder: "Ex: fachada" },
   { value: "title", label: "Título", placeholder: "Ex: Edifício Copan" },
   { value: "location", label: "Localização", placeholder: "Ex: São Paulo" },
+  TOMBO_FIELD_OPTION,
   { value: "materials", label: "Materiais", placeholder: "Ex: concreto" },
   { value: "techniques", label: "Técnicas de construção", placeholder: "Ex: alvenaria" },
   { value: "stylePeriod", label: "Período de estilo", placeholder: "Ex: moderno" },
-  { value: "culturalContext", label: "Contexto cultural", placeholder: "Ex: modernismo brasileiro" },
+  // OCULTO TEMPORARIAMENTE: o filtro de contexto cultural ainda não funciona
+  // corretamente. Para reativar, basta descomentar a linha abaixo; seleção,
+  // chips e envio de cultural_context[] para a API continuam implementados.
+  // { value: "culturalContext", label: "Contexto cultural", placeholder: "Ex: modernismo brasileiro" },
   { value: "workType", label: "Tipo de obra", placeholder: "Ex: residencial" },
 ]);
 const selectedField = ref("all");
@@ -399,6 +405,10 @@ const workStartYear = ref(null);
 const workEndYear = ref(null);
 const selectedCharacteristics = ref({});
 
+// Só o tombo define limite; nos demais campos o atributo não é renderizado.
+const textQueryMaxLength = computed(
+  () => fieldOptions.value.find((f) => f.value === selectedField.value)?.maxLength ?? null
+);
 const textQueryPlaceholder = computed(
   () => fieldOptions.value.find((f) => f.value === selectedField.value)?.placeholder || "Texto exemplo"
 );
@@ -600,6 +610,10 @@ function addSearchTerm() {
   const fieldLabel =
     fieldOptions.value.find((f) => f.value === selectedField.value)?.label ||
     "Termo";
+  // Uma imagem tem um só tombo: um novo valor substitui o anterior.
+  if (selectedField.value === TOMBO_FIELD_OPTION.value) {
+    searchTerms.value = searchTerms.value.filter((t) => t.field !== TOMBO_FIELD_OPTION.value);
+  }
   searchTerms.value.push({
     field: selectedField.value,
     value,
