@@ -470,4 +470,20 @@ export const DECISOES = [
     pagina: "guia-estilo-tags",
     rever: "Se o design definir o hover, o foco ou o texto longo da tag.",
   },
+  {
+    id: "dec-31",
+    titulo: "Tags adicionadas num campo",
+    data: "dez/2026",
+    figma:
+      "A composição Tags da página Entrada de dado mostra, 12px abaixo do campo, as tags adicionadas com X, numa versão antiga e cinza da Tag. Nas telas, as tags adicionadas aparecem selecionadas (Laranja_E) no Cadastro de obras e na Busca avançada, em cerca de 90 instâncias, e disponíveis (contorno Cinza_E) nos Temas de interesse do Perfil e no Envio de imagem no celular, em cerca de 50.",
+    adotado:
+      "As tags adicionadas ficam selecionadas (fundo Laranja_E, texto Branco), com X, 12px abaixo do campo e a 8px uma da outra. Uma tag repetida não entra, e as já escolhidas saem das sugestões. Ao remover uma tag pelo X, o foco vai para o X da tag que ficou no lugar (ou da anterior, se era a última); se não sobrar nenhuma, volta ao campo.",
+    circunstancia:
+      "O site já usa a tag laranja com X em todos os campos com tags: interesses do perfil e do coletivo, tags da imagem, obras e busca.",
+    motivo:
+      "A laranja é a maioria no Figma e é a que o site já usa, e deixa formulários e busca iguais. Sem levar o foco a um lugar próximo, quem usa o teclado voltaria ao início da página depois de cada remoção.",
+    onde: "Campo de tags do Design System (UiCampoTags) e grupo de tags (UiGrupoTags).",
+    pagina: "guia-estilo-tags",
+    rever: "Se o design definir uma cor única para as tags adicionadas.",
+  },
 ];

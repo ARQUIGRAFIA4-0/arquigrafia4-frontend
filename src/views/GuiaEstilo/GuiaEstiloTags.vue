@@ -253,6 +253,67 @@
       ><code>{{ TRECHO_GRUPO }}</code></pre>
     </section>
 
+    <section class="guia-estilo-tags__secao" data-cy="guia-estilo-campo">
+      <h2>
+        UiCampoTags
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-31" />
+      </h2>
+      <p>
+        A composição <strong>Tags</strong> da página Entrada de dado do LINA (nó
+        5180:2696). Arquivo: <code>src/components/ui/UiCampoTags.vue</code>.
+      </p>
+      <p>
+        Uma entrada de dado com sugestões e, 12px abaixo, as tags escolhidas,
+        selecionadas e com X. Uma tag repetida não entra, e as escolhidas saem
+        das sugestões. Ao remover a última tag, o foco volta ao campo. Quem usa
+        busca as sugestões a partir do texto digitado.
+      </p>
+      <div class="guia-estilo-tags__exemplos">
+        <figure
+          class="guia-estilo-tags__exemplo guia-estilo-tags__exemplo--largo"
+          data-cy="guia-estilo-campo-temas"
+        >
+          <UiCampoTags
+            v-model="temas"
+            v-model:busca="buscaTema"
+            :sugestoes="sugestoesTemas"
+            titulo="Temas de interesse"
+            ajuda="Os temas aparecem no seu perfil público."
+            texto-adicionar="Adicionar termo"
+            placeholder="Digite um tema"
+            @adicionar="temaNovo = $event"
+          />
+          <figcaption>
+            v-model:
+            <code data-cy="guia-estilo-campo-modelo">{{
+              temas
+                .map((tema) => tema.texto + (tema.novo ? " (novo)" : ""))
+                .join(", ") || "(nenhum)"
+            }}</code>
+            · evento adicionar:
+            <code data-cy="guia-estilo-campo-novo">{{
+              temaNovo || "nenhum"
+            }}</code>
+          </figcaption>
+        </figure>
+        <figure
+          class="guia-estilo-tags__exemplo"
+          data-cy="guia-estilo-campo-inativo"
+        >
+          <UiCampoTags
+            :model-value="TEMAS.slice(0, 2)"
+            titulo="Tags da imagem"
+            placeholder="Digite uma tag"
+            disabled
+          />
+          <figcaption>Inativo: o campo e as tags sem X.</figcaption>
+        </figure>
+      </div>
+      <pre
+        class="guia-estilo-tags__trecho"
+      ><code>{{ TRECHO_CAMPO }}</code></pre>
+    </section>
+
     <section class="guia-estilo-tags__secao">
       <h2>Ainda não existe</h2>
       <ul>
@@ -274,9 +335,10 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
 import UiButton from "@/components/ui/UiButton.vue";
+import UiCampoTags from "@/components/ui/UiCampoTags.vue";
 import UiGrupoTags from "@/components/ui/UiGrupoTags.vue";
 import UiTag from "@/components/ui/UiTag.vue";
 import UiToggle from "@/components/ui/UiToggle.vue";
@@ -289,6 +351,44 @@ const TERMOS_CARD = ["Concreto", "Brise", "vidro", "modernismo"];
 const comRotulo = ref(false);
 const evento = ref("");
 const cliques = ref(0);
+
+const TEMAS = [
+  { valor: 1, texto: "Fruição urbana" },
+  { valor: 2, texto: "Modernismo" },
+  { valor: 3, texto: "Concreto" },
+  { valor: 4, texto: "Conífera" },
+  { valor: 5, texto: "Conjunto habitacional" },
+  { valor: 6, texto: "Conjunto residencial" },
+  { valor: 7, texto: "Imaginário urbano" },
+  { valor: 8, texto: "Percursos urbanos" },
+];
+
+const temas = ref(TEMAS.slice(0, 2));
+const buscaTema = ref("");
+const temaNovo = ref("");
+
+const semAcento = (texto) =>
+  texto
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
+
+// Aqui o filtro é local; numa tela, viria da API.
+const sugestoesTemas = computed(() => {
+  const termo = semAcento(buscaTema.value.trim());
+  if (!termo) return [];
+  return TEMAS.filter((tema) => semAcento(tema.texto).includes(termo));
+});
+
+const TRECHO_CAMPO = `<UiCampoTags
+  v-model="temas"
+  v-model:busca="busca"
+  :sugestoes="sugestoes"
+  titulo="Temas de interesse"
+  texto-adicionar="Adicionar termo"
+  placeholder="Digite um tema"
+  @adicionar="criarTermo"
+/>`;
 
 const FILTROS = [
   { valor: "agente", rotulo: "Agente:", texto: "Pietro Maria Bardi" },
