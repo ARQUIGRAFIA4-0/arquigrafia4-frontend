@@ -144,6 +144,15 @@
   --alerta-acao-lh-mobile: 16px;
   --alerta-acao-lh-desk: 115%;
 
+  /* Pilha de alertas flutuantes (decisão dec-29) */
+  --alerta-pilha-topo-mobile: var(--espaco-m);
+  --alerta-pilha-topo-desk: 80px;
+  --alerta-pilha-margem: var(--espaco-m);
+  --alerta-pilha-largura-min: 350px;
+  --alerta-pilha-largura-max: 600px;
+  --alerta-pilha-gap: var(--espaco-pp);
+  --alerta-pilha-z: 1090;
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;

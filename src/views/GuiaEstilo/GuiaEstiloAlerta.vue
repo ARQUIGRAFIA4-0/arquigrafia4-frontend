@@ -205,12 +205,62 @@
       </p>
     </section>
 
+    <section class="guia-estilo-alerta__secao" data-cy="guia-estilo-pilha">
+      <h2>
+        UiPilhaAlertas
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-29" />
+      </h2>
+      <p>
+        Alertas flutuantes que somem sozinhos, como os avisos depois de salvar.
+        Arquivo: <code>src/components/ui/UiPilhaAlertas.vue</code>. Recebe os
+        alertas do <code>useToast</code> como ele os entrega.
+      </p>
+      <p>
+        No desktop, a pilha fica centralizada a 80px do topo, e cada alerta tem
+        de 350px a 600px de largura, crescendo com o texto. No celular, fica a
+        16px do topo da janela, com 16px nas laterais. São até 3 alertas, o mais
+        novo em cima. O tempo para sumir pausa com o mouse e com o foco sobre o
+        alerta. O erro é anunciado ao leitor de tela como alert; o sucesso e o
+        informe, como status.
+      </p>
+
+      <div class="guia-estilo-alerta__controles">
+        <UiToggle v-model="destaquePilha" texto="Destaque" />
+        <UiButton
+          v-for="exemplo in PILHA"
+          :key="exemplo.tipo"
+          :hierarquia="2"
+          :destaque="false"
+          :texto="`Mostrar ${exemplo.tipo}`"
+          :data-cy="`guia-estilo-pilha-${exemplo.tipo}`"
+          @click="toast.show(exemplo.texto, exemplo.type)"
+        />
+      </div>
+      <UiPilhaAlertas
+        data-cy="guia-estilo-pilha-alertas"
+        :alertas="toast.toasts.value"
+        :destaque="destaquePilha"
+        @fechar="toast.hide"
+        @pausar="toast.pause"
+        @retomar="toast.resume"
+      />
+
+      <pre
+        class="guia-estilo-alerta__trecho"
+      ><code>{{ TRECHO_PILHA }}</code></pre>
+    </section>
+
     <section class="guia-estilo-alerta__secao">
       <h2>Ainda não existe</h2>
       <ul>
         <li>
           Tipo aviso: o Figma só tem erro, sucesso e informe.
           <GuiaEstiloSelo tipo="decidido" decisao="dec-15" />
+        </li>
+        <li>
+          Ação em texto nos alertas flutuantes, como o "visualizar" da coleção:
+          depende de uma opção nova no <code>useToast</code>, que entra na troca
+          geral.
         </li>
         <li>
           Os alertas atuais do site (AppToast, classes alert do Bootstrap e
@@ -226,8 +276,10 @@ import { ref } from "vue";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
 import UiAlerta from "@/components/ui/UiAlerta.vue";
 import UiButton from "@/components/ui/UiButton.vue";
+import UiPilhaAlertas from "@/components/ui/UiPilhaAlertas.vue";
 import UiSeletor from "@/components/ui/UiSeletor.vue";
 import UiToggle from "@/components/ui/UiToggle.vue";
+import { useToast } from "@/composables/useToast";
 
 defineOptions({ name: "GuiaEstiloAlerta" });
 
@@ -247,6 +299,35 @@ const destaque = ref(true);
 const acao = ref("fechar");
 const evento = ref("");
 const mostrarErro = ref(false);
+
+// Tipos do useToast: error, success e neutral (informe).
+const PILHA = [
+  { tipo: "erro", type: "error", texto: "O arquivo excede o limite de 10 MB." },
+  {
+    tipo: "sucesso",
+    type: "success",
+    texto: "Imagem adicionada aos favoritos",
+  },
+  {
+    tipo: "informe",
+    type: "neutral",
+    texto: "Link copiado para a área de transferência",
+  },
+];
+
+const toast = useToast();
+const destaquePilha = ref(true);
+
+const TRECHO_PILHA = `const toast = useToast();
+toast.show("Imagem adicionada aos favoritos", "success");
+
+<UiPilhaAlertas
+  :alertas="toast.toasts.value"
+  destaque
+  @fechar="toast.hide"
+  @pausar="toast.pause"
+  @retomar="toast.resume"
+/>`;
 
 const TRECHO = `<UiAlerta tipo="erro" destaque fechavel anunciar @fechar="fecharAviso">
   Dados informados estão incorretos

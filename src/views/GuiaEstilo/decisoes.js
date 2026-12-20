@@ -438,4 +438,20 @@ export const DECISOES = [
     pagina: "guia-estilo-alerta",
     rever: "Se o design definir o hover ou o foco do alerta.",
   },
+  {
+    id: "dec-29",
+    titulo: "Pilha de alertas flutuantes",
+    data: "dez/2026",
+    figma:
+      "Nas telas do Interfaces, os 26 alertas flutuantes ficam centralizados a 80px do topo no desktop, logo abaixo do cabeçalho; 20 deles têm 350px de largura e 6 se ajustam ao texto (de 311px a 492px). No celular, ocupam a largura com 16px de margem, logo abaixo do cabeçalho. Não há alertas empilhados.",
+    adotado:
+      "No desktop, a pilha fica centralizada a 80px do topo, e cada alerta tem de 350px a 600px de largura, crescendo com o texto. No celular, fica a 16px do topo da janela (mais a área segura do aparelho), com 16px nas laterais. Até 3 alertas (o máximo do useToast), o mais novo em cima, com 8px entre eles. O tempo para sumir pausa com o mouse e com o foco sobre o alerta. A pilha fica acima dos modais. O erro é anunciado ao leitor de tela como alert, e o sucesso e o informe como status.",
+    circunstancia:
+      "O site tem 9 telas com alertas flutuantes do AppToast e 4 com flutuantes feitos à mão, cada uma com a própria posição: 80px do topo no desktop e de 12px a 20px no celular. No celular, o cabeçalho rola com a página.",
+    motivo:
+      "O desktop segue as telas e o código atual. A largura mínima é a da maioria dos alertas do Figma, e a máxima evita linhas longas demais. No celular, logo abaixo do cabeçalho, o alerta ficaria solto no meio da tela depois de rolar a página. Pausar com o foco deixa ler e fechar pelo teclado antes de o alerta sumir (WCAG 2.2.1). O alert interrompe a leitura, então fica só para o erro.",
+    onde: "Pilha de alertas do Design System (UiPilhaAlertas).",
+    pagina: "guia-estilo-alerta",
+    rever: "Se o design desenhar a pilha ou a posição no celular.",
+  },
 ];
