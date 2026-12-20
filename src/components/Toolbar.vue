@@ -227,6 +227,7 @@ import {
   useWorkTypeTerms,
 } from "@/composables/useVocabTerms";
 import { queryToFilters, hasAnyAdvancedFilter } from "@/helpers/searchQueryMapping";
+import { TOMBO_FIELD_OPTION, TOMBO_QUERY_KEY } from "@/constants/searchTombo";
 
 defineOptions({ name: "AppToolbar" });
 
@@ -592,6 +593,17 @@ const urlChips = computed(() => {
       type: 'location_url',
       value: route.query.location,
       label: `Localização: ${route.query.location}`,
+    });
+  }
+
+  // Chip para ?tombo=
+  const tombo = route.query[TOMBO_QUERY_KEY];
+  if (tombo) {
+    chips.push({
+      uid: `tombo-url-${tombo}`,
+      type: 'tombo_url',
+      value: tombo,
+      label: `${TOMBO_FIELD_OPTION.label}: ${tombo}`,
     });
   }
 

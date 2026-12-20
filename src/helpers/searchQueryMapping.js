@@ -1,11 +1,12 @@
 import { sanitizeDateParam } from "@/helpers/dateUtils";
 import createDefaultAdvancedFilters from "@/helpers/createDefaultAdvancedFilters";
+import { TOMBO_FIELD_OPTION, TOMBO_QUERY_KEY } from "@/constants/searchTombo";
 
 /**
  * Módulo puro (sem useRoute/useRouter) de mapeamento entre o shape canônico de
  * filtros avançados (ver createDefaultAdvancedFilters) e o vocabulário B de
  * query-string/params que a API /api/images e a maioria dos componentes já
- * falam (contributor, location, subject[], subject_term[], license[],
+ * falam (contributor, location, tombo, subject[], subject_term[], license[],
  * material[], technique[], style_period[], cultural_context[], work_type[],
  * date_from/to, work_date_from/to, binomial[chave]).
  *
@@ -33,6 +34,7 @@ export const ADVANCED_QUERY_KEYS = [
   "title",
   "contributor",
   "location",
+  TOMBO_QUERY_KEY,
   "subject_term[]",
   "subject[]",
   "license[]",
@@ -85,6 +87,10 @@ export function queryToFilters(query = {}) {
   }
   if (query.location) {
     terms.push({ field: "location", value: query.location, label: `Localização: ${query.location}` });
+  }
+  if (query[TOMBO_QUERY_KEY]) {
+    const tombo = query[TOMBO_QUERY_KEY];
+    terms.push({ field: TOMBO_FIELD_OPTION.value, value: tombo, label: `${TOMBO_FIELD_OPTION.label}: ${tombo}` });
   }
   readArrayParam(query, "subject_term[]").forEach((term) => {
     terms.push({ field: "tag", value: term, label: `Tag: ${term}` });
@@ -168,6 +174,7 @@ export function filtersToQuery(filters = {}) {
   const titleValues = [];
   const contributorValues = [];
   const locationValues = [];
+  const tomboValues = [];
   const subjectTermValues = [];
 
   terms.forEach((term) => {
@@ -177,6 +184,8 @@ export function filtersToQuery(filters = {}) {
       case "title": titleValues.push(v); break;
       case "author": contributorValues.push(v); break;
       case "location": locationValues.push(v); break;
+      // Sem este case, o default mandaria o tombo para q (busca em todos os campos).
+      case TOMBO_FIELD_OPTION.value: tomboValues.push(v); break;
       case "tag": subjectTermValues.push(v); break;
       case "all": default: qValues.push(v); break;
     }
@@ -188,6 +197,7 @@ export function filtersToQuery(filters = {}) {
   if (titleValues.length) params.title = titleValues.join(" ");
   if (contributorValues.length) params.contributor = contributorValues.join(" ");
   if (locationValues.length) params.location = locationValues.join(" ");
+  if (tomboValues.length) params[TOMBO_QUERY_KEY] = tomboValues[tomboValues.length - 1];
 
   const pushArrayParam = (key, values) => {
     if (values.length === 1) params[key] = values[0];
