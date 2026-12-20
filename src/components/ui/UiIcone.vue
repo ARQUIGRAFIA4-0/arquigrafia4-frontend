@@ -86,11 +86,15 @@ const proporcao = computed(() => {
   vertical-align: -0.125em;
 }
 
-/* O .bi global do site tem 20px; o tamanho vai no próprio ícone. */
+/* O .bi global do site tem 20px; o tamanho vai no próprio ícone. Os glifos têm
+   larguras diferentes: o quadro é quadrado, como no Figma, e o glifo, centrado. */
 .ui-icone__bi {
   display: block;
+  width: var(--_tamanho);
+  height: var(--_tamanho);
   font-size: var(--_tamanho);
   line-height: 1;
+  text-align: center;
 }
 
 .ui-icone__bi::before {
