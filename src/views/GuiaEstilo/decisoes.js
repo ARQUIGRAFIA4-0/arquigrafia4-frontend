@@ -502,4 +502,20 @@ export const DECISOES = [
     pagina: "guia-estilo-avatar",
     rever: "Se o design definir a escala de tamanhos do avatar.",
   },
+  {
+    id: "dec-33",
+    titulo: "Interação do thumbnail",
+    data: "dez/2026",
+    figma:
+      "O thumbnail tem os estados selecionado (traço Azul_M de 6px no desktop e 3px no celular), ativo, inativo (imagem a 20%) e adicionar (ícone de mais em Cinza_M). As telas de envio mostram também selos sobre a imagem: Positivo_M a 50% com ícone de confirmação, para dados completos, e Negativo_M a 50% com ícone de alerta, para erro. Não define hover nem foco.",
+    adotado:
+      'O thumbnail é um botão; o selecionado é anunciado com aria-current. No hover, só o cursor muda; no adicionar, o ícone fica Laranja_E. O foco é o contorno Laranja_E (dec-02), afastado 2px além do traço azul no selecionado. O inativo fica desativado, com o cursor de bloqueio (dec-27). Os selos "completo" e "erro" seguem as telas. Uma imagem que não carrega dá lugar a um ícone de arquivo de imagem em Cinza_M.',
+    circunstancia:
+      "O thumbnail aparece na faixa de imagens do envio, onde escolhe a imagem mostrada em tamanho grande. O site já mostra o selo de dados completos, e algumas imagens (como as HEIC) não têm pré-visualização.",
+    motivo:
+      "O ícone de mais segue o da caixa de texto (dec-25). Um contorno de foco encostado na borda azul se confundiria com a seleção. Os selos fazem parte das telas, que prevalecem sobre a biblioteca (dec-01). O nome do botão diz o que o selo mostra, para quem não vê a cor.",
+    onde: "Thumbnail do Design System (UiThumbnail).",
+    pagina: "guia-estilo-thumbnail",
+    rever: "Se o design definir a interação do thumbnail.",
+  },
 ];

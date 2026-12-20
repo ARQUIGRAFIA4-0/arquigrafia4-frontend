@@ -403,6 +403,12 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloAvatar.vue"),
             },
             {
+              path: "thumbnail",
+              name: "guia-estilo-thumbnail",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloThumbnail.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>

@@ -180,6 +180,14 @@
   --avatar-raio-36: 6px;
   --avatar-raio: 8px;
 
+  /* thumbnail do LINA; o traço da seleção é centrado na borda */
+  --thumbnail-largura: 86px;
+  --thumbnail-altura: 64px;
+  --thumbnail-raio: 5px;
+  --thumbnail-selecao: 3px;
+  --thumbnail-icone: 24px;
+  --thumbnail-borda-adicionar: 0.3px;
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;
@@ -216,6 +224,11 @@
     --entrada-dado-linha-padding-topo: var(--espaco-pp);
 
     --tag-remover: 13px;
+
+    --thumbnail-largura: 108px;
+    --thumbnail-altura: 80px;
+    --thumbnail-selecao: 6px;
+    --thumbnail-icone: 36px;
 
     --grade-margem: 50px;
     --grade-gutter: 20px;
