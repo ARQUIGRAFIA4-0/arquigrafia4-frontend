@@ -288,6 +288,55 @@
       </p>
     </section>
 
+    <section
+      class="guia-estilo-icones__secao"
+      data-cy="guia-estilo-icones-licenca"
+    >
+      <h2>UiLicenca</h2>
+      <p>
+        Componente <strong>Creative Commons</strong> do LINA (nó 4231:1764).
+        Arquivo: <code>src/components/ui/UiLicenca.vue</code>. As imagens das
+        sete licenças, com os glifos empilhados, no tamanho natural: 42px de
+        largura e um glifo a cada 50px.
+      </p>
+      <ul class="guia-estilo-icones__licencas" role="list">
+        <li
+          v-for="licenca in LICENCAS"
+          :key="licenca"
+          class="guia-estilo-icones__exemplo"
+          :data-cy="`guia-estilo-licenca-${licenca.replace(/ /g, '-')}`"
+        >
+          <UiLicenca :licenca="licenca" />
+          <code>{{ licenca }}</code>
+        </li>
+      </ul>
+
+      <pre
+        class="guia-estilo-icones__trecho"
+      ><code>{{ TRECHO_LICENCA }}</code></pre>
+
+      <div class="table-responsive">
+        <table class="table guia-estilo-icones__api">
+          <thead>
+            <tr>
+              <th scope="col">Figma</th>
+              <th scope="col">Código</th>
+              <th scope="col">Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="linha in API_LICENCA" :key="linha.codigo">
+              <td>{{ linha.figma }}</td>
+              <td>
+                <code>{{ linha.codigo }}</code>
+              </td>
+              <td>{{ linha.obs }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="guia-estilo-icones__secao">
       <h2>Ainda não existe</h2>
       <ul>
@@ -298,7 +347,8 @@
         <li>
           Os ícones das telas ainda não usam estes componentes; a troca vem
           depois. Nos comentários, o coração não curtido passa a vazado em
-          Cinza_M.
+          Cinza_M; na imagem, as licenças de três glifos voltam ao tamanho
+          natural (hoje ficam reduzidas a 120px de altura).
         </li>
       </ul>
     </section>
@@ -310,6 +360,7 @@ import { ref } from "vue";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
 import UiCurtida from "@/components/ui/UiCurtida.vue";
 import UiIcone from "@/components/ui/UiIcone.vue";
+import UiLicenca from "@/components/ui/UiLicenca.vue";
 
 defineOptions({ name: "GuiaEstiloIcones" });
 
@@ -387,6 +438,32 @@ const API_CURTIDA = [
     figma: "—",
     codigo: "inativo",
     obs: "Desativa, em Cinza_C, com o cursor de bloqueio (dec-27).",
+  },
+];
+
+const LICENCAS = [
+  "CC BY",
+  "CC BY-SA",
+  "CC BY-NC",
+  "CC BY-NC-SA",
+  "CC BY-ND",
+  "CC BY-NC-ND",
+  "CC0",
+];
+
+const TRECHO_LICENCA = `<UiLicenca licenca="CC BY-NC-SA" />
+<UiLicenca licenca="CC0" alt="" /> <!-- com o nome escrito ao lado -->`;
+
+const API_LICENCA = [
+  {
+    figma: "licença=CC BY … CC0",
+    codigo: 'licenca="CC BY-NC"',
+    obs: "Os sete valores do Figma.",
+  },
+  {
+    figma: "—",
+    codigo: 'alt=""',
+    obs: 'Padrão: "Licença Creative Commons BY-NC". Vazio quando o nome aparece ao lado.',
   },
 ];
 
@@ -489,6 +566,15 @@ const API = [
 .guia-estilo-icones__grade {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--espaco-g);
+  padding: 0;
+  list-style: none;
+}
+
+.guia-estilo-icones__licencas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: var(--espaco-g);
   padding: 0;
   list-style: none;
