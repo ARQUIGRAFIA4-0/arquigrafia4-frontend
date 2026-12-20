@@ -337,6 +337,105 @@
       </div>
     </section>
 
+    <section
+      class="guia-estilo-icones__secao"
+      data-cy="guia-estilo-icones-carregando"
+    >
+      <h2>UiCarregando</h2>
+      <p>
+        Componente <strong>loading-icone</strong> do LINA (nó 4483:124).
+        Arquivo: <code>src/components/ui/UiCarregando.vue</code>. A marca do
+        Arquigrafia preenchida trecho a trecho: Azul_C no trilho e Azul_M no que
+        já foi, em 5 passos de 200ms, sem transição, como no protótipo do Figma.
+      </p>
+      <div class="guia-estilo-icones__linha">
+        <figure
+          class="guia-estilo-icones__exemplo"
+          data-cy="guia-estilo-carregando-ciclo"
+        >
+          <UiCarregando />
+          <figcaption>Em ciclo</figcaption>
+        </figure>
+        <figure
+          v-for="passo in 5"
+          :key="passo"
+          class="guia-estilo-icones__exemplo"
+          :data-cy="`guia-estilo-carregando-passo-${passo}`"
+        >
+          <UiCarregando :passo="passo" />
+          <figcaption>
+            <code>:passo="{{ passo }}"</code>
+          </figcaption>
+        </figure>
+      </div>
+
+      <pre
+        class="guia-estilo-icones__trecho"
+      ><code>{{ TRECHO_CARREGANDO }}</code></pre>
+
+      <div class="table-responsive">
+        <table class="table guia-estilo-icones__api">
+          <thead>
+            <tr>
+              <th scope="col">Figma</th>
+              <th scope="col">Código</th>
+              <th scope="col">Observação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="linha in API_CARREGANDO" :key="linha.codigo">
+              <td>{{ linha.figma }}</td>
+              <td>
+                <code>{{ linha.codigo }}</code>
+              </td>
+              <td>{{ linha.obs }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guia-estilo-icones__subtitulo">
+        Movimento e leitor de tela
+        <GuiaEstiloSelo tipo="decidido" decisao="dec-36" />
+      </h3>
+      <p>
+        Com o movimento reduzido no sistema, o ciclo para no passo 3: o desenho
+        pela metade ainda indica que algo está em andamento. O componente é uma
+        região de status com o texto "Carregando", escondido na tela.
+      </p>
+    </section>
+
+    <section
+      class="guia-estilo-icones__secao"
+      data-cy="guia-estilo-icones-pinos"
+    >
+      <h2>Pinos do mapa</h2>
+      <p>
+        Componente <strong>pin</strong> do LINA (nó 2491:1164), com 18
+        variantes. Os pinos são desenhados pelo mapa
+        (<code>src/helpers/mapIcons.js</code>) e ficam lá até a troca da área
+        Mapa. A tabela registra o que vai mudar.
+      </p>
+      <div class="table-responsive">
+        <table class="table guia-estilo-icones__api">
+          <thead>
+            <tr>
+              <th scope="col">Parte</th>
+              <th scope="col">Figma</th>
+              <th scope="col">Código hoje</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="linha in PINOS" :key="linha.parte">
+              <td>{{ linha.parte }}</td>
+              <td>{{ linha.figma }}</td>
+              <td>{{ linha.codigo }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="guia-estilo-icones__secao">
       <h2>Ainda não existe</h2>
       <ul>
@@ -350,6 +449,10 @@
           Cinza_M; na imagem, as licenças de três glifos voltam ao tamanho
           natural (hoje ficam reduzidas a 120px de altura).
         </li>
+        <li>
+          O carregamento ainda não substitui os spinners do site; onde ele
+          entra, além do envio de imagens, se decide na troca.
+        </li>
       </ul>
     </section>
   </div>
@@ -358,6 +461,7 @@
 <script setup>
 import { ref } from "vue";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
+import UiCarregando from "@/components/ui/UiCarregando.vue";
 import UiCurtida from "@/components/ui/UiCurtida.vue";
 import UiIcone from "@/components/ui/UiIcone.vue";
 import UiLicenca from "@/components/ui/UiLicenca.vue";
@@ -464,6 +568,58 @@ const API_LICENCA = [
     figma: "—",
     codigo: 'alt=""',
     obs: 'Padrão: "Licença Creative Commons BY-NC". Vazio quando o nome aparece ao lado.',
+  },
+];
+
+const TRECHO_CARREGANDO = `<UiCarregando v-if="enviando" texto="Enviando imagens" />
+<UiCarregando :passo="Math.ceil(progresso / 20)" /> <!-- progresso conhecido -->`;
+
+const API_CARREGANDO = [
+  {
+    figma: "etapa=1/5 … 5/5 (protótipo de 200ms)",
+    codigo: "automático",
+    obs: "Ciclo de 1s; parado no passo 3 com o movimento reduzido (dec-36).",
+  },
+  {
+    figma: "etapa=3/5",
+    codigo: ':passo="3"',
+    obs: "Para o ciclo num passo, para um progresso conhecido.",
+  },
+  {
+    figma: "—",
+    codigo: 'texto="Enviando imagens"',
+    obs: 'Lido pelo leitor de tela; padrão "Carregando".',
+  },
+];
+
+const PINOS = [
+  {
+    parte: "Tipos",
+    figma: "imagem, obra e áudio, com o ícone em Off_white",
+    codigo: "imagem (câmera) e obra (prédio); não há áudio",
+  },
+  {
+    parte: "Ativo",
+    figma: "Preto; áudio em Cinza_E",
+    codigo: "Cinza_E para todos",
+  },
+  {
+    parte: "Selecionado",
+    figma: "pela cor do tipo: imagem Laranja_M, obra Azul_M, áudio Positivo_M",
+    codigo:
+      "Laranja_M para todos; na edição de percurso, obra em #3B6EA5, fora da paleta",
+  },
+  {
+    parte: "Percurso",
+    figma: "Laranja_E, com o número num círculo Preto de borda Branca",
+    codigo:
+      "paradas numeradas em Preto ou Laranja_M; gota branca com disco preto na edição",
+  },
+  {
+    parte: "Grupo",
+    figma: "círculo com a contagem em Branco, de 28, 38 ou 44px",
+    codigo:
+      "círculo do MapLibre de 20, 30 ou 40px de raio, laranja se tiver o selecionado",
   },
 ];
 
