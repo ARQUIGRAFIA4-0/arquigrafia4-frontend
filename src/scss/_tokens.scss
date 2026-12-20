@@ -121,6 +121,29 @@
   --lista-campo-icone: 14px;
   --lista-campo-altura-max: 320px;
 
+  /* Alerta do LINA. Celular e desktop ficam em tokens separados porque o
+     alerta compacto usa as medidas do celular em qualquer tela. */
+  --alerta-padding-y-mobile: var(--espaco-pp);
+  --alerta-padding-y-desk: var(--espaco-p);
+  --alerta-padding-direita: var(--espaco-p);
+  --alerta-padding-esquerda: var(--espaco-m);
+  --alerta-gap: var(--espaco-g);
+  --alerta-raio: 4px;
+  --alerta-borda: 0.5px;
+  --alerta-borda-lateral: 4px;
+  --alerta-fs-mobile: 12px;
+  --alerta-fs-desk: 14px;
+  --alerta-lh-mobile: 115%;
+  --alerta-lh-desk: 150%;
+  --alerta-icone-mobile: 13px;
+  --alerta-icone-desk: 16px;
+  --alerta-fechar-mobile: 16px;
+  --alerta-fechar-desk: 20px;
+  --alerta-acao-fs-mobile: 10px;
+  --alerta-acao-fs-desk: 12px;
+  --alerta-acao-lh-mobile: 16px;
+  --alerta-acao-lh-desk: 115%;
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;

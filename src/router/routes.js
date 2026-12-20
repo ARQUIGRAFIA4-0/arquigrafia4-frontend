@@ -386,6 +386,12 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloEntradaDado.vue"),
             },
             {
+              path: "alerta",
+              name: "guia-estilo-alerta",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloAlerta.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>

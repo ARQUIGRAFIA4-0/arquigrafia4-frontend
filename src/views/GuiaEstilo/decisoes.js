@@ -223,7 +223,8 @@ export const DECISOES = [
     circunstancia: "O código usa alert-warning em 3 lugares.",
     motivo:
       "Mantém só os tipos do Figma, sem criar uma cor de aviso fora da paleta.",
-    onde: "Futuro componente de alerta e os usos atuais de alert-warning.",
+    onde: "Alerta do Design System (UiAlerta) e os usos atuais de alert-warning.",
+    pagina: "guia-estilo-alerta",
     rever: "Se o design criar um tipo aviso.",
   },
   {
@@ -420,5 +421,21 @@ export const DECISOES = [
     onde: "Todos os componentes do Design System com estado inativo.",
     pagina: "guia-estilo-seletor",
     rever: "Se o design definir o cursor dos elementos inativos.",
+  },
+  {
+    id: "dec-28",
+    titulo: "Fechar e ação do alerta",
+    data: "dez/2026",
+    figma:
+      'O Alerta tem, à direita, um X (20px no desktop e 16px no celular) ou uma ação em texto, como "cancelar" ou "visualizar", em itálico sublinhado de 12px ou 10px. Não define hover, foco nem área de toque.',
+    adotado:
+      'O X e a ação em texto têm área de toque de 24px, sem mudar o desenho. No hover, só o cursor muda. O foco é o contorno da decisão dec-02 (Laranja_E) nos alertas sem destaque e Branco nos alertas com destaque. O X se chama "Fechar aviso" para o leitor de tela.',
+    circunstancia:
+      'No alerta com destaque, o fundo é Negativo_E, Positivo_E ou Cinza_E. O X dos alertas atuais do site se chama "Close".',
+    motivo:
+      "24px é o alvo mínimo da WCAG (2.5.8); o X, de 16px a 20px, e a ação, de 14px a 16px de altura, ficariam abaixo dele. O hover segue o dos controles pequenos (dec-20): mudar o desenho parece marcar algo. O Laranja_E tem 1,2:1 sobre o Negativo_E, 1,3:1 sobre o Positivo_E e 2,5:1 sobre o Cinza_E, abaixo do mínimo de 3:1; o Branco tem 6,4, 7,1 e 13,4:1. Sem destaque, o Laranja_E tem de 4,7 a 5,2:1 sobre os fundos claros.",
+    onde: "Alerta do Design System (UiAlerta).",
+    pagina: "guia-estilo-alerta",
+    rever: "Se o design definir o hover ou o foco do alerta.",
   },
 ];
