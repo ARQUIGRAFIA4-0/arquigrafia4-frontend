@@ -66,6 +66,10 @@ const ITENS_MENU = [
   { titulo: "Seletor de lista", to: { name: "guia-estilo-seletor-lista" } },
   { titulo: "Caixa de texto", to: { name: "guia-estilo-caixa-texto" } },
   { titulo: "Entrada de dado", to: { name: "guia-estilo-entrada-dado" } },
+  { titulo: "Alerta", to: { name: "guia-estilo-alerta" } },
+  { titulo: "Tags", to: { name: "guia-estilo-tags" } },
+  { titulo: "Avatar", to: { name: "guia-estilo-avatar" } },
+  { titulo: "Thumbnail", to: { name: "guia-estilo-thumbnail" } },
   { titulo: "Decisões", to: { name: "guia-estilo-decisoes" } },
 ];
 </script>

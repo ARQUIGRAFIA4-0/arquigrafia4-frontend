@@ -121,6 +121,73 @@
   --lista-campo-icone: 14px;
   --lista-campo-altura-max: 320px;
 
+  /* Alerta do LINA. Celular e desktop ficam em tokens separados porque o
+     alerta compacto usa as medidas do celular em qualquer tela. */
+  --alerta-padding-y-mobile: var(--espaco-pp);
+  --alerta-padding-y-desk: var(--espaco-p);
+  --alerta-padding-direita: var(--espaco-p);
+  --alerta-padding-esquerda: var(--espaco-m);
+  --alerta-gap: var(--espaco-g);
+  --alerta-raio: 4px;
+  --alerta-borda: 0.5px;
+  --alerta-borda-lateral: 4px;
+  --alerta-fs-mobile: 12px;
+  --alerta-fs-desk: 14px;
+  --alerta-lh-mobile: 115%;
+  --alerta-lh-desk: 150%;
+  --alerta-icone-mobile: 13px;
+  --alerta-icone-desk: 16px;
+  --alerta-fechar-mobile: 16px;
+  --alerta-fechar-desk: 20px;
+  --alerta-acao-fs-mobile: 10px;
+  --alerta-acao-fs-desk: 12px;
+  --alerta-acao-lh-mobile: 16px;
+  --alerta-acao-lh-desk: 115%;
+
+  /* Pilha de alertas flutuantes (decisão dec-29) */
+  --alerta-pilha-topo-mobile: var(--espaco-m);
+  --alerta-pilha-topo-desk: 80px;
+  --alerta-pilha-margem: var(--espaco-m);
+  --alerta-pilha-largura-min: 350px;
+  --alerta-pilha-largura-max: 600px;
+  --alerta-pilha-gap: var(--espaco-pp);
+  --alerta-pilha-z: 1090;
+
+  /* Tag do LINA (contextos livre e card). A borda fica por dentro do padding,
+     como no Figma. */
+  --tag-altura: 32px;
+  --tag-altura-card: 24px;
+  --tag-padding-x: var(--espaco-p);
+  --tag-padding-x-card: var(--espaco-pp);
+  --tag-borda: 1px;
+  --tag-raio: 2px;
+  --tag-gap: 9px;
+  --tag-rotulo-gap: 5px;
+  --tag-remover: 10px;
+  --grupo-tags-gap: var(--espaco-pp);
+  --campo-tags-gap: var(--espaco-p);
+
+  /* Avatar do LINA: escala fixa, com o raio do Figma em cada tamanho
+     (decisão dec-32). O coletivo é sempre um círculo. */
+  --avatar-24: 24px;
+  --avatar-30: 30px;
+  --avatar-36: 36px;
+  --avatar-50: 50px;
+  --avatar-70: 70px;
+  --avatar-100: 100px;
+  --avatar-raio-24: 3px;
+  --avatar-raio-30: 5px;
+  --avatar-raio-36: 6px;
+  --avatar-raio: 8px;
+
+  /* thumbnail do LINA; o traço da seleção é centrado na borda */
+  --thumbnail-largura: 86px;
+  --thumbnail-altura: 64px;
+  --thumbnail-raio: 5px;
+  --thumbnail-selecao: 3px;
+  --thumbnail-icone: 24px;
+  --thumbnail-borda-adicionar: 0.3px;
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;
@@ -155,6 +222,13 @@
     --entrada-dado-titulo-padding-y: var(--espaco-pp);
     --entrada-dado-titulo-gap: var(--espaco-g);
     --entrada-dado-linha-padding-topo: var(--espaco-pp);
+
+    --tag-remover: 13px;
+
+    --thumbnail-largura: 108px;
+    --thumbnail-altura: 80px;
+    --thumbnail-selecao: 6px;
+    --thumbnail-icone: 36px;
 
     --grade-margem: 50px;
     --grade-gutter: 20px;

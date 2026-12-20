@@ -223,7 +223,8 @@ export const DECISOES = [
     circunstancia: "O código usa alert-warning em 3 lugares.",
     motivo:
       "Mantém só os tipos do Figma, sem criar uma cor de aviso fora da paleta.",
-    onde: "Futuro componente de alerta e os usos atuais de alert-warning.",
+    onde: "Alerta do Design System (UiAlerta) e os usos atuais de alert-warning.",
+    pagina: "guia-estilo-alerta",
     rever: "Se o design criar um tipo aviso.",
   },
   {
@@ -420,5 +421,101 @@ export const DECISOES = [
     onde: "Todos os componentes do Design System com estado inativo.",
     pagina: "guia-estilo-seletor",
     rever: "Se o design definir o cursor dos elementos inativos.",
+  },
+  {
+    id: "dec-28",
+    titulo: "Fechar e ação do alerta",
+    data: "dez/2026",
+    figma:
+      'O Alerta tem, à direita, um X (20px no desktop e 16px no celular) ou uma ação em texto, como "cancelar" ou "visualizar", em itálico sublinhado de 12px ou 10px. Não define hover, foco nem área de toque.',
+    adotado:
+      'O X e a ação em texto têm área de toque de 24px, sem mudar o desenho. No hover, só o cursor muda. O foco é o contorno da decisão dec-02 (Laranja_E) nos alertas sem destaque e Branco nos alertas com destaque. O X se chama "Fechar aviso" para o leitor de tela.',
+    circunstancia:
+      'No alerta com destaque, o fundo é Negativo_E, Positivo_E ou Cinza_E. O X dos alertas atuais do site se chama "Close".',
+    motivo:
+      "24px é o alvo mínimo da WCAG (2.5.8); o X, de 16px a 20px, e a ação, de 14px a 16px de altura, ficariam abaixo dele. O hover segue o dos controles pequenos (dec-20): mudar o desenho parece marcar algo. O Laranja_E tem 1,2:1 sobre o Negativo_E, 1,3:1 sobre o Positivo_E e 2,5:1 sobre o Cinza_E, abaixo do mínimo de 3:1; o Branco tem 6,4, 7,1 e 13,4:1. Sem destaque, o Laranja_E tem de 4,7 a 5,2:1 sobre os fundos claros.",
+    onde: "Alerta do Design System (UiAlerta).",
+    pagina: "guia-estilo-alerta",
+    rever: "Se o design definir o hover ou o foco do alerta.",
+  },
+  {
+    id: "dec-29",
+    titulo: "Pilha de alertas flutuantes",
+    data: "dez/2026",
+    figma:
+      "Nas telas do Interfaces, os 26 alertas flutuantes ficam centralizados a 80px do topo no desktop, logo abaixo do cabeçalho; 20 deles têm 350px de largura e 6 se ajustam ao texto (de 311px a 492px). No celular, ocupam a largura com 16px de margem, logo abaixo do cabeçalho. Não há alertas empilhados.",
+    adotado:
+      "No desktop, a pilha fica centralizada a 80px do topo, e cada alerta tem de 350px a 600px de largura, crescendo com o texto. No celular, fica a 16px do topo da janela (mais a área segura do aparelho), com 16px nas laterais. Até 3 alertas (o máximo do useToast), o mais novo em cima, com 8px entre eles. O tempo para sumir pausa com o mouse e com o foco sobre o alerta. A pilha fica acima dos modais. O erro é anunciado ao leitor de tela como alert, e o sucesso e o informe como status.",
+    circunstancia:
+      "O site tem 9 telas com alertas flutuantes do AppToast e 4 com flutuantes feitos à mão, cada uma com a própria posição: 80px do topo no desktop e de 12px a 20px no celular. No celular, o cabeçalho rola com a página.",
+    motivo:
+      "O desktop segue as telas e o código atual. A largura mínima é a da maioria dos alertas do Figma, e a máxima evita linhas longas demais. No celular, logo abaixo do cabeçalho, o alerta ficaria solto no meio da tela depois de rolar a página. Pausar com o foco deixa ler e fechar pelo teclado antes de o alerta sumir (WCAG 2.2.1). O alert interrompe a leitura, então fica só para o erro.",
+    onde: "Pilha de alertas do Design System (UiPilhaAlertas).",
+    pagina: "guia-estilo-alerta",
+    rever: "Se o design desenhar a pilha ou a posição no celular.",
+  },
+  {
+    id: "dec-30",
+    titulo: "Interação da tag",
+    data: "dez/2026",
+    figma:
+      "A Tag tem os estados disponível, selecionado e indisponível, e um X opcional à direita (13px no desktop e 10px no celular). Não define hover, foco, área de toque nem o que fazer com um texto longo.",
+    adotado:
+      "Tag clicável disponível: no hover, contorno e texto em Laranja_E. Tag selecionada: no hover, só o cursor muda. O X tem área de toque de 24px e, no hover, só o cursor muda. O foco é o contorno Laranja_E (dec-02), e Branco no X da tag selecionada. A tag indisponível clicável fica desativada, com o cursor de bloqueio (dec-27). O texto fica numa linha só e termina em reticências se não couber.",
+    circunstancia:
+      "O site tem tags que levam à busca (os assuntos da imagem e as tags da coleção) e tags com X em formulários e filtros, onde o X é hoje um botão dentro de outro botão. A tag tem altura fixa: 32px, ou 24px nos cards.",
+    motivo:
+      "O hover segue o dos itens pequenos (dec-06 e dec-09): o Laranja_E tem 5,4:1 sobre o branco. Na selecionada, que já é laranja, mudar o desenho a faria parecer desmarcada. O X segue o do alerta (dec-28), e o Branco tem 5,4:1 sobre o Laranja_E, onde o contorno laranja não apareceria. Com a altura fixa, o texto não pode quebrar a linha.",
+    onde: "Tag do Design System (UiTag).",
+    pagina: "guia-estilo-tags",
+    rever: "Se o design definir o hover, o foco ou o texto longo da tag.",
+  },
+  {
+    id: "dec-31",
+    titulo: "Tags adicionadas num campo",
+    data: "dez/2026",
+    figma:
+      "A composição Tags da página Entrada de dado mostra, 12px abaixo do campo, as tags adicionadas com X, numa versão antiga e cinza da Tag. Nas telas, as tags adicionadas aparecem selecionadas (Laranja_E) no Cadastro de obras e na Busca avançada, em cerca de 90 instâncias, e disponíveis (contorno Cinza_E) nos Temas de interesse do Perfil e no Envio de imagem no celular, em cerca de 50.",
+    adotado:
+      "As tags adicionadas ficam selecionadas (fundo Laranja_E, texto Branco), com X, 12px abaixo do campo e a 8px uma da outra. Uma tag repetida não entra, e as já escolhidas saem das sugestões. Ao remover uma tag pelo X, o foco vai para o X da tag que ficou no lugar (ou da anterior, se era a última); se não sobrar nenhuma, volta ao campo.",
+    circunstancia:
+      "O site já usa a tag laranja com X em todos os campos com tags: interesses do perfil e do coletivo, tags da imagem, obras e busca.",
+    motivo:
+      "A laranja é a maioria no Figma e é a que o site já usa, e deixa formulários e busca iguais. Sem levar o foco a um lugar próximo, quem usa o teclado voltaria ao início da página depois de cada remoção.",
+    onde: "Campo de tags do Design System (UiCampoTags) e grupo de tags (UiGrupoTags).",
+    pagina: "guia-estilo-tags",
+    rever: "Se o design definir uma cor única para as tags adicionadas.",
+  },
+  {
+    id: "dec-32",
+    titulo: "Escala, forma e reserva do avatar",
+    data: "dez/2026",
+    figma:
+      "O avatar de pessoa tem 70px, quadrado com raio 8; o de coletivo é um círculo de 50px no desktop e 30px no celular; o do cabeçalho tem 24px, com raio 3. Nas telas, aparecem também com 100, 46 e 36px, com raios de 8, 5 e 6. Sem foto, a pessoa fica em Laranja_E com a silhueta mais clara, e o coletivo, num círculo Laranja_E com o ícone de grupo em Branco.",
+    adotado:
+      "Tamanhos fixos de 24, 30, 36, 50, 70 e 100px. A pessoa é sempre um quadrado, com raio de 3, 5, 6, 8, 8 e 8px; o coletivo é sempre um círculo. Sem foto, ou quando a imagem não carrega, aparece a reserva do Figma, desenhada com ícones: silhueta em Laranja_M sobre Laranja_E para a pessoa e grupo em Branco sobre Laranja_E para o coletivo. O texto alternativo fica vazio quando o nome aparece ao lado.",
+    circunstancia:
+      "O site usa 13 tamanhos de avatar, de 20px a 70px, e mostra pessoas em círculos em comentários, sugestões, notificações e listas. A reserva atual é uma imagem de 70px.",
+    motivo:
+      "Uma escala curta cobre os tamanhos do Figma e das telas e evita variações de poucos pixels. Os raios repetem os do Figma em cada tamanho; o de 30px segue a proporção. A forma diferencia pessoa de coletivo. Os ícones ficam nítidos em qualquer tamanho. Repetir o nome no texto alternativo faria o leitor de tela dizê-lo duas vezes.",
+    onde: "Avatar do Design System (UiAvatar).",
+    pagina: "guia-estilo-avatar",
+    rever: "Se o design definir a escala de tamanhos do avatar.",
+  },
+  {
+    id: "dec-33",
+    titulo: "Interação do thumbnail",
+    data: "dez/2026",
+    figma:
+      "O thumbnail tem os estados selecionado (traço Azul_M de 6px no desktop e 3px no celular), ativo, inativo (imagem a 20%) e adicionar (ícone de mais em Cinza_M). As telas de envio mostram também selos sobre a imagem: Positivo_M a 50% com ícone de confirmação, para dados completos, e Negativo_M a 50% com ícone de alerta, para erro. Não define hover nem foco.",
+    adotado:
+      'O thumbnail é um botão; o selecionado é anunciado com aria-current. No hover, só o cursor muda; no adicionar, o ícone fica Laranja_E. O foco é o contorno Laranja_E (dec-02), afastado 2px além do traço azul no selecionado. O inativo fica desativado, com o cursor de bloqueio (dec-27). Os selos "completo" e "erro" seguem as telas. Uma imagem que não carrega dá lugar a um ícone de arquivo de imagem em Cinza_M.',
+    circunstancia:
+      "O thumbnail aparece na faixa de imagens do envio, onde escolhe a imagem mostrada em tamanho grande. O site já mostra o selo de dados completos, e algumas imagens (como as HEIC) não têm pré-visualização.",
+    motivo:
+      "O ícone de mais segue o da caixa de texto (dec-25). Um contorno de foco encostado na borda azul se confundiria com a seleção. Os selos fazem parte das telas, que prevalecem sobre a biblioteca (dec-01). O nome do botão diz o que o selo mostra, para quem não vê a cor.",
+    onde: "Thumbnail do Design System (UiThumbnail).",
+    pagina: "guia-estilo-thumbnail",
+    rever: "Se o design definir a interação do thumbnail.",
   },
 ];

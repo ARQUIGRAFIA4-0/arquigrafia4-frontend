@@ -386,6 +386,29 @@ export default [
                 import("../views/GuiaEstilo/GuiaEstiloEntradaDado.vue"),
             },
             {
+              path: "alerta",
+              name: "guia-estilo-alerta",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloAlerta.vue"),
+            },
+            {
+              path: "tags",
+              name: "guia-estilo-tags",
+              component: () => import("../views/GuiaEstilo/GuiaEstiloTags.vue"),
+            },
+            {
+              path: "avatar",
+              name: "guia-estilo-avatar",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloAvatar.vue"),
+            },
+            {
+              path: "thumbnail",
+              name: "guia-estilo-thumbnail",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloThumbnail.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>
