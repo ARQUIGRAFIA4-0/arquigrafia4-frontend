@@ -140,10 +140,13 @@ const tamanhoAtual = computed(
   background-color: var(--Laranja_E);
 }
 
+/* A silhueta ocupa o quadro e desce 1/8, para os ombros encostarem na borda de
+   baixo, como no Figma. */
 .ui-avatar__icone {
   color: var(--Laranja_M);
-  font-size: calc(var(--_tamanho) * 0.8);
+  font-size: var(--_tamanho);
   line-height: 1;
+  transform: translateY(12.5%);
 }
 
 .ui-avatar__icone::before {
@@ -153,6 +156,7 @@ const tamanhoAtual = computed(
 
 .ui-avatar--coletivo .ui-avatar__icone {
   color: var(--Branco);
-  font-size: calc(var(--_tamanho) * 0.6);
+  font-size: calc(var(--_tamanho) * 0.7);
+  transform: none;
 }
 </style>
