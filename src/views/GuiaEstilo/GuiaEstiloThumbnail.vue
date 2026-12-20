@@ -169,8 +169,10 @@
 
 <script setup>
 import { ref } from "vue";
-import fotoB from "@/assets/about_project_img_02.jpg";
-import fotoA from "@/assets/about_project_img_06.jpg";
+// Imagens que nenhuma tela importa (ou que o guia já compartilhava): assim o
+// build com o guia não muda os arquivos das telas.
+import fotoB from "@/assets/about_project_img_06.jpg";
+import fotoA from "@/assets/casa-com-plantas.jpg";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
 import UiThumbnail from "@/components/ui/UiThumbnail.vue";
 

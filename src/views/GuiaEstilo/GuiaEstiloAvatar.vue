@@ -34,7 +34,7 @@
                   :data-cy="`guia-estilo-avatar-pessoa-${tamanho}`"
                   :src="fotoPessoa"
                   :tamanho="tamanho"
-                  alt="Foto de exemplo de uma pessoa"
+                  alt="Imagem de exemplo"
                 />
               </td>
               <td>
@@ -87,7 +87,7 @@
           data-cy="guia-estilo-avatar-padrao"
         >
           <div class="guia-estilo-avatar__linha">
-            <UiAvatar :src="fotoPessoa2" alt="Foto de exemplo" />
+            <UiAvatar :src="fotoPessoa" alt="Imagem de exemplo" />
             <UiAvatar :src="fotoColetivo" tipo="coletivo" alt="Exemplo" />
           </div>
           <figcaption>
@@ -127,7 +127,7 @@
           data-cy="guia-estilo-avatar-nome"
         >
           <div class="guia-estilo-avatar__pessoa">
-            <UiAvatar :src="fotoPessoa2" :tamanho="50" />
+            <UiAvatar :src="fotoColetivo" :tamanho="50" />
             <span>Lina Bo Bardi</span>
           </div>
           <figcaption>
@@ -182,9 +182,10 @@
 </template>
 
 <script setup>
+// Imagens que nenhuma tela importa (ou que o guia já compartilhava): assim o
+// build com o guia não muda os arquivos das telas.
 import fotoColetivo from "@/assets/about_project_img_06.jpg";
-import fotoPessoa2 from "@/assets/lab_02_pesquisador01.png";
-import fotoPessoa from "@/assets/lab_05_pesquisador01.jpg";
+import fotoPessoa from "@/assets/casa-com-plantas.jpg";
 import GuiaEstiloSelo from "@/components/guiaEstilo/GuiaEstiloSelo.vue";
 import UiAvatar from "@/components/ui/UiAvatar.vue";
 
