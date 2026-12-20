@@ -167,6 +167,19 @@
   --grupo-tags-gap: var(--espaco-pp);
   --campo-tags-gap: var(--espaco-p);
 
+  /* Avatar do LINA: escala fixa, com o raio do Figma em cada tamanho
+     (decisão dec-32). O coletivo é sempre um círculo. */
+  --avatar-24: 24px;
+  --avatar-30: 30px;
+  --avatar-36: 36px;
+  --avatar-50: 50px;
+  --avatar-70: 70px;
+  --avatar-100: 100px;
+  --avatar-raio-24: 3px;
+  --avatar-raio-30: 5px;
+  --avatar-raio-36: 6px;
+  --avatar-raio: 8px;
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;

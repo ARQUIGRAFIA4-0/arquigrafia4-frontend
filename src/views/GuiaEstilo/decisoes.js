@@ -486,4 +486,20 @@ export const DECISOES = [
     pagina: "guia-estilo-tags",
     rever: "Se o design definir uma cor única para as tags adicionadas.",
   },
+  {
+    id: "dec-32",
+    titulo: "Escala, forma e reserva do avatar",
+    data: "dez/2026",
+    figma:
+      "O avatar de pessoa tem 70px, quadrado com raio 8; o de coletivo é um círculo de 50px no desktop e 30px no celular; o do cabeçalho tem 24px, com raio 3. Nas telas, aparecem também com 100, 46 e 36px, com raios de 8, 5 e 6. Sem foto, a pessoa fica em Laranja_E com a silhueta mais clara, e o coletivo, num círculo Laranja_E com o ícone de grupo em Branco.",
+    adotado:
+      "Tamanhos fixos de 24, 30, 36, 50, 70 e 100px. A pessoa é sempre um quadrado, com raio de 3, 5, 6, 8, 8 e 8px; o coletivo é sempre um círculo. Sem foto, ou quando a imagem não carrega, aparece a reserva do Figma, desenhada com ícones: silhueta em Laranja_M sobre Laranja_E para a pessoa e grupo em Branco sobre Laranja_E para o coletivo. O texto alternativo fica vazio quando o nome aparece ao lado.",
+    circunstancia:
+      "O site usa 13 tamanhos de avatar, de 20px a 70px, e mostra pessoas em círculos em comentários, sugestões, notificações e listas. A reserva atual é uma imagem de 70px.",
+    motivo:
+      "Uma escala curta cobre os tamanhos do Figma e das telas e evita variações de poucos pixels. Os raios repetem os do Figma em cada tamanho; o de 30px segue a proporção. A forma diferencia pessoa de coletivo. Os ícones ficam nítidos em qualquer tamanho. Repetir o nome no texto alternativo faria o leitor de tela dizê-lo duas vezes.",
+    onde: "Avatar do Design System (UiAvatar).",
+    pagina: "guia-estilo-avatar",
+    rever: "Se o design definir a escala de tamanhos do avatar.",
+  },
 ];

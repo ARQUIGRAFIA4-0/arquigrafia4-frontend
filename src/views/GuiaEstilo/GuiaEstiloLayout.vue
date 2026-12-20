@@ -68,6 +68,7 @@ const ITENS_MENU = [
   { titulo: "Entrada de dado", to: { name: "guia-estilo-entrada-dado" } },
   { titulo: "Alerta", to: { name: "guia-estilo-alerta" } },
   { titulo: "Tags", to: { name: "guia-estilo-tags" } },
+  { titulo: "Avatar", to: { name: "guia-estilo-avatar" } },
   { titulo: "Decisões", to: { name: "guia-estilo-decisoes" } },
 ];
 </script>

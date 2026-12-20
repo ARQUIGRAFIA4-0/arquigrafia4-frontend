@@ -397,6 +397,12 @@ export default [
               component: () => import("../views/GuiaEstilo/GuiaEstiloTags.vue"),
             },
             {
+              path: "avatar",
+              name: "guia-estilo-avatar",
+              component: () =>
+                import("../views/GuiaEstilo/GuiaEstiloAvatar.vue"),
+            },
+            {
               path: "decisoes",
               name: "guia-estilo-decisoes",
               component: () =>
