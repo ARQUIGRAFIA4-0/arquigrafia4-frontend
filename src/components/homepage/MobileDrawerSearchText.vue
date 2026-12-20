@@ -44,6 +44,7 @@
             type="text"
             class="form-control border-preto"
             :placeholder="textQueryPlaceholder"
+            :maxlength="textQueryMaxLength"
             @keydown.enter="onTermInputEnter"
             @focus="ensureVocabLoaded"
           />
@@ -404,6 +405,10 @@ const workStartYear = ref(null);
 const workEndYear = ref(null);
 const selectedCharacteristics = ref({});
 
+// Só o tombo define limite; nos demais campos o atributo não é renderizado.
+const textQueryMaxLength = computed(
+  () => fieldOptions.value.find((f) => f.value === selectedField.value)?.maxLength ?? null
+);
 const textQueryPlaceholder = computed(
   () => fieldOptions.value.find((f) => f.value === selectedField.value)?.placeholder || "Texto exemplo"
 );
