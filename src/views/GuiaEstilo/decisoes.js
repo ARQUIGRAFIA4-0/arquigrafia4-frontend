@@ -558,11 +558,11 @@ export const DECISOES = [
     figma:
       "O carregamento é a marca do Arquigrafia em Azul_C, preenchida trecho a trecho em Azul_M, em 5 passos. O protótipo troca de passo a cada 200ms, sem transição. Não trata o movimento reduzido nem o leitor de tela.",
     adotado:
-      'Os 5 passos seguem em ciclo de 1s, como no protótipo. Com o movimento reduzido no sistema, o ciclo para no passo 3. O componente (UiCarregando) é uma região de status com o texto "Carregando" escondido na tela, e o desenho é decorativo. Um passo fixo serve para um progresso conhecido.',
+      'Os 5 passos seguem em ciclo de 1s, como no protótipo. Com o movimento reduzido no sistema, o ciclo para no passo 3. O componente (UiCarregando) é uma região de status com o texto "Carregando" escondido na tela, e o desenho é decorativo. Um passo fixo serve para um progresso conhecido. Os trechos acesos terminam onde o trilho termina: no arquivo do Figma, a ponta quadrada dos trechos acesos deixava o primeiro trecho 4px mais comprido nos passos 2 a 4.',
     circunstancia:
       "O site mostra o carregamento com spinners do Bootstrap e alguns anéis próprios. O Figma usa o carregamento da marca no envio de imagens.",
     motivo:
-      "Quem pede menos movimento ao sistema não deve ver uma animação sem fim. Parado no passo 3, o desenho pela metade ainda indica que algo está em andamento, e o passo 5, completo, pareceria terminado. Sem o texto, o leitor de tela não saberia que a página está carregando.",
+      "Quem pede menos movimento ao sistema não deve ver uma animação sem fim. Parado no passo 3, o desenho pela metade ainda indica que algo está em andamento, e o passo 5, completo, pareceria terminado. Sem o texto, o leitor de tela não saberia que a página está carregando. A marca não muda de forma de um passo para o outro, só de cor.",
     onde: "Carregamento do Design System (UiCarregando).",
     pagina: "guia-estilo-icones",
     rever: "Se o design definir o carregamento com movimento reduzido.",

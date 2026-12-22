@@ -12,24 +12,16 @@
       aria-hidden="true"
     >
       <path class="ui-carregando__trilho" :d="MARCA" />
-      <g
-        v-for="(trechos, indice) in PASSOS"
+      <path
+        v-for="(desenho, indice) in PASSOS"
         :key="indice"
+        :d="desenho"
         class="ui-carregando__passo"
         :class="[
           `ui-carregando__passo--${indice + 2}`,
           { 'ui-carregando__passo--fixo': passo === indice + 2 },
         ]"
-      >
-        <path
-          v-for="trecho in trechos"
-          :key="trecho.d"
-          :d="trecho.d"
-          :class="
-            trecho.cheio ? 'ui-carregando__cheio' : 'ui-carregando__trecho'
-          "
-        />
-      </g>
+      />
     </svg>
     <span class="visually-hidden">{{ texto }}</span>
   </span>
@@ -37,22 +29,14 @@
 
 <script>
 // A marca do Arquigrafia, como no loading-icone do LINA: o passo 1 é só o trilho
-// em Azul_C; cada passo seguinte é o desenho do Figma em Azul_M.
+// em Azul_C; cada passo seguinte acende mais um trecho em Azul_M. A ponta solta
+// termina onde termina o trilho, e a ponta que avança cobre o canto seguinte.
 const MARCA = "M60 60V12H12V87H72";
-const DIREITA = { d: "M60 60V12" };
-const TOPO = { d: "M60 12H12" };
 const PASSOS = [
-  [DIREITA],
-  [TOPO, DIREITA],
-  [
-    TOPO,
-    DIREITA,
-    {
-      d: "M7.725 87V91.275H16.275V87H12H7.725ZM12 12H7.725V87H12H16.275V12H12Z",
-      cheio: true,
-    },
-  ],
-  [{ d: MARCA }],
+  "M60 60V7.725",
+  "M60 60V12H7.725",
+  "M60 60V12H12V91.275",
+  MARCA,
 ];
 </script>
 
@@ -89,7 +73,7 @@ defineProps({
 }
 
 .ui-carregando__trilho,
-.ui-carregando__trecho {
+.ui-carregando__passo {
   fill: none;
   stroke-width: 8.55;
 }
@@ -98,21 +82,9 @@ defineProps({
   stroke: var(--Azul_C);
 }
 
-.ui-carregando__trecho {
-  stroke: var(--Azul_M);
-  stroke-linecap: square;
-}
-
-.ui-carregando__passo:last-child .ui-carregando__trecho {
-  stroke-linecap: butt;
-}
-
-.ui-carregando__cheio {
-  fill: var(--Azul_M);
-}
-
 /* Cada passo aparece na sua quinta parte do ciclo. */
 .ui-carregando__passo {
+  stroke: var(--Azul_M);
   opacity: 0;
   animation: ui-carregando-passo var(--carregando-ciclo) step-end infinite;
 }
