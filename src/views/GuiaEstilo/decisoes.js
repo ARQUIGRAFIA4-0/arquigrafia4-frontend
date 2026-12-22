@@ -529,7 +529,7 @@ export const DECISOES = [
     circunstancia:
       "O site usa Bootstrap Icons em 75 arquivos, com 86 tamanhos declarados um a um, e 17 SVGs com a cor fixa no arquivo.",
     motivo:
-      "A cor do ícone muda com o fundo e a função, e as telas variam por área: Cinza_M predomina em Perfil, Rede e Sobre; Cinza_E, em Coleções, Percursos e Imagem. Uma cor fixa no componente teria de ser sobrescrita quase sempre. Os tamanhos das telas não formam uma escala.",
+      'A cor do ícone muda com o fundo e a função, e as telas variam por área: Cinza_M predomina em Perfil, Rede e Sobre; Cinza_E, em Coleções, Percursos e Imagem. Uma cor fixa no componente teria de ser sobrescrita quase sempre. O Google só aparece no botão "Continue com Google" do login, e as regras de marca do Google pedem o "G" colorido nesses botões. Os tamanhos das telas não formam uma escala.',
     onde: "Ícone do Design System (UiIcone).",
     pagina: "guia-estilo-icones",
     rever:

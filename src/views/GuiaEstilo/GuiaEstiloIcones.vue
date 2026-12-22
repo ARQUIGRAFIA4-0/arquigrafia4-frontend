@@ -64,26 +64,58 @@
         <GuiaEstiloSelo tipo="decidido" decisao="dec-34" />
       </h2>
       <p>
-        O ícone usa a cor do texto em volta (<code>currentColor</code>); quem o
-        usa decide a cor. A biblioteca do Figma é toda Cinza_M, mas as telas
-        variam conforme o fundo e a função:
+        O <code>UiIcone</code> não tem cor própria: pega a cor do texto em volta
+        (<code>currentColor</code>). A biblioteca do Figma é toda Cinza_M, mas
+        nas telas a cor muda com o fundo e a função. A tabela mostra que cor o
+        ícone tem em cada lugar; não são variantes para escolher.
       </p>
-      <ul class="guia-estilo-icones__cores">
-        <li
-          v-for="cor in CORES"
-          :key="cor.token"
-          class="guia-estilo-icones__cor"
-          :class="{ 'guia-estilo-icones__cor--escuro': cor.escuro }"
-          :data-cy="`guia-estilo-icones-cor-${cor.token}`"
-          :style="{ color: `var(--${cor.token})` }"
-        >
-          <UiIcone nome="share-fill" />
-          <span class="guia-estilo-icones__cor-texto">
-            <strong>{{ cor.token }}</strong>
-            {{ cor.uso }}
-          </span>
-        </li>
-      </ul>
+      <div class="table-responsive">
+        <table class="table guia-estilo-icones__api">
+          <thead>
+            <tr>
+              <th scope="col">Cor</th>
+              <th scope="col">Onde aparece nas telas</th>
+              <th scope="col">Exemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="linha in CORES" :key="linha.onde">
+              <td>
+                <span
+                  v-for="cor in linha.cores"
+                  :key="cor.token"
+                  class="guia-estilo-icones__cor"
+                >
+                  <span
+                    class="guia-estilo-icones__pastilha"
+                    :style="{ backgroundColor: `var(--${cor.token})` }"
+                  />
+                  {{ cor.token }}
+                  <code>{{ cor.hex }}</code>
+                </span>
+              </td>
+              <td>{{ linha.onde }}</td>
+              <td>
+                <span class="guia-estilo-icones__usos">
+                  <span
+                    v-for="uso in linha.usos"
+                    :key="uso.token"
+                    class="guia-estilo-icones__uso"
+                    :class="
+                      uso.fundo && `guia-estilo-icones__uso--${uso.fundo}`
+                    "
+                    :style="{ color: `var(--${uso.token})` }"
+                    :data-cy="`guia-estilo-icones-cor-${uso.token}`"
+                  >
+                    <UiIcone :nome="uso.icone" :tamanho="20" />
+                    <span v-if="uso.texto">{{ uso.texto }}</span>
+                  </span>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         Não há escala de tamanhos: as telas usam de 10 a 40px (20 é o mais
         comum). Cada componente declara o seu num token, e o padrão do
@@ -104,7 +136,10 @@
         do site tem 20px; por isso o tamanho vai no próprio ícone, nunca numa
         regra solta.
       </p>
-      <p>Os logos de redes sociais do Figma também são do Bootstrap Icons:</p>
+      <p>
+        Os logos de redes sociais do Figma também são do Bootstrap Icons, assim
+        como o Google cinza (<code>google</code>):
+      </p>
       <div class="guia-estilo-icones__linha">
         <figure
           v-for="nome in LOGOS_BOOTSTRAP"
@@ -126,7 +161,10 @@
       <h2>Biblioteca própria</h2>
       <p>
         Ícones e logos do quadro Biblioteca_ícones_arquigrafia, em
-        <code>currentColor</code>; só o Google mantém as cores da marca.
+        <code>currentColor</code>. Só o Google fica colorido: no Figma, ele é o
+        do botão "Continue com Google" do login, e as regras de marca do Google
+        pedem o "G" colorido nesses botões. Em outro lugar, o cinza é o
+        <code>google</code> do Bootstrap Icons.
       </p>
       <ul class="guia-estilo-icones__grade" role="list">
         <li
@@ -440,8 +478,12 @@
       <h2>Ainda não existe</h2>
       <ul>
         <li>
-          Os ícones <code>cores</code> e <code>azul</code> da biblioteca própria
-          são imagens; entram quando a busca por cor existir.
+          A busca por cor: as telas do Explore têm um modo de busca por cor que
+          o site ainda não tem. Os ícones dele na biblioteca própria
+          (<code>cores</code>, um círculo com as cores do arco-íris, e
+          <code>azul</code>, a bolinha da cor escolhida) são imagens, não
+          desenhos vetoriais, e não mudariam de cor com o texto. Entram quando
+          essa busca for feita.
         </li>
         <li>
           Os ícones das telas ainda não usam estes componentes; a troca vem
@@ -471,12 +513,43 @@ defineOptions({ name: "GuiaEstiloIcones" });
 const TAMANHOS = [12, 16, 20, 24, 36];
 
 const CORES = [
-  { token: "Cinza_E", uso: "ações sobre fundo claro" },
-  { token: "Cinza_M", uso: "ícones de apoio e a biblioteca" },
-  { token: "Preto", uso: "junto de texto" },
-  { token: "Laranja_E", uso: "hover e selecionado" },
-  { token: "Off_white", uso: "sobre fundo escuro", escuro: true },
-  { token: "Branco", uso: "sobre laranja ou escuro", escuro: true },
+  {
+    cores: [
+      { token: "Cinza_E", hex: "#2F2F2F" },
+      { token: "Preto", hex: "#1F1F1F" },
+    ],
+    onde: "Ícone de ação sozinho sobre fundo claro (Cinza_E), ou ao lado de um texto em Preto, de que pega a cor. As duas cores são quase iguais.",
+    usos: [
+      { token: "Cinza_E", icone: "download" },
+      { token: "Preto", icone: "download", texto: "Baixar" },
+    ],
+  },
+  {
+    cores: [{ token: "Cinza_M", hex: "#636262" }],
+    onde: "Ícones de apoio, como ajuda e chevrons. É também a cor da biblioteca no Figma.",
+    usos: [{ token: "Cinza_M", icone: "question-circle-fill", texto: "Ajuda" }],
+  },
+  {
+    cores: [{ token: "Laranja_E", hex: "#AA4F28" }],
+    onde: "Hover e selecionado, como a curtida.",
+    usos: [{ token: "Laranja_E", icone: "heart-fill" }],
+  },
+  {
+    cores: [
+      { token: "Off_white", hex: "#FAF9F9" },
+      { token: "Branco", hex: "#FFFFFF" },
+    ],
+    onde: "Sobre fundo escuro, como os menus (Off_white), e sobre o laranja do selecionado (Branco). Também quase iguais.",
+    usos: [
+      { token: "Off_white", icone: "grid-1x2", texto: "Menu", fundo: "escuro" },
+      {
+        token: "Branco",
+        icone: "info-circle",
+        texto: "Selecionado",
+        fundo: "laranja",
+      },
+    ],
+  },
 ];
 
 const LOGOS_BOOTSTRAP = [
@@ -485,6 +558,7 @@ const LOGOS_BOOTSTRAP = [
   "twitter-x",
   "instagram",
   "linkedin",
+  "google",
 ];
 
 const PROPRIOS = [
@@ -736,35 +810,46 @@ const API = [
   list-style: none;
 }
 
-.guia-estilo-icones__cores {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: var(--espaco-p);
-  padding: 0;
-  list-style: none;
-}
-
 .guia-estilo-icones__cor {
   display: flex;
   align-items: center;
-  gap: var(--espaco-p);
-  padding: var(--espaco-p);
+  gap: var(--espaco-pp);
+  white-space: nowrap;
+}
+
+.guia-estilo-icones__pastilha {
+  flex: none;
+  width: var(--espaco-m);
+  height: var(--espaco-m);
   border: 1px solid var(--Cinza_C);
-  border-radius: var(--espaco-pp);
+  border-radius: 50%;
 }
 
-.guia-estilo-icones__cor-texto {
-  color: var(--Preto);
-  font-size: var(--rotulo-fs);
-  line-height: var(--rotulo-lh);
+.guia-estilo-icones__usos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-m);
 }
 
-.guia-estilo-icones__cor--escuro {
+.guia-estilo-icones__uso {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-pp);
+}
+
+/* Recortes de tela, não botões: só o fundo de onde o ícone aparece. */
+.guia-estilo-icones__uso--escuro,
+.guia-estilo-icones__uso--laranja {
+  padding: var(--espaco-pp) var(--espaco-p);
+}
+
+.guia-estilo-icones__uso--escuro {
   background-color: var(--Cinza_E);
 }
 
-.guia-estilo-icones__cor--escuro .guia-estilo-icones__cor-texto {
-  color: var(--Branco);
+.guia-estilo-icones__uso--laranja {
+  background-color: var(--Laranja_E);
 }
 
 .guia-estilo-icones__experimente {
