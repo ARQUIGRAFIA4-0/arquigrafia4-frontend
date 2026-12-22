@@ -324,6 +324,11 @@
         "Curtir" e o estado em <code>aria-pressed</code>; a contagem fica fora
         do botão, como texto.
       </p>
+      <p>
+        Ao curtir, o coração dá um pulso (cresce até 130% e volta, em 250ms), e
+        a contagem rola: quando sobe, o número novo entra por baixo; quando
+        desce, por cima. Com o movimento reduzido no sistema, nada se move.
+      </p>
     </section>
 
     <section

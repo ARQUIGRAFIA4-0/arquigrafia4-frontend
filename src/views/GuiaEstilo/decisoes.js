@@ -542,11 +542,11 @@ export const DECISOES = [
     figma:
       "A curtida tem três estados: coração vazado em Cinza_M (padrão), coração preenchido em Laranja_C (hover) e preenchido em Laranja_E (pressionado). Nos comentários, a contagem fica ao lado, em 14px Preto, a 8px do coração.",
     adotado:
-      'O hover pinta o contorno do coração vazado de Laranja_E; o preenchido fica só para o curtido, e nele o hover só muda o cursor. O botão tem alvo de 24px, o nome "Curtir" e o estado em aria-pressed; a contagem fica fora do botão, como texto. O foco é o contorno Laranja_E (dec-02). O inativo fica em Cinza_C, com o cursor de bloqueio (dec-27).',
+      'O hover pinta o contorno do coração vazado de Laranja_E; o preenchido fica só para o curtido, e nele o hover só muda o cursor. O botão tem alvo de 24px, o nome "Curtir" e o estado em aria-pressed; a contagem fica fora do botão, como texto. O foco é o contorno Laranja_E (dec-02). O inativo fica em Cinza_C, com o cursor de bloqueio (dec-27). Ao curtir, o coração dá um pulso (cresce até 130% e volta, em 250ms), e a contagem rola: quando sobe, o número novo entra por baixo; quando desce, por cima. Com o movimento reduzido, nada se move.',
     circunstancia:
       "Hoje os comentários mostram sempre o coração preenchido em Cinza_E, e o hover é igual ao curtido.",
     motivo:
-      "O Laranja_C tem 1,8:1 sobre o branco: no hover, o coração quase some. O Laranja_E segue o hover dos ícones de ação (dec-25) e tem 5,4:1. Preencher o coração no hover o faria parecer curtido antes do clique. Com a contagem fora do botão, o leitor de tela anuncia o nome e o estado sem repetir o número a cada mudança.",
+      "O Laranja_C tem 1,8:1 sobre o branco: no hover, o coração quase some. O Laranja_E segue o hover dos ícones de ação (dec-25) e tem 5,4:1. Preencher o coração no hover o faria parecer curtido antes do clique. Com a contagem fora do botão, o leitor de tela anuncia o nome e o estado sem repetir o número a cada mudança. O Figma não define animação; o pulso confirma o clique no próprio coração, e o sentido da rolagem mostra se a contagem subiu ou desceu (escolha do projeto).",
     onde: "Curtida do Design System (UiCurtida).",
     pagina: "guia-estilo-icones",
     rever: "Se o design revisar o hover da curtida.",
