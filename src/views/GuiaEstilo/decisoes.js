@@ -518,4 +518,85 @@ export const DECISOES = [
     pagina: "guia-estilo-thumbnail",
     rever: "Se o design definir a interação do thumbnail.",
   },
+  {
+    id: "dec-34",
+    titulo: "Cor e tamanho dos ícones",
+    data: "dez/2026",
+    figma:
+      'A biblioteca tem 1.126 Bootstrap Icons de 24px em Cinza_M e uma biblioteca própria com logos (ORCID, Lattes, IIIF, Google e redes sociais), ícones do Arquigrafia e versões "ativas" com uma bolinha Laranja_M. Não há escala de tamanhos. Nas telas, os ícones soltos aparecem em Cinza_E (cerca de 2.100), Cinza_M (900), Off_white (550), Branco (420) e Preto (350), com tamanhos de 10 a 40px.',
+    adotado:
+      'O ícone (UiIcone) usa a cor do texto em volta (currentColor) e não tem cor própria: quem o usa decide. A referência das telas: Cinza_E nas ações sobre fundo claro, Cinza_M nos ícones de apoio, Preto junto de texto, Off_white ou Branco sobre fundo escuro ou laranja, Laranja_E no hover e no selecionado. Não há escala: cada componente declara o tamanho num token, e o padrão é 24px, o da biblioteca. A biblioteca própria também segue a cor do texto, menos o logo do Google, que mantém as cores da marca. As versões "ativas" viram uma marca que serve para qualquer ícone. Os logos de Facebook, WhatsApp, X, Instagram e LinkedIn são os do Bootstrap Icons, como no Figma.',
+    circunstancia:
+      "O site usa Bootstrap Icons em 75 arquivos, com 86 tamanhos declarados um a um, e 17 SVGs com a cor fixa no arquivo.",
+    motivo:
+      'A cor do ícone muda com o fundo e a função, e as telas variam por área: Cinza_M predomina em Perfil, Rede e Sobre; Cinza_E, em Coleções, Percursos e Imagem. Uma cor fixa no componente teria de ser sobrescrita quase sempre. O Google só aparece no botão "Continue com Google" do login, e as regras de marca do Google pedem o "G" colorido nesses botões. Os tamanhos das telas não formam uma escala.',
+    onde: "Ícone do Design System (UiIcone).",
+    pagina: "guia-estilo-icones",
+    rever:
+      "Se o design definir uma escala de tamanhos ou uma cor padrão para os ícones.",
+  },
+  {
+    id: "dec-35",
+    titulo: "Interação da curtida",
+    data: "dez/2026",
+    figma:
+      "A curtida tem três estados: coração vazado em Cinza_M (padrão), coração preenchido em Laranja_C (hover) e preenchido em Laranja_E (pressionado). Nos comentários, a contagem fica ao lado, em 14px Preto, a 8px do coração.",
+    adotado:
+      'O hover pinta o contorno do coração vazado de Laranja_E; o preenchido fica só para o curtido, e nele o hover só muda o cursor. O botão tem alvo de 24px, o nome "Curtir" e o estado em aria-pressed; a contagem fica fora do botão, como texto. O foco é o contorno Laranja_E (dec-02). O inativo fica em Cinza_C, com o cursor de bloqueio (dec-27). Ao curtir, o coração dá um pulso (cresce até 130% e volta, em 250ms), e a contagem rola: quando sobe, o número novo entra por baixo; quando desce, por cima. Com o movimento reduzido, nada se move.',
+    circunstancia:
+      "Hoje os comentários mostram sempre o coração preenchido em Cinza_E, e o hover é igual ao curtido.",
+    motivo:
+      "O Laranja_C tem 1,8:1 sobre o branco: no hover, o coração quase some. O Laranja_E segue o hover dos ícones de ação (dec-25) e tem 5,4:1. Preencher o coração no hover o faria parecer curtido antes do clique. Com a contagem fora do botão, o leitor de tela anuncia o nome e o estado sem repetir o número a cada mudança. O Figma não define animação; o pulso confirma o clique no próprio coração, e o sentido da rolagem mostra se a contagem subiu ou desceu (escolha do projeto).",
+    onde: "Curtida do Design System (UiCurtida).",
+    pagina: "guia-estilo-icones",
+    rever: "Se o design revisar o hover da curtida.",
+  },
+  {
+    id: "dec-36",
+    titulo: "Movimento do carregamento",
+    data: "dez/2026",
+    figma:
+      "O carregamento é a marca do Arquigrafia em Azul_C, preenchida trecho a trecho em Azul_M, em 5 passos. O protótipo troca de passo a cada 200ms, sem transição. Não trata o movimento reduzido nem o leitor de tela.",
+    adotado:
+      'Os 5 passos seguem em ciclo de 1s, como no protótipo. Com o movimento reduzido no sistema, o ciclo para no passo 3. O componente (UiCarregando) é uma região de status com o texto "Carregando" escondido na tela, e o desenho é decorativo. Um passo fixo serve para um progresso conhecido. Os trechos acesos terminam onde o trilho termina: no arquivo do Figma, a ponta quadrada dos trechos acesos deixava o primeiro trecho 4px mais comprido nos passos 2 a 4.',
+    circunstancia:
+      "O site mostra o carregamento com spinners do Bootstrap e alguns anéis próprios. O Figma usa o carregamento da marca no envio de imagens.",
+    motivo:
+      "Quem pede menos movimento ao sistema não deve ver uma animação sem fim. Parado no passo 3, o desenho pela metade ainda indica que algo está em andamento, e o passo 5, completo, pareceria terminado. Sem o texto, o leitor de tela não saberia que a página está carregando. A marca não muda de forma de um passo para o outro, só de cor.",
+    onde: "Carregamento do Design System (UiCarregando).",
+    pagina: "guia-estilo-icones",
+    rever: "Se o design definir o carregamento com movimento reduzido.",
+  },
+  {
+    id: "dec-37",
+    titulo: "Aparência e interação da aba de ícone",
+    data: "dez/2026",
+    figma:
+      "A aba de ícone do LINA tem 36px no desktop e 28px no celular (ícone de 24 e 16), raio de 6px; selecionada em Laranja_E (ou Cinza_M, sem destaque) com ícone Branco, e não selecionada em Off_white com ícone Laranja_E ou Cinza_M. Nas telas do Interfaces, ela é o botão das barras de coleções, percursos e mapa: ação sem fundo com ícone Cinza_E; alternável desligado com fundo Cinza_C; ligado em Laranja_E com ícone Off_white; 36×32px com ícone de 24 no celular. Não define hover nem foco.",
+    adotado:
+      "A aba de ícone (UiAbaIcone) segue as telas: ação sem fundo, com ícone Cinza_E; alternável desligado com fundo Cinza_C e ícone Cinza_E; ligado com fundo Laranja_E e ícone Branco, anunciado com aria-pressed. Mede 36px com ícone de 24, no desktop e no celular. Só existe a versão com destaque. No hover, o ícone da ação fica Laranja_E; nos alternáveis, só o cursor muda. O foco é o contorno Laranja_E (dec-02), afastado 2px. O inativo fica sem fundo, com ícone Cinza_C e o cursor de bloqueio (dec-27).",
+    circunstancia:
+      "O site já usa essa aparência na barra das coleções (informações em Cinza_C ou Laranja_E) e no botão de 3D do mapa, com 40px e 38px.",
+    motivo:
+      "As telas prevalecem sobre a biblioteca (dec-01), e o projeto escolheu segui-las. No 3D do Explore, o ícone Off_white sobre o Cinza_C teria 2,3:1; o Cinza_E tem 5,5:1. O tamanho de 36px arredonda o 36×32 das telas do celular, desenhadas à mão, e dá um alvo maior. Nenhuma tela usa a versão sem destaque (como na dec-22). O Laranja_E sobre o Cinza_C teria 2,4:1 no hover.",
+    onde: "Aba de ícone do Design System (UiAbaIcone).",
+    pagina: "guia-estilo-abas",
+    rever: "Se o design revisar a aba de ícone das barras.",
+  },
+  {
+    id: "dec-38",
+    titulo: "Interação do acordeon",
+    data: "dez/2026",
+    figma:
+      'O acordeon tem cabeçalhos de 72px com linha Cinza_M em cima, título Medium 20px (16px no celular) em Preto e chevron de 24px em Cinza_M, para baixo fechado e para cima aberto. O conteúdo tem recuo de 48px no desktop. Um subnível tem cabeçalhos de 64px com título de 16px. A variante "Expandido" mostra todos os itens abertos ao mesmo tempo; no fechado, uma linha fecha a lista. Não define hover, foco nem animação.',
+    adotado:
+      "Vários itens podem ficar abertos ao mesmo tempo; um modo com um aberto por vez fica disponível. O cabeçalho é um título com um botão que anuncia se o item está aberto (aria-expanded) e qual conteúdo controla. No hover, o título e o chevron ficam Laranja_E. O foco é o contorno Laranja_E (dec-02), por dentro do cabeçalho. O chevron gira em 0,2s, sem giro com o movimento reduzido. Uma linha fecha a lista principal também quando o último item está aberto.",
+    circunstancia:
+      "O site tem um acordeon próprio na página do vocabulário controlado, com um item aberto por vez e um subnível.",
+    motivo:
+      "A variante do Figma mostra os itens abertos juntos, e quem lê pode comparar seções sem perder o que abriu. O hover segue o das abas (dec-09). Um contorno por fora vazaria das linhas que ocupam a largura toda. Sem a linha final, o último item aberto não teria fim visível.",
+    onde: "Acordeon do Design System (UiAcordeon e UiAcordeonItem).",
+    pagina: "guia-estilo-acordeon",
+    rever: "Se o design definir a interação do acordeon.",
+  },
 ];

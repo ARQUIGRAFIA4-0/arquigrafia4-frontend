@@ -188,6 +188,36 @@
   --thumbnail-icone: 24px;
   --thumbnail-borda-adicionar: 0.3px;
 
+  /* ícone do LINA: anel Off_white da bolinha de filtro ativo */
+  --icone-marca-anel: 2px;
+
+  /* curtida do LINA */
+  --curtida-icone: 18px;
+  --curtida-gap: var(--espaco-pp);
+  --curtida-animacao: 250ms;
+
+  /* Creative Commons do LINA: largura natural das imagens */
+  --licenca-largura: 42px;
+
+  /* loading-icone do LINA: 5 passos de 200ms */
+  --carregando-largura: 84px;
+  --carregando-altura: 99px;
+  --carregando-ciclo: 1s;
+
+  /* item_tab_icone do LINA, como nas telas do Interfaces (dec-37) */
+  --aba-icone-tamanho: 36px;
+  --aba-icone-icone: 24px;
+  --aba-icone-raio: 6px;
+  --aba-icone-gap: var(--espaco-m);
+
+  /* Acordeon do LINA */
+  --acordeon-altura: 72px;
+  --acordeon-altura-interno: 64px;
+  --acordeon-chevron: 24px;
+  --acordeon-borda: 1px;
+  --acordeon-recuo: 0px;
+  --acordeon-espaco: var(--espaco-g);
+
   /* Grids do Figma (grade_mobile; grade_desktop no bloco abaixo) */
   --grade-margem: 16px;
   --grade-gutter: 16px;
@@ -224,6 +254,11 @@
     --entrada-dado-linha-padding-topo: var(--espaco-pp);
 
     --tag-remover: 13px;
+
+    --aba-icone-gap: var(--espaco-ppp);
+
+    --acordeon-recuo: 48px;
+    --acordeon-espaco: var(--espaco-gg);
 
     --thumbnail-largura: 108px;
     --thumbnail-altura: 80px;
